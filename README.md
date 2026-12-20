@@ -4,7 +4,7 @@ Cómo se aprende de una muestra lo que no se ve de la población: distribuciones
 
 **Ver en línea:** https://aaramirez.github.io/mate-inferencia/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 12 capítulos con laboratorios interactivos, diagramas y prácticas.
 
 | # | Capítulo |
 |---|---|

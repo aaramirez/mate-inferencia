@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tablas y bondad de ajuste · Inferencia estadística · Inferencia estadística</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo se aprende de una muestra lo que no se ve de la población: distribuciones muestrales, máxima verosimilitud, suficiencia, Cramér-Rao, intervalos de confianza, el lema de Neyman-Pearson, la razón de verosimilitudes, pruebas no paramétricas y remuestreo, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="tablas-de-contingencia-y-ajuste">
+<header class="topbar"><a class="brand" href="index.html">Inferencia <b>estadística</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 12</span><h1>Modelos multinomiales, tablas de contingencia y bondad de ajuste</h1><p class="lede">Cuando los datos son conteos por categoría (fallas por día agrupadas en clases, baterías clasificadas por turno y tipo de defecto, defectuosas de dos proveedores), el modelo es la multinomial y la pregunta es si lo observado se aleja de lo esperado más de lo que explica el azar. La respuesta clásica es la χ² de Pearson, de 1900: una suma, celda por celda, de diferencias al cuadrado divididas por lo esperado. Este capítulo demuestra por qué esa suma es asintóticamente chi-cuadrado (el teorema central del límite multivariante y una proyección), cuenta los grados de libertad cuando se estiman parámetros, la aplica a la bondad de ajuste, a la independencia y a la homogeneidad, resuelve la tabla 2 × 2 pequeña con la prueba exacta de Fisher y separa la significación de la fuerza de la asociación.</p><p class="descargas"><a href="09-tablas-de-contingencia-y-ajuste.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="08-razon-de-verosimilitudes.html">cap. 8</a> construyó pruebas para parámetros de modelos con nombre: medias, varianzas, proporciones. Aquí los datos son conteos por categoría y el modelo es la <b>multinomial</b>, cuya distribución está en <a href="https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html" target="_blank" rel="noopener">Probabilidad cap. 8</a>. Se usan el estimador de máxima verosimilitud (EMV, <i>maximum likelihood estimator</i>) del <a href="03-metodos-de-estimacion.html">cap. 3</a>, el teorema central del límite (TCL, <i>central limit theorem</i>) multivariante (<a href="https://aaramirez.github.io/mate-probabilidades-avanzadas/08-teorema-central-del-limite.html" target="_blank" rel="noopener">Probabilidades avanzadas cap. 8</a>), el teorema de la función continua (<a href="https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html" target="_blank" rel="noopener">cap. 5</a>) y el resultado de <a href="https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html" target="_blank" rel="noopener">Probabilidad cap. 16</a> que dice que una forma cuadrática en una normal estándar es chi-cuadrado cuando su matriz es idempotente.</p></div><div class="enunciado enunciado-observacion" id="inf09-fabrica"><p class="enunciado-t"><b>Observación 9.1</b> <span class="nombre">(La fábrica)</span></p><p>Tres conjuntos de datos de la fábrica recorren el capítulo. Las <b>fallas por día</b> de la línea en 60 días, con los días agrupados por número de fallas: 8 días sin fallas, 17 con una, 14 con dos, 11 con tres, 4 con cuatro y 6 con cinco o más; la pregunta es si siguen una Poisson. La tabla <b>turno × tipo de defecto</b> con 90 baterías defectuosas: ¿depende el tipo de defecto del turno? Y la tabla <b>2 × 2</b> de 40 baterías, 20 de un proveedor nuevo con 3 defectuosas y 20 del viejo con 1: ¿es peor el proveedor nuevo?</p></div></section>
+<section><h2>El modelo multinomial y su EMV</h2><div class="analogia"><b>Imagínalo así</b><p>Un clasificador de monedas tiene <span class="math">k</span> ranuras. Cada moneda que entra cae en una sola ranura, con probabilidades fijas que suman uno, sin importar dónde cayeron las demás. Al final del día se cuentan las monedas de cada ranura. Ese vector de conteos es multinomial, y la pregunta de este capítulo es si las ranuras se llenaron como dice el modelo o si hay una ranura que recibió demasiadas.</p></div><div class="enunciado enunciado-definicion" id="inf09-def-multinomial"><p class="enunciado-t"><b>Definición 9.2</b> <span class="nombre">(modelo multinomial)</span></p><p>Se hacen <span class="math">n</span> ensayos independientes; cada uno cae en una de <span class="math">k</span> <b>celdas</b> (<i>cells</i>) con probabilidades <span class="math">p=(p_1,\dots,p_k)</span>, <span class="math">p_j&gt;0</span>, <span class="math">\sum p_j=1</span>. El vector de conteos <span class="math">N=(N_1,\dots,N_k)</span>, con <span class="math">\sum N_j=n</span>, sigue la <b>multinomial</b> (<i>multinomial distribution</i>) <span class="math">\text{Mult}(n;p)</span>:</p><div class="math-display">P(N=x)=\frac{n!}{x_1!\cdots x_k!}\,p_1^{x_1}\cdots p_k^{x_k},\qquad x_j\ge0,\ \sum x_j=n.</div></div><div class="prose"><p>Con <span class="math">k=2</span> es la binomial. Ejemplo: los 60 días de la fábrica, agrupados en las seis clases <span class="math">0,1,2,3,4,\ge5</span> fallas, dan <span class="math">N=(8,17,14,11,4,6)\sim\text{Mult}(60;p)</span>. Contraejemplo: las fallas de 60 horas consecutivas de un mismo turno no forman una multinomial si una avería deja la línea mala varias horas seguidas, porque los ensayos dejan de ser independientes; los conteos siguen sumando 60, pero las celdas vecinas se arrastran.</p></div><figure class="fig fig-esquema" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="A la izquierda, una cuadrícula de 60 casillas, una por día, con el número de fallas de cada día y coloreada por clase. En el medio, seis ranuras para las clases 0, 1, 2, 3, 4 y 5 o más fallas, con 8, 17, 14, 11, 4 y 6 días. A la derecha, el vector de conteos (8, 17, 14, 11, 4, 6), que suma 60, con su modelo multinomial de 60 ensayos y probabilidades Poisson.">
+<defs><marker id="i9f1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="140.0" y="24.0" class="t t-b" text-anchor="middle">60 días: fallas de cada día</text>
+<rect x="20.0" y="40.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="31.0" y="62.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="44.0" y="40.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="55.0" y="62.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="68.0" y="40.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="79.0" y="62.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="92.0" y="40.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="103.0" y="62.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="116.0" y="40.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="127.0" y="62.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="140.0" y="40.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="151.0" y="62.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="164.0" y="40.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="175.0" y="62.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="188.0" y="40.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="199.0" y="62.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="212.0" y="40.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="223.0" y="62.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="236.0" y="40.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="247.0" y="62.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="20.0" y="80.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="31.0" y="102.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="44.0" y="80.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="55.0" y="102.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="68.0" y="80.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="79.0" y="102.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="92.0" y="80.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="103.0" y="102.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="116.0" y="80.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="127.0" y="102.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="140.0" y="80.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="151.0" y="102.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="164.0" y="80.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="175.0" y="102.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="188.0" y="80.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="199.0" y="102.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="212.0" y="80.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="223.0" y="102.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="236.0" y="80.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="247.0" y="102.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="20.0" y="120.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="31.0" y="142.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="44.0" y="120.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="55.0" y="142.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="68.0" y="120.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="79.0" y="142.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="92.0" y="120.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="103.0" y="142.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="116.0" y="120.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="127.0" y="142.0" class="t t-s t-mono" text-anchor="middle">6</text>
+<rect x="140.0" y="120.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="151.0" y="142.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="164.0" y="120.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="175.0" y="142.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="188.0" y="120.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="199.0" y="142.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="212.0" y="120.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="223.0" y="142.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="236.0" y="120.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="247.0" y="142.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="20.0" y="160.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="31.0" y="182.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="44.0" y="160.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="55.0" y="182.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="68.0" y="160.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="79.0" y="182.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="92.0" y="160.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="103.0" y="182.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="116.0" y="160.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="127.0" y="182.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="140.0" y="160.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="151.0" y="182.0" class="t t-s t-mono" text-anchor="middle">5</text>
+<rect x="164.0" y="160.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="175.0" y="182.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="188.0" y="160.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="199.0" y="182.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="212.0" y="160.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="223.0" y="182.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="236.0" y="160.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="247.0" y="182.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="20.0" y="200.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="31.0" y="222.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="44.0" y="200.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="55.0" y="222.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="68.0" y="200.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="79.0" y="222.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="92.0" y="200.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="103.0" y="222.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="116.0" y="200.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="127.0" y="222.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="140.0" y="200.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="151.0" y="222.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="164.0" y="200.0" width="22.0" height="34.0" rx="3" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1"/>
+<text x="175.0" y="222.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="188.0" y="200.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="199.0" y="222.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="212.0" y="200.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="223.0" y="222.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="236.0" y="200.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="247.0" y="222.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="20.0" y="240.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="31.0" y="262.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="44.0" y="240.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="55.0" y="262.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="68.0" y="240.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="79.0" y="262.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="92.0" y="240.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="103.0" y="262.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="116.0" y="240.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="127.0" y="262.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<rect x="140.0" y="240.0" width="22.0" height="34.0" rx="3" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="151.0" y="262.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<rect x="164.0" y="240.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="175.0" y="262.0" class="t t-s t-mono" text-anchor="middle">7</text>
+<rect x="188.0" y="240.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="199.0" y="262.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<rect x="212.0" y="240.0" width="22.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1"/>
+<text x="223.0" y="262.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<rect x="236.0" y="240.0" width="22.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<text x="247.0" y="262.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="140.0" y="292.0" class="t t-s t-m" text-anchor="middle">cada día cae en una sola clase</text>
+<path d="M268.0 160.0 L318.0 160.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f1-muted)"/>
+<text x="470.0" y="24.0" class="t t-b" text-anchor="middle">seis clases (ranuras)</text>
+<rect x="330.0" y="38.0" width="280.0" height="34.0" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="345.0" y="60.0" class="t t-s" text-anchor="start">0 fallas</text>
+<rect x="430.0" y="47.0" width="72.0" height="16.0" rx="2" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<text x="510.0" y="60.0" class="t t-s t-b" text-anchor="start">8 días</text>
+<rect x="330.0" y="80.0" width="280.0" height="34.0" rx="6" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="345.0" y="102.0" class="t t-s" text-anchor="start">1 falla</text>
+<rect x="430.0" y="89.0" width="153.0" height="16.0" rx="2" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<text x="591.0" y="102.0" class="t t-s t-b" text-anchor="start">17 días</text>
+<rect x="330.0" y="122.0" width="280.0" height="34.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="345.0" y="144.0" class="t t-s" text-anchor="start">2 fallas</text>
+<rect x="430.0" y="131.0" width="126.0" height="16.0" rx="2" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<text x="564.0" y="144.0" class="t t-s t-b" text-anchor="start">14 días</text>
+<rect x="330.0" y="164.0" width="280.0" height="34.0" rx="6" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="345.0" y="186.0" class="t t-s" text-anchor="start">3 fallas</text>
+<rect x="430.0" y="173.0" width="99.0" height="16.0" rx="2" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<text x="537.0" y="186.0" class="t t-s t-b" text-anchor="start">11 días</text>
+<rect x="330.0" y="206.0" width="280.0" height="34.0" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="345.0" y="228.0" class="t t-s" text-anchor="start">4 fallas</text>
+<rect x="430.0" y="215.0" width="36.0" height="16.0" rx="2" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<text x="474.0" y="228.0" class="t t-s t-b" text-anchor="start">4 días</text>
+<rect x="330.0" y="248.0" width="280.0" height="34.0" rx="6" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="345.0" y="270.0" class="t t-s" text-anchor="start">≥5 fallas</text>
+<rect x="430.0" y="257.0" width="54.0" height="16.0" rx="2" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<text x="492.0" y="270.0" class="t t-s t-b" text-anchor="start">6 días</text>
+<path d="M616.0 160.0 L640.0 160.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f1-muted)"/>
+<rect x="645.0" y="98.0" width="108.0" height="124.0" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="699.0" y="122.0" class="t t-b" text-anchor="middle">N =</text>
+<text x="699.0" y="144.0" class="t t-s t-mono" text-anchor="middle">(8, 17, 14,</text>
+<text x="699.0" y="162.0" class="t t-s t-mono" text-anchor="middle">11, 4, 6)</text>
+<text x="699.0" y="186.0" class="t t-s t-m" text-anchor="middle">suma 60</text>
+<text x="699.0" y="206.0" class="t t-s t-b" text-anchor="middle">Mult(60; p)</text>
+<text x="540.0" y="318.0" class="t t-s t-m" text-anchor="middle">pⱼ = probabilidad Poisson de la clase j (la última junta 5, 6 y 7)</text>
+</svg></div><figcaption><b>De 60 días a un vector multinomial.</b> A la izquierda, una cuadrícula de 60 casillas, una por día, con el número de fallas de ese día. En el medio, las seis clases (0, 1, 2, 3, 4 y 5 o más) como ranuras que reciben los días. A la derecha, el vector de conteos <span class="math">(8,17,14,11,4,6)</span>, que suma 60, y su modelo <span class="math">\text{Mult}(60;p)</span> con <span class="math">p_j</span> la probabilidad Poisson de cada clase.</figcaption></figure><div class="prose"><p>Cada ensayo es un vector indicador <span class="math">Y_i\in\{e_1,\dots,e_k\}</span>, con un uno en la celda donde cayó, y <span class="math">N=Y_1+\cdots+Y_n</span>, una suma de vectores <b>independientes e idénticamente distribuidos</b> (IID, <i>independent and identically distributed</i>). De ahí salen los momentos: <span class="math">E(Y_i)=p</span> y, como el producto de dos coordenadas distintas de <span class="math">Y_i</span> es cero, <span class="math">\operatorname{Cov}(Y_i)=\operatorname{diag}(p)-pp^\top</span>. Por la independencia,</p><div class="math-display" id="eq:inf09-cov">E(N)=np,\qquad \operatorname{Cov}(N)=n\big(\operatorname{diag}(p)-pp^\top\big)=n\Sigma .\tag{9.1}</div><p>La matriz <span class="math">\Sigma</span> es singular: <span class="math">\Sigma\mathbf 1=p-p(p^\top\mathbf 1)=0</span>, porque los conteos suman <span class="math">n</span> y no pueden moverse en todas las direcciones.</p></div><div class="enunciado enunciado-teorema" id="inf09-emv"><p class="enunciado-t"><b>Teorema 9.3</b> <span class="nombre">(EMV de la multinomial)</span></p><p>El estimador de máxima verosimilitud de <span class="math">p</span> es la proporción observada de cada celda: <span class="math">\hat p_j=N_j/n</span>.</p></div><div class="prose"><p>La idea: en lugar de multiplicadores de Lagrange, la desigualdad <span class="math">\log u\le u-1</span> compara la verosimilitud de cualquier <span class="math">q</span> con la de <span class="math">\hat p</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf09-emv">Teorema 9.3</a></summary><p>La log-verosimilitud es <span class="math">\ell(q)=\sum_jx_j\log q_j</span> más una constante. Sea <span class="math">q</span> otro vector de probabilidades con <span class="math">q_j&gt;0</span>. Sumando solo sobre las celdas con <span class="math">x_j&gt;0</span>, donde <span class="math">\hat p_j=x_j/n&gt;0</span>,</p><div class="math-display">\ell(q)-\ell(\hat p)=n\sum_{j:\,x_j&gt;0}\hat p_j\log\frac{q_j}{\hat p_j}\le n\sum_{j:\,x_j&gt;0}\hat p_j\Big(\frac{q_j}{\hat p_j}-1\Big)=n\Big(\sum_{j:\,x_j&gt;0}q_j-1\Big)\le0 .</div><p>La igualdad pide <span class="math">q_j=\hat p_j</span> en esas celdas y <span class="math">\sum_{x_j&gt;0}q_j=1</span>, es decir, <span class="math">q=\hat p</span>. Si alguna <span class="math">x_j</span> es cero, el máximo está en el borde, con <span class="math">\hat p_j=0</span>, y el argumento es el mismo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Si el modelo dice que las probabilidades dependen de un parámetro, <span class="math">p=p(\theta)</span>, la verosimilitud de los conteos agrupados es <span class="math">\sum_jN_j\log p_j(\theta)</span>, y su máximo ya no es <span class="math">N_j/n</span> sino un punto de la curva o superficie <span class="math">\{p(\theta)\}</span>. Con las fallas y <span class="math">p_j(\lambda)</span> las probabilidades Poisson de cada clase, ese máximo, calculado numéricamente, es <span class="math">\lambda=2{,}1124</span>, muy cerca de la media de los 60 días sin agrupar, <span class="math">\bar x=2{,}1167</span>.</p></div></section>
+<section><h2>El estadístico χ² de Pearson y su distribución asintótica</h2><div class="prose"><p>Para decidir si <span class="math">N</span> es compatible con unas probabilidades <span class="math">p^0</span> dadas, Karl Pearson propuso en 1900 comparar cada conteo con su valor esperado <span class="math">E_j=np_j^0</span>.</p></div><div class="enunciado enunciado-definicion" id="inf09-def-pearson"><p class="enunciado-t"><b>Definición 9.4</b> <span class="nombre">(χ² de Pearson)</span></p><p>El <b>estadístico χ² de Pearson</b> (<i>Pearson's chi-squared statistic</i>) para <span class="math">H_0:p=p^0</span> es</p><div class="math-display" id="eq:inf09-pearson">X^2=\sum_{j=1}^k\frac{(N_j-np^0_j)^2}{np^0_j}=\sum_{j=1}^k\frac{(O_j-E_j)^2}{E_j},\tag{9.2}</div><p>con <span class="math">O_j</span> el conteo observado y <span class="math">E_j</span> el esperado. Cada sumando es el <b>aporte</b> (<i>contribution</i>) de su celda.</p></div><div class="prose"><p>Dividir por <span class="math">E_j</span> no es un capricho: una diferencia de 5 en una celda que espera 6 es grave, y en una que espera 600 es ruido. Bajo <span class="math">H_0</span>, <span class="math">\operatorname{Var}(N_j)=np_j(1-p_j)</span>, de modo que cada sumando es casi el cuadrado de un conteo estandarizado; el casi, el factor <span class="math">1-p_j</span>, es lo que se lleva un grado de libertad.</p></div><div class="enunciado enunciado-teorema" id="inf09-pearson-asint"><p class="enunciado-t"><b>Teorema 9.5</b> <span class="nombre">(Pearson)</span></p><p>Si <span class="math">N\sim\text{Mult}(n;p^0)</span> con todas las <span class="math">p^0_j&gt;0</span>, entonces <span class="math">X^2\xrightarrow{d}\chi^2_{k-1}</span> cuando <span class="math">n\to\infty</span>.</p></div><div class="prose"><p>La idea: el vector de conteos estandarizados es asintóticamente normal con una covarianza que es la proyección sobre un hiperplano de dimensión <span class="math">k-1</span>, y la longitud al cuadrado de una normal estándar proyectada es chi-cuadrado con esa dimensión.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf09-pearson-asint">Teorema 9.5</a></summary><p>Por <a class="ref" href="#eq:inf09-cov">(9.1)</a>, <span class="math">N</span> es la suma de los <span class="math">n</span> vectores IID <span class="math">Y_i</span>, con media <span class="math">p^0</span> y covarianza <span class="math">\Sigma=\operatorname{diag}(p^0)-p^0p^{0\top}</span>. El TCL multivariante (<a href="https://aaramirez.github.io/mate-probabilidades-avanzadas/08-teorema-central-del-limite.html" target="_blank" rel="noopener">Probabilidades avanzadas cap. 8</a>) da</p><div class="math-display">Z_n=\frac{N-np^0}{\sqrt n}\xrightarrow{d}Z\sim N_k(0,\Sigma).</div><p>Sea <span class="math">D=\operatorname{diag}\big((p_1^0)^{-1/2},\dots,(p_k^0)^{-1/2}\big)</span>. Entonces <span class="math">X^2=\|DZ_n\|^2</span>, y como <span class="math">z\mapsto\|Dz\|^2</span> es continua, el teorema de la función continua da <span class="math">X^2\xrightarrow{d}\|DZ\|^2</span>. El vector <span class="math">DZ</span> es normal con media cero y covarianza</p><div class="math-display">D\Sigma D=I-uu^\top,\qquad u=\big(\sqrt{p^0_1},\dots,\sqrt{p^0_k}\big)^\top .</div><p>Como <span class="math">\|u\|^2=\sum p^0_j=1</span>, la matriz <span class="math">A=I-uu^\top</span> es simétrica e idempotente: <span class="math">A^2=I-2uu^\top+u(u^\top u)u^\top=A</span>. Su rango es su traza, <span class="math">k-1</span>. Si <span class="math">W\sim N_k(0,I)</span>, el vector <span class="math">AW</span> es normal con media cero y covarianza <span class="math">AA^\top=A</span>, la misma que <span class="math">DZ</span>; así <span class="math">\|DZ\|^2</span> tiene la ley de <span class="math">\|AW\|^2=W^\top A^\top AW=W^\top AW</span>. Por el teorema de las formas cuadráticas idempotentes de <a href="https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html" target="_blank" rel="noopener">Probabilidad cap. 16</a>, <span class="math">W^\top AW\sim\chi^2_{k-1}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Cuatro cajas en cadena para la demostración del teorema de Pearson. Primera: N es la suma de n indicadores IID con media p y covarianza Sigma. Segunda: por el TCL multivariante, Z n igual a (N menos n p) sobre raíz de n converge a una normal N k(0, Sigma) con Sigma singular. Tercera: al multiplicar por D, la covarianza es I menos u u transpuesta, una proyección de rango k menos 1. Cuarta: la forma cuadrática idempotente es chi-cuadrado con k menos 1 grados. Debajo de cada flecha, el teorema que la justifica.">
+<defs><marker id="i9f3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10.0" y="40.0" width="166.0" height="130.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="93.0" y="64.0" class="t t-b" text-anchor="middle">Conteos</text>
+<text x="93.0" y="94.0" class="t t-s" text-anchor="middle">N = Y₁ + ··· + Yₙ</text>
+<text x="93.0" y="118.0" class="t t-s" text-anchor="middle">Yᵢ indicadores IID</text>
+<text x="93.0" y="142.0" class="t t-s" text-anchor="middle">E Yᵢ = p, Cov Yᵢ = Σ</text>
+<path d="M178.0 105.0 L198.0 105.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f3-muted)"/>
+<text x="188.0" y="210.0" class="t t-s t-m" text-anchor="middle">TCL multivariante</text>
+<path d="M188.0 180.0 L188.0 196.0" style="stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 3"/>
+<rect x="200.0" y="40.0" width="166.0" height="130.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="283.0" y="64.0" class="t t-b" text-anchor="middle">Normal límite</text>
+<text x="283.0" y="94.0" class="t t-s" text-anchor="middle">Zₙ = (N − np)/√n</text>
+<text x="283.0" y="118.0" class="t t-s" text-anchor="middle">→ N(0, Σ)</text>
+<text x="283.0" y="142.0" class="t t-s" text-anchor="middle">Σ = diag(p) − ppᵀ</text>
+<path d="M368.0 105.0 L388.0 105.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f3-muted)"/>
+<text x="378.0" y="232.0" class="t t-s t-m" text-anchor="middle">función continua</text>
+<path d="M378.0 180.0 L378.0 218.0" style="stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 3"/>
+<rect x="390.0" y="40.0" width="166.0" height="130.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="473.0" y="64.0" class="t t-b" text-anchor="middle">Reescalar</text>
+<text x="473.0" y="94.0" class="t t-s" text-anchor="middle">DZ ~ N(0, I − uuᵀ)</text>
+<text x="473.0" y="118.0" class="t t-s" text-anchor="middle">u = (√p₁, …, √pₖ)</text>
+<text x="473.0" y="142.0" class="t t-s" text-anchor="middle">proyección, rango k − 1</text>
+<path d="M558.0 105.0 L578.0 105.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f3-muted)"/>
+<text x="568.0" y="210.0" class="t t-s t-m" text-anchor="middle">Probabilidad cap. 16</text>
+<path d="M568.0 180.0 L568.0 196.0" style="stroke:var(--line);stroke-width:1;fill:none;stroke-dasharray:3 3"/>
+<rect x="580.0" y="40.0" width="166.0" height="130.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="663.0" y="64.0" class="t t-b" text-anchor="middle">Forma cuadrática</text>
+<text x="663.0" y="94.0" class="t t-s" text-anchor="middle">X² = ‖DZₙ‖²</text>
+<text x="663.0" y="118.0" class="t t-s" text-anchor="middle">→ WᵀAW, A² = A</text>
+<text x="663.0" y="142.0" class="t t-s" text-anchor="middle">~ χ² con k − 1 grados</text>
+<text x="380.0" y="24.0" class="t t-b" text-anchor="middle">Por qué X² es asintóticamente χ² con k − 1 grados</text>
+<text x="380.0" y="280.0" class="t t-s t-m" text-anchor="middle">D = diag(1/√pⱼ): la proyección I − uuᵀ quita la dirección u, porque los conteos suman n</text>
+</svg></div><figcaption><b>La demostración de Pearson en cuatro pasos.</b> Una cadena de cajas: los conteos como suma de <span class="math">n</span> indicadores IID; el TCL multivariante, que da <span class="math">Z_n\to N_k(0,\Sigma)</span> con <span class="math">\Sigma</span> singular; el cambio de escala <span class="math">D</span>, que convierte la covarianza en <span class="math">I-uu^\top</span>, una proyección de rango <span class="math">k-1</span>; y la forma cuadrática idempotente de Probabilidad cap. 16, que da <span class="math">\chi^2_{k-1}</span>. Debajo de cada flecha, el teorema que la justifica.</figcaption></figure><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Los tres ejes de R3 en perspectiva, el vector unitario u igual a la raíz de (0,5; 0,3; 0,2) y el plano perpendicular a u, sombreado. El vector estandarizado D Z n está siempre en ese plano, porque u transpuesta por D Z n es la suma de los conteos menos n, dividida por raíz de n, que es cero. Tiene dos direcciones libres y su longitud al cuadrado es chi-cuadrado con 2 grados.">
+<defs><marker id="i9f4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="i9f4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="i9f4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M300.0 200.0 L417.9 267.9" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f4-muted)"/>
+<text x="425.9" y="281.9" class="t t-s t-m" text-anchor="start">eje ₁</text>
+<path d="M300.0 200.0 L476.8 154.7" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f4-muted)"/>
+<text x="484.8" y="168.7" class="t t-s t-m" text-anchor="start">eje ₂</text>
+<path d="M300.0 200.0 L300.0 19.5" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f4-muted)"/>
+<text x="308.0" y="13.5" class="t t-s t-m" text-anchor="start">eje ₃</text>
+<path d="M288.8 68.8 L221.8 145.6 L311.2 331.2 L378.2 254.4 Z" style="stroke:var(--good);stroke-width:1.4;fill:var(--good-soft);fill-opacity:0.75"/>
+<path d="M300.0 200.0 L458.6 143.2" style="stroke:var(--accent);stroke-width:2.4;fill:none" marker-end="url(#i9f4-accent)"/>
+<text x="448.6" y="131.2" class="t t-b" text-anchor="middle" style="fill:var(--accent)">u = (√p₁, √p₂, √p₃)</text>
+<path d="M300.0 200.0 L251.3 186.1" style="stroke:var(--warm);stroke-width:2.4;fill:none" marker-end="url(#i9f4-warm)"/>
+<text x="245.3" y="204.1" class="t t-b" text-anchor="end" style="fill:var(--warm)">DZₙ (en el plano)</text>
+<text x="298.8" y="72.8" class="t t-s" text-anchor="start" style="fill:var(--good)">plano uᵀz = 0</text>
+<circle cx="300.0" cy="200.0" r="3.5" style="fill:var(--ink);stroke:none;stroke-width:1.2"/>
+<rect x="540.0" y="230.0" width="200.0" height="110.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="640.0" y="254.0" class="t t-s t-mono" text-anchor="middle">uᵀDZₙ = Σ(Nⱼ − npⱼ)/√n</text>
+<text x="640.0" y="274.0" class="t t-s t-mono" text-anchor="middle">= (n − n)/√n = 0</text>
+<text x="640.0" y="302.0" class="t t-s" text-anchor="middle">2 direcciones libres:</text>
+<text x="640.0" y="324.0" class="t t-s t-b" text-anchor="middle">‖DZ‖² → χ² con 2 grados</text>
+<text x="380.0" y="362.0" class="t t-s t-m" text-anchor="middle">Ejemplo con k = 3 y p = (0,5; 0,3; 0,2); ejes de los conteos estandarizados</text>
+</svg></div><figcaption><b>Por qué se pierde un grado.</b> Los ejes de <span class="math">\mathbb R^3</span> para <span class="math">k=3</span>, el vector unitario <span class="math">u=(\sqrt{p_1},\sqrt{p_2},\sqrt{p_3})</span> y el plano perpendicular a <span class="math">u</span>. Como <span class="math">u^\top DZ_n=\sum_j(N_j-np_j)/\sqrt n=0</span>, el vector estandarizado vive siempre en ese plano: tiene dos direcciones libres y su longitud al cuadrado es <span class="math">\chi^2_2</span>, no <span class="math">\chi^2_3</span>.</figcaption></figure><div class="prose"><p>La demostración explica también la regla práctica de William Cochran (1952): la aproximación es buena cuando ningún <span class="math">E_j</span> es menor que 1 y a lo sumo un 20 % es menor que 5. Con esperados pequeños, el TCL todavía no hizo su trabajo en esa celda. Por eso las fallas se agrupan en «5 o más»: las clases 5, 6 y 7 por separado esperan menos de 3 días cada una.</p></div><div class="enunciado enunciado-observacion" id="inf09-g2"><p class="enunciado-t"><b>Observación 9.6</b> <span class="nombre">(la razón de verosimilitudes de la multinomial)</span></p><p>La razón de verosimilitudes del <a href="08-razon-de-verosimilitudes.html">cap. 8</a> para <span class="math">H_0:p=p^0</span> compara <span class="math">\ell(p^0)</span> con <span class="math">\ell(\hat p)</span> y da <span class="math">G^2=-2\log\Lambda=2\sum_jO_j\log(O_j/E_j)</span>. Un desarrollo de Taylor de <span class="math">\log(1+x)</span> con <span class="math">x=(O_j-E_j)/E_j</span>, que bajo <span class="math">H_0</span> es de orden <span class="math">1/\sqrt n</span>, muestra que <span class="math">G^2-X^2\xrightarrow{P}0</span>: las dos pruebas son la misma a la larga, y el teorema de Wilks da el mismo límite <span class="math">\chi^2_{k-1}</span>. Con las fallas, <span class="math">G^2=2{,}424</span> frente a <span class="math">X^2=2{,}508</span>.</p></div></section>
+<section><h2>Bondad de ajuste: con parámetros conocidos y con parámetros estimados</h2><div class="prose"><p>Una <b>prueba de bondad de ajuste</b> (<i>goodness-of-fit test</i>) pregunta si los datos vienen de un modelo. Con parámetros conocidos, <span class="math">H_0:p=p^0</span> y se rechaza con nivel <span class="math">\alpha</span> si <span class="math">X^2&gt;\chi^2_{k-1;\alpha}</span>, con la convención de cuantiles superiores del <a href="02-muestra-y-distribuciones-muestrales.html">cap. 2</a>.</p></div><div class="enunciado enunciado-ejemplo" id="inf09-ej-nominal"><p class="enunciado-t"><b>Ejemplo 9.7</b> <span class="nombre">(las fallas contra la Poisson nominal)</span></p><p>La línea se diseñó para <span class="math">\lambda=2{,}5</span> fallas por día. Con <span class="math">p^0_j</span> las probabilidades <span class="math">\text{Poi}(2{,}5)</span> de las clases <span class="math">0,\dots,4,\ge5</span>, los esperados en 60 días son <span class="math">4{,}93</span>, <span class="math">12{,}31</span>, <span class="math">15{,}39</span>, <span class="math">12{,}83</span>, <span class="math">8{,}02</span> y <span class="math">6{,}53</span>. Los aportes son <span class="math">1{,}92</span>, <span class="math">1{,}78</span>, <span class="math">0{,}13</span>, <span class="math">0{,}26</span>, <span class="math">2{,}01</span> y <span class="math">0{,}04</span>, y <span class="math">X^2=6{,}145</span> con 5 grados: valor p <span class="math">0{,}292</span>. Los datos no contradicen la Poisson nominal, aunque las celdas 0 y 1 tienen más días de los esperados y la celda 4, menos: la línea parece fallar algo menos de lo nominal.</p></div><div class="prose"><p>Casi nunca se conoce <span class="math">\lambda</span>: se estima. Ronald Fisher mostró en 1922 y 1924 que cada parámetro estimado resta un grado de libertad, corrigiendo a Pearson, que usaba <span class="math">k-1</span> en todos los casos.</p></div><div class="enunciado enunciado-teorema" id="inf09-fisher-gl"><p class="enunciado-t"><b>Teorema 9.8</b> <span class="nombre">(grados de libertad con parámetros estimados)</span></p><p>Sea <span class="math">p=p(\theta)</span> con <span class="math">\theta\in\mathbb R^m</span>, <span class="math">m&lt;k-1</span>, una familia regular (las <span class="math">p_j</span> positivas, con derivadas continuas y la matriz <span class="math">k\times m</span> de derivadas <span class="math">\partial p_j/\partial\theta_l</span> de rango <span class="math">m</span>). Si <span class="math">\hat\theta</span> es el EMV con los conteos agrupados, entonces bajo <span class="math">H_0</span></p><div class="math-display">X^2=\sum_j\frac{\big(N_j-np_j(\hat\theta)\big)^2}{np_j(\hat\theta)}\xrightarrow{d}\chi^2_{k-1-m}.</div></div><div class="prose"><p>Se enuncia con su idea. Al estimar <span class="math">\theta</span> con los mismos conteos, el vector de esperados se acerca a los datos todo lo que el modelo permite: en la escala de la demostración anterior, el vector estandarizado se proyecta además sobre el plano tangente de dimensión <span class="math">m</span> a la superficie <span class="math">\{p(\theta)\}</span>, y lo que queda vive en un subespacio de dimensión <span class="math">k-1-m</span>. La prueba completa usa el desarrollo de Taylor de la ecuación de verosimilitud del <a href="03-metodos-de-estimacion.html">cap. 3</a> y está en el libro de Cramér (1946).</p><p>Hay una trampa fina. Si <span class="math">\hat\theta</span> se calcula con los datos <b>sin agrupar</b> (la media de los 60 días, por ejemplo), el límite ya no es exactamente <span class="math">\chi^2_{k-1-m}</span>: Herman Chernoff y Erich Lehmann probaron en 1954 que queda entre <span class="math">\chi^2_{k-1-m}</span> y <span class="math">\chi^2_{k-1}</span>. Con la Poisson la diferencia es pequeña, y el laboratorio 3 la mide.</p></div><div class="enunciado enunciado-ejemplo" id="inf09-ej-estimado"><p class="enunciado-t"><b>Ejemplo 9.9</b> <span class="nombre">(las fallas contra una Poisson ajustada)</span></p><p>Con <span class="math">\hat\lambda=\bar x=2{,}1167</span>, los esperados son <span class="math">7{,}23</span>, <span class="math">15{,}29</span>, <span class="math">16{,}19</span>, <span class="math">11{,}42</span>, <span class="math">6{,}04</span> y <span class="math">3{,}83</span>, los aportes <span class="math">0{,}08</span>, <span class="math">0{,}19</span>, <span class="math">0{,}30</span>, <span class="math">0{,}02</span>, <span class="math">0{,}69</span> y <span class="math">1{,}23</span>, y <span class="math">X^2=2{,}508</span>. Hay <span class="math">6-1-1=4</span> grados: valor p <span class="math">0{,}643</span>. Usar <span class="math">k-1=5</span> grados daría <span class="math">0{,}775</span>, una prueba conservadora que rechaza menos de lo que debe. Con el EMV de los conteos agrupados, <span class="math">\hat\lambda=2{,}1124</span>, sale <span class="math">X^2=2{,}518</span> y <span class="math">p=0{,}641</span>: aquí la sutileza de Chernoff-Lehmann no cambia nada. Una sola celda espera menos de 5 (la última, 3,83), dentro de la regla de Cochran.</p></div><figure class="fig fig-comparacion" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Barras pareadas para las seis clases de fallas por día: días observados 8, 17, 14, 11, 4 y 6, y esperados con la Poisson ajustada de parámetro 2,1167: 7,23, 15,29, 16,19, 11,42, 6,04 y 3,83. Debajo, una franja de seis casillas coloreadas por el aporte de cada celda a la chi-cuadrado: 0,08, 0,19, 0,30, 0,02, 0,69 y 1,23, total 2,508.">
+<path d="M60.0 250.0 L720.0 250.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="254.0" class="t t-s t-m" text-anchor="end">0</text>
+<path d="M60.0 195.0 L720.0 195.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="199.0" class="t t-s t-m" text-anchor="end">5</text>
+<path d="M60.0 140.0 L720.0 140.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="144.0" class="t t-s t-m" text-anchor="end">10</text>
+<path d="M60.0 85.0 L720.0 85.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="89.0" class="t t-s t-m" text-anchor="end">15</text>
+<path d="M60.0 30.0 L720.0 30.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="34.0" class="t t-s t-m" text-anchor="end">20</text>
+<path d="M60.0 250.0 L720.0 250.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="60.0" y="22.0" class="t t-s t-m" text-anchor="start">días</text>
+<rect x="79.0" y="162.0" width="34.0" height="88.0" rx="1" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<rect x="117.0" y="170.5" width="34.0" height="79.5" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="96.0" y="157.0" class="t t-s t-b" text-anchor="middle">8</text>
+<text x="134.0" y="165.5" class="t t-s" text-anchor="middle" style="fill:var(--good)">7,23</text>
+<text x="115.0" y="266.0" class="t t-s t-m" text-anchor="middle">0 fallas</text>
+<rect x="189.0" y="63.0" width="34.0" height="187.0" rx="1" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<rect x="227.0" y="81.8" width="34.0" height="168.2" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="206.0" y="58.0" class="t t-s t-b" text-anchor="middle">17</text>
+<text x="244.0" y="76.8" class="t t-s" text-anchor="middle" style="fill:var(--good)">15,29</text>
+<text x="225.0" y="266.0" class="t t-s t-m" text-anchor="middle">1 fallas</text>
+<rect x="299.0" y="96.0" width="34.0" height="154.0" rx="1" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<rect x="337.0" y="71.9" width="34.0" height="178.1" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="316.0" y="91.0" class="t t-s t-b" text-anchor="middle">14</text>
+<text x="354.0" y="66.9" class="t t-s" text-anchor="middle" style="fill:var(--good)">16,19</text>
+<text x="335.0" y="266.0" class="t t-s t-m" text-anchor="middle">2 fallas</text>
+<rect x="409.0" y="129.0" width="34.0" height="121.0" rx="1" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<rect x="447.0" y="124.4" width="34.0" height="125.6" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="426.0" y="124.0" class="t t-s t-b" text-anchor="middle">11</text>
+<text x="464.0" y="119.4" class="t t-s" text-anchor="middle" style="fill:var(--good)">11,42</text>
+<text x="445.0" y="266.0" class="t t-s t-m" text-anchor="middle">3 fallas</text>
+<rect x="519.0" y="206.0" width="34.0" height="44.0" rx="1" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<rect x="557.0" y="183.5" width="34.0" height="66.5" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="536.0" y="201.0" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="574.0" y="178.5" class="t t-s" text-anchor="middle" style="fill:var(--good)">6,04</text>
+<text x="555.0" y="266.0" class="t t-s t-m" text-anchor="middle">4 fallas</text>
+<rect x="629.0" y="184.0" width="34.0" height="66.0" rx="1" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<rect x="667.0" y="207.9" width="34.0" height="42.1" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="646.0" y="179.0" class="t t-s t-b" text-anchor="middle">6</text>
+<text x="684.0" y="202.9" class="t t-s" text-anchor="middle" style="fill:var(--good)">3,83</text>
+<text x="665.0" y="266.0" class="t t-s t-m" text-anchor="middle">≥5 fallas</text>
+<text x="64.0" y="290.0" class="t t-s t-m" text-anchor="start">aporte (O − E)²/E</text>
+<rect x="65.0" y="298.0" width="100.0" height="40.0" rx="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4;fill-opacity:0.15"/>
+<text x="115.0" y="323.0" class="t t-b" text-anchor="middle">0,08</text>
+<rect x="175.0" y="298.0" width="100.0" height="40.0" rx="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4;fill-opacity:0.21"/>
+<text x="225.0" y="323.0" class="t t-b" text-anchor="middle">0,19</text>
+<rect x="285.0" y="298.0" width="100.0" height="40.0" rx="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4;fill-opacity:0.27"/>
+<text x="335.0" y="323.0" class="t t-b" text-anchor="middle">0,30</text>
+<rect x="395.0" y="298.0" width="100.0" height="40.0" rx="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4;fill-opacity:0.11"/>
+<text x="445.0" y="323.0" class="t t-b" text-anchor="middle">0,02</text>
+<rect x="505.0" y="298.0" width="100.0" height="40.0" rx="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4;fill-opacity:0.50"/>
+<text x="555.0" y="323.0" class="t t-b" text-anchor="middle">0,69</text>
+<rect x="615.0" y="298.0" width="100.0" height="40.0" rx="4" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.4;fill-opacity:0.81"/>
+<text x="665.0" y="323.0" class="t t-b" text-anchor="middle" style="fill:var(--card)">1,23</text>
+<text x="720.0" y="360.0" class="t t-s t-b" text-anchor="end">X² = 2,508 · 4 grados · p = 0,643</text>
+<rect x="530.0" y="34.0" width="14.0" height="10.0" rx="1" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<text x="550.0" y="43.0" class="t t-s" text-anchor="start">observados</text>
+<rect x="630.0" y="34.0" width="14.0" height="10.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="650.0" y="43.0" class="t t-s" text-anchor="start">esperados</text>
+</svg></div><figcaption><b>Lo observado contra lo esperado, celda por celda.</b> Barras pareadas para las seis clases de fallas por día: los días observados (8, 17, 14, 11, 4, 6) y los esperados con la Poisson ajustada (7,23; 15,29; 16,19; 11,42; 6,04; 3,83). Debajo, una franja de seis casillas coloreadas por el aporte de cada celda a la χ²: la de cuatro fallas (0,69) y la de cinco o más (1,23) son las más oscuras. Total <span class="math">2{,}508</span>.</figcaption></figure><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fallas por día: ajusta una Poisson, mueve λ y mira cómo cada celda aporta a la χ²</h3></div><p class="hint">Mueve <span class="math">\lambda</span> y mira las barras de los esperados <span class="math">60\,p_j(\lambda)</span> junto a los 60 días observados; la franja de abajo colorea el aporte <span class="math">(O_j-E_j)^2/E_j</span> de cada celda. La lectura da <span class="math">X^2</span>, sus grados y el valor p. El botón «EMV» pone <span class="math">\hat\lambda=2{,}1167</span> y descuenta un grado; el botón «Nominal» pone <span class="math">\lambda=2{,}5</span>, que se fija antes de ver los datos, con 5 grados. El mínimo de <span class="math">X^2</span> cae muy cerca del EMV: es el <b>estimador de mínima χ²</b> (<i>minimum chi-square estimator</i>).</p><style>
+[id="09-lab-1"] canvas{max-width:700px;margin:0 auto}
+[id="09-lab-1"] .i9a-chk{display:flex;gap:.5rem;align-items:center;font-size:.95rem;margin:.3rem 0}
+</style>
+<div class="ctls">
+  <label class="ctl">λ (fallas por día) = <output id="i9a-l-o"></output>
+    <input id="i9a-l" type="range" min="0.8" max="4.5" step="0.0001" value="2.5"></label>
+</div>
+<label class="i9a-chk"><input type="checkbox" id="i9a-est"> λ se estimó con estos mismos datos (resta un grado)</label>
+<div class="btns">
+  <button type="button" class="primary" id="i9a-emv">EMV: λ̂ = 2,1167</button>
+  <button type="button" id="i9a-nom">Nominal: λ = 2,5</button>
+  <button type="button" id="i9a-min">Mínima χ²</button>
+</div>
+<canvas id="i9a-cv" role="img" aria-label="Barras pareadas de los días observados y los esperados con la Poisson de parámetro lambda en seis clases de fallas por día (0, 1, 2, 3, 4 y 5 o más), y debajo una franja de seis casillas coloreadas por el aporte de cada celda a la chi-cuadrado."></canvas>
+<p class="hint">Los esperados son 60·P(clase) con la Poisson de parámetro λ. La franja de abajo es el aporte (O − E)²/E de cada celda: más oscura, más aporta.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>días observados</span><span><i style="background:var(--good)"></i>días esperados</span><span><i style="background:var(--warm)"></i>aporte a la χ²</span></div>
+<div class="readout texto" id="i9a-out" aria-live="polite"></div></div><figure class="fig fig-comparacion" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Densidades chi-cuadrado con 4 grados (verde) y con 5 grados (naranja) entre 0 y 16, con una línea vertical en X cuadrado igual a 2,508. El área a la derecha de la línea es el valor p: 0,643 con 4 grados y 0,775 con 5. Los cuantiles del 5 % superior, 9,49 y 11,07, están marcados en el eje.">
+<path d="M60.0 290.0 L700.0 290.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="294.0" class="t t-s t-m" text-anchor="end">0,00</text>
+<path d="M60.0 225.0 L700.0 225.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="229.0" class="t t-s t-m" text-anchor="end">0,05</text>
+<path d="M60.0 160.0 L700.0 160.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="164.0" class="t t-s t-m" text-anchor="end">0,10</text>
+<path d="M60.0 95.0 L700.0 95.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="99.0" class="t t-s t-m" text-anchor="end">0,15</text>
+<path d="M60.0 30.0 L700.0 30.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="34.0" class="t t-s t-m" text-anchor="end">0,20</text>
+<text x="60.0" y="305.0" class="t t-s t-m" text-anchor="middle">0</text>
+<text x="140.0" y="305.0" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="220.0" y="305.0" class="t t-s t-m" text-anchor="middle">4</text>
+<text x="300.0" y="305.0" class="t t-s t-m" text-anchor="middle">6</text>
+<text x="380.0" y="305.0" class="t t-s t-m" text-anchor="middle">8</text>
+<text x="460.0" y="305.0" class="t t-s t-m" text-anchor="middle">10</text>
+<text x="540.0" y="305.0" class="t t-s t-m" text-anchor="middle">12</text>
+<text x="620.0" y="305.0" class="t t-s t-m" text-anchor="middle">14</text>
+<text x="700.0" y="305.0" class="t t-s t-m" text-anchor="middle">16</text>
+<path d="M60.0 290.0 L700.0 290.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="322.0" class="t t-s t-m" text-anchor="middle">valor de X²</text>
+<path d="M160.3 290.0 L161.7 58.3 L163.3 59.3 L164.9 60.3 L166.5 61.5 L168.1 62.6 L169.7 63.8 L171.3 65.1 L172.9 66.4 L174.5 67.7 L176.1 69.0 L177.7 70.4 L179.3 71.9 L181.0 73.3 L182.6 74.8 L184.2 76.3 L185.8 77.8 L187.4 79.4 L189.0 81.0 L190.6 82.6 L192.2 84.2 L193.8 85.8 L195.4 87.5 L197.0 89.1 L198.6 90.8 L200.2 92.5 L201.8 94.2 L203.4 95.9 L205.0 97.7 L206.6 99.4 L208.2 101.1 L209.8 102.9 L211.4 104.6 L213.0 106.4 L214.6 108.1 L216.2 109.9 L217.8 111.6 L219.4 113.4 L221.0 115.2 L222.6 116.9 L224.2 118.7 L225.8 120.4 L227.4 122.2 L229.0 124.0 L230.6 125.7 L232.2 127.4 L233.8 129.2 L235.4 130.9 L237.0 132.7 L238.6 134.4 L240.2 136.1 L241.8 137.8 L243.4 139.5 L245.0 141.2 L246.6 142.9 L248.2 144.6 L249.8 146.2 L251.4 147.9 L253.0 149.6 L254.6 151.2 L256.2 152.8 L257.8 154.4 L259.4 156.1 L261.1 157.7 L262.7 159.3 L264.3 160.8 L265.9 162.4 L267.5 164.0 L269.1 165.5 L270.7 167.0 L272.3 168.6 L273.9 170.1 L275.5 171.6 L277.1 173.0 L278.7 174.5 L280.3 176.0 L281.9 177.4 L283.5 178.9 L285.1 180.3 L286.7 181.7 L288.3 183.1 L289.9 184.5 L291.5 185.8 L293.1 187.2 L294.7 188.6 L296.3 189.9 L297.9 191.2 L299.5 192.5 L301.1 193.8 L302.7 195.1 L304.3 196.4 L305.9 197.6 L307.5 198.8 L309.1 200.1 L310.7 201.3 L312.3 202.5 L313.9 203.7 L315.5 204.9 L317.1 206.0 L318.7 207.2 L320.3 208.3 L321.9 209.4 L323.5 210.6 L325.1 211.7 L326.7 212.8 L328.3 213.8 L329.9 214.9 L331.5 215.9 L333.1 217.0 L334.7 218.0 L336.3 219.0 L337.9 220.0 L339.5 221.0 L341.2 222.0 L342.8 223.0 L344.4 223.9 L346.0 224.9 L347.6 225.8 L349.2 226.7 L350.8 227.6 L352.4 228.5 L354.0 229.4 L355.6 230.3 L357.2 231.2 L358.8 232.0 L360.4 232.9 L362.0 233.7 L363.6 234.5 L365.2 235.3 L366.8 236.1 L368.4 236.9 L370.0 237.7 L371.6 238.5 L373.2 239.3 L374.8 240.0 L376.4 240.7 L378.0 241.5 L379.6 242.2 L381.2 242.9 L382.8 243.6 L384.4 244.3 L386.0 245.0 L387.6 245.7 L389.2 246.3 L390.8 247.0 L392.4 247.6 L394.0 248.3 L395.6 248.9 L397.2 249.5 L398.8 250.1 L400.4 250.8 L402.0 251.4 L403.6 251.9 L405.2 252.5 L406.8 253.1 L408.4 253.7 L410.0 254.2 L411.6 254.8 L413.2 255.3 L414.8 255.8 L416.4 256.4 L418.0 256.9 L419.6 257.4 L421.3 257.9 L422.9 258.4 L424.5 258.9 L426.1 259.4 L427.7 259.8 L429.3 260.3 L430.9 260.8 L432.5 261.2 L434.1 261.7 L435.7 262.1 L437.3 262.6 L438.9 263.0 L440.5 263.4 L442.1 263.8 L443.7 264.2 L445.3 264.6 L446.9 265.0 L448.5 265.4 L450.1 265.8 L451.7 266.2 L453.3 266.6 L454.9 267.0 L456.5 267.3 L458.1 267.7 L459.7 268.0 L461.3 268.4 L462.9 268.7 L464.5 269.1 L466.1 269.4 L467.7 269.7 L469.3 270.1 L470.9 270.4 L472.5 270.7 L474.1 271.0 L475.7 271.3 L477.3 271.6 L478.9 271.9 L480.5 272.2 L482.1 272.5 L483.7 272.8 L485.3 273.0 L486.9 273.3 L488.5 273.6 L490.1 273.8 L491.7 274.1 L493.3 274.4 L494.9 274.6 L496.5 274.9 L498.1 275.1 L499.7 275.4 L501.4 275.6 L503.0 275.8 L504.6 276.1 L506.2 276.3 L507.8 276.5 L509.4 276.7 L511.0 276.9 L512.6 277.2 L514.2 277.4 L515.8 277.6 L517.4 277.8 L519.0 278.0 L520.6 278.2 L522.2 278.4 L523.8 278.6 L525.4 278.7 L527.0 278.9 L528.6 279.1 L530.2 279.3 L531.8 279.5 L533.4 279.6 L535.0 279.8 L536.6 280.0 L538.2 280.1 L539.8 280.3 L541.4 280.5 L543.0 280.6 L544.6 280.8 L546.2 280.9 L547.8 281.1 L549.4 281.2 L551.0 281.4 L552.6 281.5 L554.2 281.7 L555.8 281.8 L557.4 281.9 L559.0 282.1 L560.6 282.2 L562.2 282.3 L563.8 282.5 L565.4 282.6 L567.0 282.7 L568.6 282.8 L570.2 283.0 L571.8 283.1 L573.4 283.2 L575.0 283.3 L576.6 283.4 L578.2 283.5 L579.8 283.6 L581.5 283.7 L583.1 283.8 L584.7 284.0 L586.3 284.1 L587.9 284.2 L589.5 284.3 L591.1 284.4 L592.7 284.4 L594.3 284.5 L595.9 284.6 L597.5 284.7 L599.1 284.8 L600.7 284.9 L602.3 285.0 L603.9 285.1 L605.5 285.2 L607.1 285.2 L608.7 285.3 L610.3 285.4 L611.9 285.5 L613.5 285.6 L615.1 285.6 L616.7 285.7 L618.3 285.8 L619.9 285.8 L621.5 285.9 L623.1 286.0 L624.7 286.1 L626.3 286.1 L627.9 286.2 L629.5 286.3 L631.1 286.3 L632.7 286.4 L634.3 286.4 L635.9 286.5 L637.5 286.6 L639.1 286.6 L640.7 286.7 L642.3 286.7 L643.9 286.8 L645.5 286.8 L647.1 286.9 L648.7 287.0 L650.3 287.0 L651.9 287.1 L653.5 287.1 L655.1 287.2 L656.7 287.2 L658.3 287.3 L659.9 287.3 L661.6 287.3 L663.2 287.4 L664.8 287.4 L666.4 287.5 L668.0 287.5 L669.6 287.6 L671.2 287.6 L672.8 287.7 L674.4 287.7 L676.0 287.7 L677.6 287.8 L679.2 287.8 L680.8 287.8 L682.4 287.9 L684.0 287.9 L685.6 288.0 L687.2 288.0 L688.8 288.0 L690.4 288.1 L692.0 288.1 L693.6 288.1 L695.2 288.2 L696.8 288.2 L698.4 288.2 L700.0 288.3 L700.0 290.0 Z" style="stroke:none;stroke-width:1.4;fill:var(--good-soft);fill-opacity:0.55"/>
+<path d="M160.3 290.0 L161.7 93.4 L163.3 92.7 L164.9 92.1 L166.5 91.6 L168.1 91.1 L169.7 90.7 L171.3 90.4 L172.9 90.1 L174.5 89.9 L176.1 89.7 L177.7 89.6 L179.3 89.6 L181.0 89.6 L182.6 89.6 L184.2 89.7 L185.8 89.9 L187.4 90.1 L189.0 90.4 L190.6 90.7 L192.2 91.0 L193.8 91.4 L195.4 91.8 L197.0 92.3 L198.6 92.8 L200.2 93.4 L201.8 93.9 L203.4 94.6 L205.0 95.2 L206.6 95.9 L208.2 96.6 L209.8 97.4 L211.4 98.2 L213.0 99.0 L214.6 99.8 L216.2 100.7 L217.8 101.6 L219.4 102.5 L221.0 103.4 L222.6 104.4 L224.2 105.4 L225.8 106.4 L227.4 107.4 L229.0 108.4 L230.6 109.5 L232.2 110.6 L233.8 111.7 L235.4 112.8 L237.0 113.9 L238.6 115.1 L240.2 116.2 L241.8 117.4 L243.4 118.6 L245.0 119.8 L246.6 121.0 L248.2 122.2 L249.8 123.4 L251.4 124.6 L253.0 125.9 L254.6 127.1 L256.2 128.4 L257.8 129.6 L259.4 130.9 L261.1 132.2 L262.7 133.5 L264.3 134.7 L265.9 136.0 L267.5 137.3 L269.1 138.6 L270.7 139.9 L272.3 141.2 L273.9 142.5 L275.5 143.8 L277.1 145.1 L278.7 146.4 L280.3 147.7 L281.9 149.0 L283.5 150.3 L285.1 151.6 L286.7 152.9 L288.3 154.1 L289.9 155.4 L291.5 156.7 L293.1 158.0 L294.7 159.3 L296.3 160.6 L297.9 161.8 L299.5 163.1 L301.1 164.4 L302.7 165.6 L304.3 166.9 L305.9 168.1 L307.5 169.4 L309.1 170.6 L310.7 171.9 L312.3 173.1 L313.9 174.3 L315.5 175.5 L317.1 176.8 L318.7 178.0 L320.3 179.2 L321.9 180.4 L323.5 181.5 L325.1 182.7 L326.7 183.9 L328.3 185.1 L329.9 186.2 L331.5 187.4 L333.1 188.5 L334.7 189.6 L336.3 190.8 L337.9 191.9 L339.5 193.0 L341.2 194.1 L342.8 195.2 L344.4 196.3 L346.0 197.4 L347.6 198.4 L349.2 199.5 L350.8 200.6 L352.4 201.6 L354.0 202.7 L355.6 203.7 L357.2 204.7 L358.8 205.7 L360.4 206.7 L362.0 207.7 L363.6 208.7 L365.2 209.7 L366.8 210.7 L368.4 211.6 L370.0 212.6 L371.6 213.5 L373.2 214.5 L374.8 215.4 L376.4 216.3 L378.0 217.2 L379.6 218.1 L381.2 219.0 L382.8 219.9 L384.4 220.8 L386.0 221.7 L387.6 222.5 L389.2 223.4 L390.8 224.2 L392.4 225.0 L394.0 225.9 L395.6 226.7 L397.2 227.5 L398.8 228.3 L400.4 229.1 L402.0 229.9 L403.6 230.7 L405.2 231.4 L406.8 232.2 L408.4 232.9 L410.0 233.7 L411.6 234.4 L413.2 235.2 L414.8 235.9 L416.4 236.6 L418.0 237.3 L419.6 238.0 L421.3 238.7 L422.9 239.4 L424.5 240.0 L426.1 240.7 L427.7 241.4 L429.3 242.0 L430.9 242.7 L432.5 243.3 L434.1 243.9 L435.7 244.6 L437.3 245.2 L438.9 245.8 L440.5 246.4 L442.1 247.0 L443.7 247.6 L445.3 248.1 L446.9 248.7 L448.5 249.3 L450.1 249.8 L451.7 250.4 L453.3 250.9 L454.9 251.5 L456.5 252.0 L458.1 252.5 L459.7 253.1 L461.3 253.6 L462.9 254.1 L464.5 254.6 L466.1 255.1 L467.7 255.6 L469.3 256.1 L470.9 256.5 L472.5 257.0 L474.1 257.5 L475.7 257.9 L477.3 258.4 L478.9 258.8 L480.5 259.3 L482.1 259.7 L483.7 260.1 L485.3 260.6 L486.9 261.0 L488.5 261.4 L490.1 261.8 L491.7 262.2 L493.3 262.6 L494.9 263.0 L496.5 263.4 L498.1 263.8 L499.7 264.2 L501.4 264.5 L503.0 264.9 L504.6 265.3 L506.2 265.6 L507.8 266.0 L509.4 266.3 L511.0 266.7 L512.6 267.0 L514.2 267.4 L515.8 267.7 L517.4 268.0 L519.0 268.3 L520.6 268.7 L522.2 269.0 L523.8 269.3 L525.4 269.6 L527.0 269.9 L528.6 270.2 L530.2 270.5 L531.8 270.8 L533.4 271.1 L535.0 271.3 L536.6 271.6 L538.2 271.9 L539.8 272.2 L541.4 272.4 L543.0 272.7 L544.6 272.9 L546.2 273.2 L547.8 273.4 L549.4 273.7 L551.0 273.9 L552.6 274.2 L554.2 274.4 L555.8 274.7 L557.4 274.9 L559.0 275.1 L560.6 275.3 L562.2 275.6 L563.8 275.8 L565.4 276.0 L567.0 276.2 L568.6 276.4 L570.2 276.6 L571.8 276.8 L573.4 277.0 L575.0 277.2 L576.6 277.4 L578.2 277.6 L579.8 277.8 L581.5 278.0 L583.1 278.2 L584.7 278.4 L586.3 278.5 L587.9 278.7 L589.5 278.9 L591.1 279.1 L592.7 279.2 L594.3 279.4 L595.9 279.5 L597.5 279.7 L599.1 279.9 L600.7 280.0 L602.3 280.2 L603.9 280.3 L605.5 280.5 L607.1 280.6 L608.7 280.8 L610.3 280.9 L611.9 281.1 L613.5 281.2 L615.1 281.3 L616.7 281.5 L618.3 281.6 L619.9 281.7 L621.5 281.9 L623.1 282.0 L624.7 282.1 L626.3 282.2 L627.9 282.4 L629.5 282.5 L631.1 282.6 L632.7 282.7 L634.3 282.8 L635.9 282.9 L637.5 283.1 L639.1 283.2 L640.7 283.3 L642.3 283.4 L643.9 283.5 L645.5 283.6 L647.1 283.7 L648.7 283.8 L650.3 283.9 L651.9 284.0 L653.5 284.1 L655.1 284.2 L656.7 284.3 L658.3 284.4 L659.9 284.4 L661.6 284.5 L663.2 284.6 L664.8 284.7 L666.4 284.8 L668.0 284.9 L669.6 285.0 L671.2 285.0 L672.8 285.1 L674.4 285.2 L676.0 285.3 L677.6 285.3 L679.2 285.4 L680.8 285.5 L682.4 285.6 L684.0 285.6 L685.6 285.7 L687.2 285.8 L688.8 285.8 L690.4 285.9 L692.0 286.0 L693.6 286.0 L695.2 286.1 L696.8 286.2 L698.4 286.2 L700.0 286.3 L700.0 290.0 Z" style="stroke:none;stroke-width:1.4;fill:var(--warm-soft);fill-opacity:0.55"/>
+<path d="M60.8 283.6 L62.4 271.1 L64.0 259.1 L65.6 247.5 L67.2 236.5 L68.8 225.9 L70.4 215.7 L72.0 206.0 L73.6 196.7 L75.2 187.8 L76.8 179.3 L78.4 171.1 L80.0 163.3 L81.6 155.9 L83.2 148.8 L84.8 142.1 L86.4 135.7 L88.0 129.6 L89.6 123.8 L91.2 118.2 L92.8 113.0 L94.4 108.1 L96.0 103.4 L97.6 98.9 L99.2 94.8 L100.9 90.8 L102.5 87.1 L104.1 83.6 L105.7 80.4 L107.3 77.3 L108.9 74.5 L110.5 71.8 L112.1 69.3 L113.7 67.1 L115.3 65.0 L116.9 63.0 L118.5 61.3 L120.1 59.7 L121.7 58.2 L123.3 56.9 L124.9 55.7 L126.5 54.7 L128.1 53.8 L129.7 53.0 L131.3 52.4 L132.9 51.9 L134.5 51.5 L136.1 51.2 L137.7 51.0 L139.3 50.9 L140.9 50.9 L142.5 51.0 L144.1 51.2 L145.7 51.5 L147.3 51.8 L148.9 52.3 L150.5 52.8 L152.1 53.4 L153.7 54.0 L155.3 54.7 L156.9 55.5 L158.5 56.4 L160.1 57.3 L161.7 58.3 L163.3 59.3 L164.9 60.3 L166.5 61.5 L168.1 62.6 L169.7 63.8 L171.3 65.1 L172.9 66.4 L174.5 67.7 L176.1 69.0 L177.7 70.4 L179.3 71.9 L181.0 73.3 L182.6 74.8 L184.2 76.3 L185.8 77.8 L187.4 79.4 L189.0 81.0 L190.6 82.6 L192.2 84.2 L193.8 85.8 L195.4 87.5 L197.0 89.1 L198.6 90.8 L200.2 92.5 L201.8 94.2 L203.4 95.9 L205.0 97.7 L206.6 99.4 L208.2 101.1 L209.8 102.9 L211.4 104.6 L213.0 106.4 L214.6 108.1 L216.2 109.9 L217.8 111.6 L219.4 113.4 L221.0 115.2 L222.6 116.9 L224.2 118.7 L225.8 120.4 L227.4 122.2 L229.0 124.0 L230.6 125.7 L232.2 127.4 L233.8 129.2 L235.4 130.9 L237.0 132.7 L238.6 134.4 L240.2 136.1 L241.8 137.8 L243.4 139.5 L245.0 141.2 L246.6 142.9 L248.2 144.6 L249.8 146.2 L251.4 147.9 L253.0 149.6 L254.6 151.2 L256.2 152.8 L257.8 154.4 L259.4 156.1 L261.1 157.7 L262.7 159.3 L264.3 160.8 L265.9 162.4 L267.5 164.0 L269.1 165.5 L270.7 167.0 L272.3 168.6 L273.9 170.1 L275.5 171.6 L277.1 173.0 L278.7 174.5 L280.3 176.0 L281.9 177.4 L283.5 178.9 L285.1 180.3 L286.7 181.7 L288.3 183.1 L289.9 184.5 L291.5 185.8 L293.1 187.2 L294.7 188.6 L296.3 189.9 L297.9 191.2 L299.5 192.5 L301.1 193.8 L302.7 195.1 L304.3 196.4 L305.9 197.6 L307.5 198.8 L309.1 200.1 L310.7 201.3 L312.3 202.5 L313.9 203.7 L315.5 204.9 L317.1 206.0 L318.7 207.2 L320.3 208.3 L321.9 209.4 L323.5 210.6 L325.1 211.7 L326.7 212.8 L328.3 213.8 L329.9 214.9 L331.5 215.9 L333.1 217.0 L334.7 218.0 L336.3 219.0 L337.9 220.0 L339.5 221.0 L341.2 222.0 L342.8 223.0 L344.4 223.9 L346.0 224.9 L347.6 225.8 L349.2 226.7 L350.8 227.6 L352.4 228.5 L354.0 229.4 L355.6 230.3 L357.2 231.2 L358.8 232.0 L360.4 232.9 L362.0 233.7 L363.6 234.5 L365.2 235.3 L366.8 236.1 L368.4 236.9 L370.0 237.7 L371.6 238.5 L373.2 239.3 L374.8 240.0 L376.4 240.7 L378.0 241.5 L379.6 242.2 L381.2 242.9 L382.8 243.6 L384.4 244.3 L386.0 245.0 L387.6 245.7 L389.2 246.3 L390.8 247.0 L392.4 247.6 L394.0 248.3 L395.6 248.9 L397.2 249.5 L398.8 250.1 L400.4 250.8 L402.0 251.4 L403.6 251.9 L405.2 252.5 L406.8 253.1 L408.4 253.7 L410.0 254.2 L411.6 254.8 L413.2 255.3 L414.8 255.8 L416.4 256.4 L418.0 256.9 L419.6 257.4 L421.3 257.9 L422.9 258.4 L424.5 258.9 L426.1 259.4 L427.7 259.8 L429.3 260.3 L430.9 260.8 L432.5 261.2 L434.1 261.7 L435.7 262.1 L437.3 262.6 L438.9 263.0 L440.5 263.4 L442.1 263.8 L443.7 264.2 L445.3 264.6 L446.9 265.0 L448.5 265.4 L450.1 265.8 L451.7 266.2 L453.3 266.6 L454.9 267.0 L456.5 267.3 L458.1 267.7 L459.7 268.0 L461.3 268.4 L462.9 268.7 L464.5 269.1 L466.1 269.4 L467.7 269.7 L469.3 270.1 L470.9 270.4 L472.5 270.7 L474.1 271.0 L475.7 271.3 L477.3 271.6 L478.9 271.9 L480.5 272.2 L482.1 272.5 L483.7 272.8 L485.3 273.0 L486.9 273.3 L488.5 273.6 L490.1 273.8 L491.7 274.1 L493.3 274.4 L494.9 274.6 L496.5 274.9 L498.1 275.1 L499.7 275.4 L501.4 275.6 L503.0 275.8 L504.6 276.1 L506.2 276.3 L507.8 276.5 L509.4 276.7 L511.0 276.9 L512.6 277.2 L514.2 277.4 L515.8 277.6 L517.4 277.8 L519.0 278.0 L520.6 278.2 L522.2 278.4 L523.8 278.6 L525.4 278.7 L527.0 278.9 L528.6 279.1 L530.2 279.3 L531.8 279.5 L533.4 279.6 L535.0 279.8 L536.6 280.0 L538.2 280.1 L539.8 280.3 L541.4 280.5 L543.0 280.6 L544.6 280.8 L546.2 280.9 L547.8 281.1 L549.4 281.2 L551.0 281.4 L552.6 281.5 L554.2 281.7 L555.8 281.8 L557.4 281.9 L559.0 282.1 L560.6 282.2 L562.2 282.3 L563.8 282.5 L565.4 282.6 L567.0 282.7 L568.6 282.8 L570.2 283.0 L571.8 283.1 L573.4 283.2 L575.0 283.3 L576.6 283.4 L578.2 283.5 L579.8 283.6 L581.5 283.7 L583.1 283.8 L584.7 284.0 L586.3 284.1 L587.9 284.2 L589.5 284.3 L591.1 284.4 L592.7 284.4 L594.3 284.5 L595.9 284.6 L597.5 284.7 L599.1 284.8 L600.7 284.9 L602.3 285.0 L603.9 285.1 L605.5 285.2 L607.1 285.2 L608.7 285.3 L610.3 285.4 L611.9 285.5 L613.5 285.6 L615.1 285.6 L616.7 285.7 L618.3 285.8 L619.9 285.8 L621.5 285.9 L623.1 286.0 L624.7 286.1 L626.3 286.1 L627.9 286.2 L629.5 286.3 L631.1 286.3 L632.7 286.4 L634.3 286.4 L635.9 286.5 L637.5 286.6 L639.1 286.6 L640.7 286.7 L642.3 286.7 L643.9 286.8 L645.5 286.8 L647.1 286.9 L648.7 287.0 L650.3 287.0 L651.9 287.1 L653.5 287.1 L655.1 287.2 L656.7 287.2 L658.3 287.3 L659.9 287.3 L661.6 287.3 L663.2 287.4 L664.8 287.4 L666.4 287.5 L668.0 287.5 L669.6 287.6 L671.2 287.6 L672.8 287.7 L674.4 287.7 L676.0 287.7 L677.6 287.8 L679.2 287.8 L680.8 287.8 L682.4 287.9 L684.0 287.9 L685.6 288.0 L687.2 288.0 L688.8 288.0 L690.4 288.1 L692.0 288.1 L693.6 288.1 L695.2 288.2 L696.8 288.2 L698.4 288.2 L700.0 288.3" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<path d="M60.8 289.5 L62.4 287.5 L64.0 284.8 L65.6 281.5 L67.2 277.9 L68.8 274.0 L70.4 269.8 L72.0 265.5 L73.6 261.0 L75.2 256.5 L76.8 251.8 L78.4 247.1 L80.0 242.3 L81.6 237.6 L83.2 232.8 L84.8 228.0 L86.4 223.3 L88.0 218.6 L89.6 213.9 L91.2 209.3 L92.8 204.7 L94.4 200.2 L96.0 195.8 L97.6 191.4 L99.2 187.1 L100.9 182.9 L102.5 178.8 L104.1 174.8 L105.7 170.9 L107.3 167.0 L108.9 163.3 L110.5 159.6 L112.1 156.1 L113.7 152.6 L115.3 149.3 L116.9 146.0 L118.5 142.9 L120.1 139.8 L121.7 136.9 L123.3 134.0 L124.9 131.3 L126.5 128.6 L128.1 126.1 L129.7 123.6 L131.3 121.3 L132.9 119.0 L134.5 116.9 L136.1 114.8 L137.7 112.8 L139.3 110.9 L140.9 109.1 L142.5 107.4 L144.1 105.8 L145.7 104.3 L147.3 102.8 L148.9 101.5 L150.5 100.2 L152.1 99.0 L153.7 97.9 L155.3 96.8 L156.9 95.9 L158.5 95.0 L160.1 94.2 L161.7 93.4 L163.3 92.7 L164.9 92.1 L166.5 91.6 L168.1 91.1 L169.7 90.7 L171.3 90.4 L172.9 90.1 L174.5 89.9 L176.1 89.7 L177.7 89.6 L179.3 89.6 L181.0 89.6 L182.6 89.6 L184.2 89.7 L185.8 89.9 L187.4 90.1 L189.0 90.4 L190.6 90.7 L192.2 91.0 L193.8 91.4 L195.4 91.8 L197.0 92.3 L198.6 92.8 L200.2 93.4 L201.8 93.9 L203.4 94.6 L205.0 95.2 L206.6 95.9 L208.2 96.6 L209.8 97.4 L211.4 98.2 L213.0 99.0 L214.6 99.8 L216.2 100.7 L217.8 101.6 L219.4 102.5 L221.0 103.4 L222.6 104.4 L224.2 105.4 L225.8 106.4 L227.4 107.4 L229.0 108.4 L230.6 109.5 L232.2 110.6 L233.8 111.7 L235.4 112.8 L237.0 113.9 L238.6 115.1 L240.2 116.2 L241.8 117.4 L243.4 118.6 L245.0 119.8 L246.6 121.0 L248.2 122.2 L249.8 123.4 L251.4 124.6 L253.0 125.9 L254.6 127.1 L256.2 128.4 L257.8 129.6 L259.4 130.9 L261.1 132.2 L262.7 133.5 L264.3 134.7 L265.9 136.0 L267.5 137.3 L269.1 138.6 L270.7 139.9 L272.3 141.2 L273.9 142.5 L275.5 143.8 L277.1 145.1 L278.7 146.4 L280.3 147.7 L281.9 149.0 L283.5 150.3 L285.1 151.6 L286.7 152.9 L288.3 154.1 L289.9 155.4 L291.5 156.7 L293.1 158.0 L294.7 159.3 L296.3 160.6 L297.9 161.8 L299.5 163.1 L301.1 164.4 L302.7 165.6 L304.3 166.9 L305.9 168.1 L307.5 169.4 L309.1 170.6 L310.7 171.9 L312.3 173.1 L313.9 174.3 L315.5 175.5 L317.1 176.8 L318.7 178.0 L320.3 179.2 L321.9 180.4 L323.5 181.5 L325.1 182.7 L326.7 183.9 L328.3 185.1 L329.9 186.2 L331.5 187.4 L333.1 188.5 L334.7 189.6 L336.3 190.8 L337.9 191.9 L339.5 193.0 L341.2 194.1 L342.8 195.2 L344.4 196.3 L346.0 197.4 L347.6 198.4 L349.2 199.5 L350.8 200.6 L352.4 201.6 L354.0 202.7 L355.6 203.7 L357.2 204.7 L358.8 205.7 L360.4 206.7 L362.0 207.7 L363.6 208.7 L365.2 209.7 L366.8 210.7 L368.4 211.6 L370.0 212.6 L371.6 213.5 L373.2 214.5 L374.8 215.4 L376.4 216.3 L378.0 217.2 L379.6 218.1 L381.2 219.0 L382.8 219.9 L384.4 220.8 L386.0 221.7 L387.6 222.5 L389.2 223.4 L390.8 224.2 L392.4 225.0 L394.0 225.9 L395.6 226.7 L397.2 227.5 L398.8 228.3 L400.4 229.1 L402.0 229.9 L403.6 230.7 L405.2 231.4 L406.8 232.2 L408.4 232.9 L410.0 233.7 L411.6 234.4 L413.2 235.2 L414.8 235.9 L416.4 236.6 L418.0 237.3 L419.6 238.0 L421.3 238.7 L422.9 239.4 L424.5 240.0 L426.1 240.7 L427.7 241.4 L429.3 242.0 L430.9 242.7 L432.5 243.3 L434.1 243.9 L435.7 244.6 L437.3 245.2 L438.9 245.8 L440.5 246.4 L442.1 247.0 L443.7 247.6 L445.3 248.1 L446.9 248.7 L448.5 249.3 L450.1 249.8 L451.7 250.4 L453.3 250.9 L454.9 251.5 L456.5 252.0 L458.1 252.5 L459.7 253.1 L461.3 253.6 L462.9 254.1 L464.5 254.6 L466.1 255.1 L467.7 255.6 L469.3 256.1 L470.9 256.5 L472.5 257.0 L474.1 257.5 L475.7 257.9 L477.3 258.4 L478.9 258.8 L480.5 259.3 L482.1 259.7 L483.7 260.1 L485.3 260.6 L486.9 261.0 L488.5 261.4 L490.1 261.8 L491.7 262.2 L493.3 262.6 L494.9 263.0 L496.5 263.4 L498.1 263.8 L499.7 264.2 L501.4 264.5 L503.0 264.9 L504.6 265.3 L506.2 265.6 L507.8 266.0 L509.4 266.3 L511.0 266.7 L512.6 267.0 L514.2 267.4 L515.8 267.7 L517.4 268.0 L519.0 268.3 L520.6 268.7 L522.2 269.0 L523.8 269.3 L525.4 269.6 L527.0 269.9 L528.6 270.2 L530.2 270.5 L531.8 270.8 L533.4 271.1 L535.0 271.3 L536.6 271.6 L538.2 271.9 L539.8 272.2 L541.4 272.4 L543.0 272.7 L544.6 272.9 L546.2 273.2 L547.8 273.4 L549.4 273.7 L551.0 273.9 L552.6 274.2 L554.2 274.4 L555.8 274.7 L557.4 274.9 L559.0 275.1 L560.6 275.3 L562.2 275.6 L563.8 275.8 L565.4 276.0 L567.0 276.2 L568.6 276.4 L570.2 276.6 L571.8 276.8 L573.4 277.0 L575.0 277.2 L576.6 277.4 L578.2 277.6 L579.8 277.8 L581.5 278.0 L583.1 278.2 L584.7 278.4 L586.3 278.5 L587.9 278.7 L589.5 278.9 L591.1 279.1 L592.7 279.2 L594.3 279.4 L595.9 279.5 L597.5 279.7 L599.1 279.9 L600.7 280.0 L602.3 280.2 L603.9 280.3 L605.5 280.5 L607.1 280.6 L608.7 280.8 L610.3 280.9 L611.9 281.1 L613.5 281.2 L615.1 281.3 L616.7 281.5 L618.3 281.6 L619.9 281.7 L621.5 281.9 L623.1 282.0 L624.7 282.1 L626.3 282.2 L627.9 282.4 L629.5 282.5 L631.1 282.6 L632.7 282.7 L634.3 282.8 L635.9 282.9 L637.5 283.1 L639.1 283.2 L640.7 283.3 L642.3 283.4 L643.9 283.5 L645.5 283.6 L647.1 283.7 L648.7 283.8 L650.3 283.9 L651.9 284.0 L653.5 284.1 L655.1 284.2 L656.7 284.3 L658.3 284.4 L659.9 284.4 L661.6 284.5 L663.2 284.6 L664.8 284.7 L666.4 284.8 L668.0 284.9 L669.6 285.0 L671.2 285.0 L672.8 285.1 L674.4 285.2 L676.0 285.3 L677.6 285.3 L679.2 285.4 L680.8 285.5 L682.4 285.6 L684.0 285.6 L685.6 285.7 L687.2 285.8 L688.8 285.8 L690.4 285.9 L692.0 286.0 L693.6 286.0 L695.2 286.1 L696.8 286.2 L698.4 286.2 L700.0 286.3" style="stroke:var(--warm);stroke-width:2.6;fill:none;stroke-dasharray:7 4"/>
+<path d="M160.3 290.0 L160.3 30.0" style="stroke:var(--ink);stroke-width:1.6;fill:none"/>
+<text x="166.3" y="43.0" class="t t-b" text-anchor="start">X² = 2,508</text>
+<path d="M439.5 290.0 L439.5 212.0" style="stroke:var(--good);stroke-width:1.4;fill:none;stroke-dasharray:3 3"/>
+<text x="439.5" y="207.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">9,49</text>
+<path d="M502.8 290.0 L502.8 238.0" style="stroke:var(--warm);stroke-width:1.4;fill:none;stroke-dasharray:3 3"/>
+<text x="502.8" y="233.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">11,07</text>
+<text x="276.0" y="75.5" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">χ² con 4 grados: p = 0,643</text>
+<text x="276.0" y="101.5" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">χ² con 5 grados: p = 0,775</text>
+<text x="540.0" y="160.0" class="t t-s t-m" text-anchor="start">críticos del 5 %:</text>
+<text x="540.0" y="179.5" class="t t-s t-m" text-anchor="start">9,49 (4) y 11,07 (5)</text>
+</svg></div><figcaption><b>Cuatro o cinco grados de libertad.</b> Las densidades de <span class="math">\chi^2_4</span> y <span class="math">\chi^2_5</span> con la línea vertical en <span class="math">X^2=2{,}508</span>. El área a la derecha es el valor p: <span class="math">0{,}643</span> con los 4 grados correctos y <span class="math">0{,}775</span> con los 5 de Pearson. Los cuantiles del 5 % superior, <span class="math">9{,}49</span> y <span class="math">11{,}07</span>, marcados en el eje: con los grados de más, la región crítica se aleja y la prueba rechaza menos de lo que dice su nivel.</figcaption></figure><div class="lab" id="09-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Parámetros estimados: simula con semilla fija el ajuste de una Poisson con λ estimado y mira que la χ² tiene k − 1 − m grados de libertad y no k − 1</h3></div><p class="hint">Cada repetición simula <span class="math">n</span> días <span class="math">\text{Poi}(2{,}5)</span>, los agrupa en las seis clases y calcula <span class="math">X^2</span> de tres maneras: con <span class="math">\lambda=2{,}5</span> conocido, con <span class="math">\hat\lambda</span> igual a la media de los días sin agrupar, y con el EMV de los conteos agrupados. El histograma de la que elijas se dibuja con las densidades <span class="math">\chi^2_5</span> y <span class="math">\chi^2_4</span> encima. La lectura compara la media simulada de <span class="math">X^2</span> con 5 y 4, y el nivel real con el nominal del 5 % si se usan 5 o 4 grados.</p><style>
+[id="09-lab-3"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Cómo se obtiene λ
+    <select id="i9c-modo">
+      <option value="con">λ = 2,5 conocido (no se estima)</option>
+      <option value="med" selected>λ̂ = media de los días sin agrupar</option>
+      <option value="agr">λ̂ = EMV de los conteos agrupados</option>
+    </select></label>
+  <label>Días por muestra
+    <select id="i9c-n">
+      <option value="30">30</option>
+      <option value="60" selected>60</option>
+      <option value="200">200</option>
+      <option value="1000">1000</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="i9c-sem">Otra semilla</button>
+  <button type="button" id="i9c-reset">Volver a la semilla 2026</button>
+</div>
+<canvas id="i9c-cv" role="img" aria-label="Histograma de 10 000 valores simulados de la chi-cuadrado de Pearson para el ajuste de una Poisson en seis clases, con las densidades chi-cuadrado de 5 y de 4 grados de libertad dibujadas encima y los valores críticos del 5 % marcados."></canvas>
+<p class="hint">Cada repetición simula los días con λ = 2,5, los agrupa en 0, 1, 2, 3, 4 y 5 o más fallas, y calcula X² con el λ del selector. Son 10 000 repeticiones por tandas.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>X² simulada</span><span><i style="background:var(--warm)"></i>χ² con 5 grados (k − 1)</span><span><i style="background:var(--good)"></i>χ² con 4 grados (k − 1 − m)</span></div>
+<div class="readout texto" id="i9c-out" aria-live="polite"></div></div></section>
+<section><h2>Independencia y homogeneidad en tablas de contingencia</h2><div class="prose"><p>Una <b>tabla de contingencia</b> (<i>contingency table</i>) cuenta las unidades según dos variables categóricas: <span class="math">N_{ij}</span> es el número con la fila <span class="math">i</span> de la primera (<span class="math">i=1,\dots,r</span>) y la columna <span class="math">j</span> de la segunda (<span class="math">j=1,\dots,c</span>). Los totales de fila y de columna son <span class="math">N_{i\cdot}</span> y <span class="math">N_{\cdot j}</span>.</p><p>Hay dos maneras de obtener la tabla, con dos hipótesis distintas y la misma prueba:</p><ul><li><b>Independencia</b> (<i>independence</i>): se toman <span class="math">n</span> unidades al azar y se clasifican en las dos variables. La tabla es una sola multinomial con <span class="math">rc</span> celdas y <span class="math">H_0:p_{ij}=a_ib_j</span>, el producto de las marginales.</li><li><b>Homogeneidad</b> (<i>homogeneity</i>): se fijan de antemano los totales de fila (por ejemplo, 30 defectuosas de cada turno) y en cada fila se clasifica la columna. La tabla es un producto de <span class="math">r</span> multinomiales independientes y <span class="math">H_0</span> dice que las <span class="math">r</span> filas tienen la misma distribución de columnas.</li></ul></div><div class="enunciado enunciado-proposicion" id="inf09-indep"><p class="enunciado-t"><b>Proposición 9.10</b> <span class="nombre">(esperados y grados de una tabla)</span></p><p>Bajo independencia, el EMV es <span class="math">\hat a_i=N_{i\cdot}/n</span>, <span class="math">\hat b_j=N_{\cdot j}/n</span>, los esperados son <span class="math">E_{ij}=N_{i\cdot}N_{\cdot j}/n</span> y</p><div class="math-display">X^2=\sum_{i,j}\frac{(N_{ij}-E_{ij})^2}{E_{ij}}\xrightarrow{d}\chi^2_{(r-1)(c-1)} .</div><p>Lo mismo vale bajo homogeneidad.</p></div><div class="prose"><p>La idea: la verosimilitud se parte en un factor de filas y uno de columnas, cada uno multinomial; los grados son los parámetros libres sin <span class="math">H_0</span> menos los libres con ella.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf09-indep">Proposición 9.10</a></summary><p>Con <span class="math">p_{ij}=a_ib_j</span>, la log-verosimilitud es <span class="math">\sum_{ij}N_{ij}\log(a_ib_j)=\sum_iN_{i\cdot}\log a_i+\sum_jN_{\cdot j}\log b_j</span>. Cada suma es la log-verosimilitud de una multinomial y se maximiza por separado: el <a class="ref" href="#inf09-emv">Teorema 9.3</a> da <span class="math">\hat a_i=N_{i\cdot}/n</span> y <span class="math">\hat b_j=N_{\cdot j}/n</span>, y <span class="math">E_{ij}=n\hat a_i\hat b_j=N_{i\cdot}N_{\cdot j}/n</span>. La familia de <span class="math">H_0</span> tiene <span class="math">m=(r-1)+(c-1)</span> parámetros libres y la tabla, <span class="math">k=rc</span> celdas; el <a class="ref" href="#inf09-fisher-gl">Teorema 9.8</a> da <span class="math">rc-1-(r-1)-(c-1)=(r-1)(c-1)</span> grados. Bajo homogeneidad, cada fila <span class="math">i</span> es <span class="math">\text{Mult}(N_{i\cdot};q)</span> con la misma <span class="math">q</span>; la verosimilitud es <span class="math">\sum_jN_{\cdot j}\log q_j</span>, con máximo en <span class="math">\hat q_j=N_{\cdot j}/n</span>, y los esperados vuelven a ser <span class="math">N_{i\cdot}\hat q_j</span>. Sin <span class="math">H_0</span> hay <span class="math">r(c-1)</span> parámetros libres y con ella <span class="math">c-1</span>; la diferencia es otra vez <span class="math">(r-1)(c-1)</span>, y el límite se obtiene aplicando el argumento de Pearson a cada fila. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="09-diagrama-7"><div class="lienzo"><svg viewBox="0 0 560 330" role="img" aria-label="Dos tablas de 3 por 3. A la izquierda, sin restricciones: ocho celdas libres sombreadas y la novena fijada por el total. A la derecha, con independencia: dos proporciones de fila y dos de columna libres en los márgenes. La diferencia, 8 menos 4, da 4 grados, que es (3 − 1)(3 − 1). Abajo, la regla: con los márgenes fijos solo se llenan libremente (r − 1)(c − 1) celdas.">
+<text x="120.0" y="26.0" class="t t-b" text-anchor="middle">Sin H₀: 8 libres</text>
+<rect x="30.0" y="42.0" width="56.0" height="46.0" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="58.0" y="70.0" class="t" text-anchor="middle">libre</text>
+<rect x="92.0" y="42.0" width="56.0" height="46.0" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="120.0" y="70.0" class="t" text-anchor="middle">libre</text>
+<rect x="154.0" y="42.0" width="56.0" height="46.0" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="182.0" y="70.0" class="t" text-anchor="middle">libre</text>
+<rect x="30.0" y="94.0" width="56.0" height="46.0" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="58.0" y="122.0" class="t" text-anchor="middle">libre</text>
+<rect x="92.0" y="94.0" width="56.0" height="46.0" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="120.0" y="122.0" class="t" text-anchor="middle">libre</text>
+<rect x="154.0" y="94.0" width="56.0" height="46.0" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="182.0" y="122.0" class="t" text-anchor="middle">libre</text>
+<rect x="30.0" y="146.0" width="56.0" height="46.0" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="58.0" y="174.0" class="t" text-anchor="middle">libre</text>
+<rect x="92.0" y="146.0" width="56.0" height="46.0" rx="5" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="120.0" y="174.0" class="t" text-anchor="middle">libre</text>
+<rect x="154.0" y="146.0" width="56.0" height="46.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="182.0" y="174.0" class="t t-m" text-anchor="middle">fija</text>
+<text x="120.0" y="216.0" class="t t-s t-m" text-anchor="middle">la novena la fija el total</text>
+<text x="410.0" y="26.0" class="t t-b" text-anchor="middle">Con H₀: 2 + 2 = 4 libres</text>
+<rect x="300.0" y="42.0" width="50.0" height="40.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="325.0" y="67.0" class="t t-m" text-anchor="middle">aᵢbⱼ</text>
+<rect x="356.0" y="42.0" width="50.0" height="40.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="381.0" y="67.0" class="t t-m" text-anchor="middle">aᵢbⱼ</text>
+<rect x="412.0" y="42.0" width="50.0" height="40.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="437.0" y="67.0" class="t t-m" text-anchor="middle">aᵢbⱼ</text>
+<rect x="300.0" y="88.0" width="50.0" height="40.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="325.0" y="113.0" class="t t-m" text-anchor="middle">aᵢbⱼ</text>
+<rect x="356.0" y="88.0" width="50.0" height="40.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="381.0" y="113.0" class="t t-m" text-anchor="middle">aᵢbⱼ</text>
+<rect x="412.0" y="88.0" width="50.0" height="40.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="437.0" y="113.0" class="t t-m" text-anchor="middle">aᵢbⱼ</text>
+<rect x="300.0" y="134.0" width="50.0" height="40.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="325.0" y="159.0" class="t t-m" text-anchor="middle">aᵢbⱼ</text>
+<rect x="356.0" y="134.0" width="50.0" height="40.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="381.0" y="159.0" class="t t-m" text-anchor="middle">aᵢbⱼ</text>
+<rect x="412.0" y="134.0" width="50.0" height="40.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="437.0" y="159.0" class="t t-m" text-anchor="middle">aᵢbⱼ</text>
+<rect x="472.0" y="42.0" width="56.0" height="40.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="500.0" y="67.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">a₁</text>
+<rect x="472.0" y="88.0" width="56.0" height="40.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="500.0" y="113.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">a₂</text>
+<rect x="472.0" y="134.0" width="56.0" height="40.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="500.0" y="159.0" class="t t-m" text-anchor="middle">a₃</text>
+<rect x="300.0" y="184.0" width="50.0" height="36.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="325.0" y="207.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">b₁</text>
+<rect x="356.0" y="184.0" width="50.0" height="36.0" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="381.0" y="207.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">b₂</text>
+<rect x="412.0" y="184.0" width="50.0" height="36.0" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="437.0" y="207.0" class="t t-m" text-anchor="middle">b₃</text>
+<text x="280.0" y="262.0" class="t t-b" text-anchor="middle" style="font-size:15px">grados = 8 − 4 = 4 = (3 − 1)(3 − 1)</text>
+<text x="280.0" y="290.0" class="t" text-anchor="middle">con los márgenes fijos se llena un bloque de (r − 1) × (c − 1);</text>
+<text x="280.0" y="312.0" class="t" text-anchor="middle">la última fila y la última columna quedan determinadas</text>
+</svg></div><figcaption><b>Contar grados de libertad.</b> Una tabla de <span class="math">3\times3</span> dibujada dos veces. A la izquierda, sin restricciones: ocho celdas libres (la novena la fija el total), sombreadas. A la derecha, con independencia: dos proporciones de fila y dos de columna libres. La diferencia, <span class="math">8-4=4=(3-1)(3-1)</span>, son los grados de la χ². Debajo, la regla mnemotécnica: llenas una tabla de <span class="math">(r-1)\times(c-1)</span> y los márgenes fijan el resto.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="inf09-ej-turno"><p class="enunciado-t"><b>Ejemplo 9.11</b> <span class="nombre">(turno y tipo de defecto)</span></p><p>Las 90 baterías defectuosas, 30 de cada turno, clasificadas por defecto:</p><div class="tbl"><table><thead><tr><th></th><th>soldadura</th><th>sellado</th><th>electrolito</th><th>total</th></tr></thead><tbody><tr><td>mañana</td><td>18</td><td>7</td><td>5</td><td>30</td></tr><tr><td>tarde</td><td>14</td><td>9</td><td>7</td><td>30</td></tr><tr><td>noche</td><td>8</td><td>12</td><td>10</td><td>30</td></tr><tr><td>total</td><td>40</td><td>28</td><td>22</td><td>90</td></tr></tbody></table></div><p>Como se tomaron 30 por turno, la hipótesis natural es de homogeneidad. Los esperados son iguales en cada fila: <span class="math">13{,}33</span>, <span class="math">9{,}33</span> y <span class="math">7{,}33</span>. <span class="math">X^2=6{,}884</span> con <span class="math">(3-1)(3-1)=4</span> grados, valor p <span class="math">0{,}142</span>: con 90 baterías no hay pruebas de que el tipo de defecto dependa del turno. La mitad de la χ² la ponen dos celdas, la soldadura de la mañana (aporte <span class="math">1{,}63</span>, más de lo esperado) y la de la noche (<span class="math">2{,}13</span>, menos).</p></div><div class="prose"><p>Para señalar celdas se usan los <b>residuos de Pearson</b> (<i>Pearson residuals</i>) <span class="math">(O_{ij}-E_{ij})/\sqrt{E_{ij}}</span> y los <b>residuos ajustados</b> (<i>adjusted residuals</i>), que los dividen además por <span class="math">\sqrt{(1-N_{i\cdot}/n)(1-N_{\cdot j}/n)}</span> para que sean aproximadamente <span class="math">N(0,1)</span> bajo <span class="math">H_0</span>. Aquí los ajustados de la soldadura son <span class="math">2{,}10</span> (mañana) y <span class="math">-2{,}40</span> (noche). Pasan de <span class="math">1{,}96</span>, pero son 9 celdas miradas después de ver los datos: son una pista para la siguiente inspección, no una conclusión.</p></div><figure class="fig fig-comparacion" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="La tabla turno por tipo de defecto con cada celda coloreada por su residuo de Pearson: azul donde hay más baterías de las esperadas y naranja donde hay menos, con intensidad proporcional al aporte. Mañana: 18, 7, 5; tarde: 14, 9, 7; noche: 8, 12, 10. Esperados 13,33, 9,33 y 7,33 en cada fila. Los mayores aportes son soldadura de la mañana, 1,63, y soldadura de la noche, 2,13.">
+<text x="265.0" y="36.0" class="t t-b" text-anchor="middle">soldadura</text>
+<text x="435.0" y="36.0" class="t t-b" text-anchor="middle">sellado</text>
+<text x="605.0" y="36.0" class="t t-b" text-anchor="middle">electrolito</text>
+<text x="166.0" y="96.0" class="t t-b" text-anchor="end">mañana</text>
+<rect x="183.0" y="53.0" width="164.0" height="76.0" rx="6" style="fill:var(--accent);stroke:var(--line);stroke-width:1.4;fill-opacity:0.76"/>
+<text x="265.0" y="84.0" class="t t-b" text-anchor="middle" style="fill:var(--card);font-size:20px">18</text>
+<text x="265.0" y="108.0" class="t t-s" text-anchor="middle" style="fill:var(--card)">E 13,33 · aporte 1,63</text>
+<rect x="353.0" y="53.0" width="164.0" height="76.0" rx="6" style="fill:var(--warm);stroke:var(--line);stroke-width:1.4;fill-opacity:0.32"/>
+<text x="435.0" y="84.0" class="t t-b" text-anchor="middle" style="font-size:20px">7</text>
+<text x="435.0" y="108.0" class="t t-s" text-anchor="middle">E 9,33 · aporte 0,58</text>
+<rect x="523.0" y="53.0" width="164.0" height="76.0" rx="6" style="fill:var(--warm);stroke:var(--line);stroke-width:1.4;fill-opacity:0.39"/>
+<text x="605.0" y="84.0" class="t t-b" text-anchor="middle" style="font-size:20px">5</text>
+<text x="605.0" y="108.0" class="t t-s" text-anchor="middle">E 7,33 · aporte 0,74</text>
+<text x="166.0" y="178.0" class="t t-b" text-anchor="end">tarde</text>
+<rect x="183.0" y="135.0" width="164.0" height="76.0" rx="6" style="fill:var(--accent);stroke:var(--line);stroke-width:1.4;fill-opacity:0.09"/>
+<text x="265.0" y="166.0" class="t t-b" text-anchor="middle" style="font-size:20px">14</text>
+<text x="265.0" y="190.0" class="t t-s" text-anchor="middle">E 13,33 · aporte 0,03</text>
+<rect x="353.0" y="135.0" width="164.0" height="76.0" rx="6" style="fill:var(--warm);stroke:var(--line);stroke-width:1.4;fill-opacity:0.08"/>
+<text x="435.0" y="166.0" class="t t-b" text-anchor="middle" style="font-size:20px">9</text>
+<text x="435.0" y="190.0" class="t t-s" text-anchor="middle">E 9,33 · aporte 0,01</text>
+<rect x="523.0" y="135.0" width="164.0" height="76.0" rx="6" style="fill:var(--warm);stroke:var(--line);stroke-width:1.4;fill-opacity:0.09"/>
+<text x="605.0" y="166.0" class="t t-b" text-anchor="middle" style="font-size:20px">7</text>
+<text x="605.0" y="190.0" class="t t-s" text-anchor="middle">E 7,33 · aporte 0,02</text>
+<text x="166.0" y="260.0" class="t t-b" text-anchor="end">noche</text>
+<rect x="183.0" y="217.0" width="164.0" height="76.0" rx="6" style="fill:var(--warm);stroke:var(--line);stroke-width:1.4;fill-opacity:0.85"/>
+<text x="265.0" y="248.0" class="t t-b" text-anchor="middle" style="fill:var(--card);font-size:20px">8</text>
+<text x="265.0" y="272.0" class="t t-s" text-anchor="middle" style="fill:var(--card)">E 13,33 · aporte 2,13</text>
+<rect x="353.0" y="217.0" width="164.0" height="76.0" rx="6" style="fill:var(--accent);stroke:var(--line);stroke-width:1.4;fill-opacity:0.40"/>
+<text x="435.0" y="248.0" class="t t-b" text-anchor="middle" style="font-size:20px">12</text>
+<text x="435.0" y="272.0" class="t t-s" text-anchor="middle">E 9,33 · aporte 0,76</text>
+<rect x="523.0" y="217.0" width="164.0" height="76.0" rx="6" style="fill:var(--accent);stroke:var(--line);stroke-width:1.4;fill-opacity:0.48"/>
+<text x="605.0" y="248.0" class="t t-b" text-anchor="middle" style="font-size:20px">10</text>
+<text x="605.0" y="272.0" class="t t-s" text-anchor="middle">E 7,33 · aporte 0,97</text>
+<rect x="180.0" y="314.0" width="14.0" height="12.0" rx="2" style="fill:var(--accent);stroke:none;stroke-width:1.4"/>
+<text x="200.0" y="324.0" class="t t-s" text-anchor="start">más de lo esperado</text>
+<rect x="370.0" y="314.0" width="14.0" height="12.0" rx="2" style="fill:var(--warm);stroke:none;stroke-width:1.4"/>
+<text x="390.0" y="324.0" class="t t-s" text-anchor="start">menos de lo esperado</text>
+<text x="380.0" y="345.0" class="t t-s t-m" text-anchor="middle">X² = 6,884 · 4 grados · p = 0,142 · la columna de soldadura pone 3,80 de 6,88</text>
+</svg></div><figcaption><b>La tabla coloreada por sus residuos.</b> La tabla turno × defecto con cada celda pintada según su residuo de Pearson: azul donde hay más baterías de las esperadas y naranja donde hay menos, con la intensidad proporcional al aporte. En cada celda, el observado grande y, debajo, el esperado y el aporte. La columna de soldadura concentra el color: alta en la mañana y baja en la noche.</figcaption></figure><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Una tabla turno × defecto que tú llenas: mira cuándo la independencia se rechaza y qué celdas lo causan</h3></div><p class="hint">Cambia los conteos de la tabla de <span class="math">3\times3</span> con los botones <span class="math">+</span> y <span class="math">-</span> de cada celda. Las celdas se colorean por su residuo de Pearson y la lectura da los esperados, <span class="math">X^2</span>, los 4 grados, el valor p, la V de Cramér y la celda que más aporta. Prueba a pasar una batería de soldadura de la noche a la mañana y una de sellado de la mañana a la noche: con un solo intercambio la tabla cruza el 5 %.</p><style>
+[id="09-lab-2"] canvas{max-width:640px;margin:0 auto}
+[id="09-lab-2"] .i9b-wrap{overflow-x:auto}
+[id="09-lab-2"] table.i9b-t{border-collapse:collapse;margin:.4rem auto;font-size:.9rem}
+[id="09-lab-2"] .i9b-t th,[id="09-lab-2"] .i9b-t td{border:1px solid var(--line);padding:.25rem .35rem;text-align:center}
+[id="09-lab-2"] .i9b-t th{font-weight:600;color:var(--muted)}
+[id="09-lab-2"] .i9b-n{font-weight:700;font-size:1.05rem;display:block;color:var(--ink)}
+[id="09-lab-2"] .i9b-e{font-size:.75rem;color:var(--muted);display:block}
+[id="09-lab-2"] .i9b-b{display:inline-flex;gap:.2rem}
+[id="09-lab-2"] .i9b-b button{min-width:1.8rem;padding:.05rem .3rem;font-size:.9rem;line-height:1.2}
+</style>
+<div class="i9b-wrap"><table class="i9b-t" id="i9b-tab" aria-label="Tabla turno por tipo de defecto con botones para cambiar cada conteo"></table></div>
+<div class="btns">
+  <button type="button" class="primary" id="i9b-fab">Datos de la fábrica</button>
+  <button type="button" id="i9b-ind">Independencia perfecta</button>
+  <button type="button" id="i9b-x10">Multiplicar por 2</button>
+</div>
+<canvas id="i9b-cv" role="img" aria-label="Barras del residuo de Pearson de cada una de las nueve celdas de la tabla, positivas en azul y negativas en naranja, con líneas en más y menos 1,96."></canvas>
+<p class="hint">Cada celda muestra el observado y, debajo, el esperado E = (total de fila)(total de columna)/n. El color es el residuo de Pearson (O − E)/√E: azul si sobran baterías, naranja si faltan.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>residuo positivo</span><span><i style="background:var(--warm)"></i>residuo negativo</span></div>
+<div class="readout texto" id="i9b-out" aria-live="polite"></div></div></section>
+<section><h2>La tabla 2 × 2: la prueba exacta de Fisher y la corrección de Yates</h2><div class="prose"><p>La tabla del proveedor:</p><div class="tbl"><table><thead><tr><th></th><th>defectuosa</th><th>buena</th><th>total</th></tr></thead><tbody><tr><td>proveedor nuevo</td><td>3</td><td>17</td><td>20</td></tr><tr><td>proveedor viejo</td><td>1</td><td>19</td><td>20</td></tr><tr><td>total</td><td>4</td><td>36</td><td>40</td></tr></tbody></table></div><p>Los esperados de las defectuosas son 2 en cada fila. La χ² da <span class="math">1{,}111</span> con un grado y <span class="math">p=0{,}292</span>, pero con esperados de 2 el TCL no ha llegado. Fisher resolvió la tabla pequeña sin aproximaciones, condicionando a los totales.</p></div><div class="enunciado enunciado-teorema" id="inf09-hiper"><p class="enunciado-t"><b>Teorema 9.12</b> <span class="nombre">(la tabla condicionada a sus márgenes)</span></p><p>Sean <span class="math">X\sim\text{Bin}(n_1,p_1)</span> y <span class="math">Y\sim\text{Bin}(n_2,p_2)</span> independientes. Si <span class="math">p_1=p_2</span>, la distribución de <span class="math">X</span> condicionada a <span class="math">X+Y=t</span> es la hipergeométrica</p><div class="math-display">P(X=x\mid X+Y=t)=\frac{\binom{n_1}{x}\binom{n_2}{t-x}}{\binom{n_1+n_2}{t}},\qquad \max(0,t-n_2)\le x\le\min(n_1,t),</div><p>que no depende del valor común <span class="math">p</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf09-hiper">Teorema 9.12</a></summary><p>Con <span class="math">p_1=p_2=p</span>, <span class="math">X+Y\sim\text{Bin}(n_1+n_2,p)</span>, y</p><div class="math-display">P(X=x\mid X+Y=t)=\frac{\binom{n_1}{x}p^x(1-p)^{n_1-x}\binom{n_2}{t-x}p^{t-x}(1-p)^{n_2-t+x}}{\binom{n_1+n_2}{t}p^t(1-p)^{n_1+n_2-t}} .</div><p>Las potencias de <span class="math">p</span> y de <span class="math">1-p</span> suman los mismos exponentes arriba y abajo y se cancelan. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La suma <span class="math">X+Y</span> es suficiente para el parámetro común (<a href="04-suficiencia-y-familia-exponencial.html">cap. 4</a>), y condicionar a ella elimina el <b>parámetro de estorbo</b> (<i>nuisance parameter</i>) <span class="math">p</span>. La <b>prueba exacta de Fisher</b> (<i>Fisher's exact test</i>) recorre todas las tablas con los mismos márgenes, calcula su probabilidad hipergeométrica y suma las que son tan improbables como la observada o más. Si <span class="math">p_1\ne p_2</span>, la misma cuenta da una hipergeométrica no central con pesos proporcionales a <span class="math">\psi^x</span>, donde <span class="math">\psi</span> es el cociente de ventajas de la última sección; por eso la prueba sirve igual con <span class="math">H_0:\psi=1</span>.</p></div><div class="enunciado enunciado-ejemplo" id="inf09-ej-fisher"><p class="enunciado-t"><b>Ejemplo 9.13</b> <span class="nombre">(los dos proveedores)</span></p><p>Con márgenes 20, 20 y 4 defectuosas en total, la celda de defectuosas del proveedor nuevo puede valer 0, 1, 2, 3 o 4, con probabilidades <span class="math">0{,}0530</span>, <span class="math">0{,}2495</span>, <span class="math">0{,}3950</span>, <span class="math">0{,}2495</span> y <span class="math">0{,}0530</span>. La observada es 3. El valor p bilateral suma las tablas con probabilidad menor o igual que <span class="math">0{,}2495</span>: <span class="math">0{,}0530+0{,}2495+0{,}2495+0{,}0530=0{,}605</span>. El unilateral, contra «el nuevo es peor», suma las de 3 y 4: <span class="math">0{,}302</span>. Una defectuosa de 20 contra tres de 20 no distingue a los proveedores.</p></div><figure class="fig fig-comparacion" id="09-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Barras de la hipergeométrica para la celda de defectuosas del proveedor nuevo, de 0 a 4, con márgenes 20, 20 y 4 defectuosas: 0,0530, 0,2495, 0,3950, 0,2495 y 0,0530. Debajo de cada barra, su tabla de 2 por 2. La observada, con 3, tiene borde grueso. Las barras de 0, 1, 3 y 4, que no son más probables que la observada, están en naranja y suman el valor p bilateral 0,605; la de 2 está en gris.">
+<path d="M60.0 230.0 L700.0 230.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="234.0" class="t t-s t-m" text-anchor="end">0,0</text>
+<path d="M60.0 185.6 L700.0 185.6" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="189.6" class="t t-s t-m" text-anchor="end">0,1</text>
+<path d="M60.0 141.1 L700.0 141.1" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="145.1" class="t t-s t-m" text-anchor="end">0,2</text>
+<path d="M60.0 96.7 L700.0 96.7" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="100.7" class="t t-s t-m" text-anchor="end">0,3</text>
+<path d="M60.0 52.2 L700.0 52.2" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="54.0" y="56.2" class="t t-s t-m" text-anchor="end">0,4</text>
+<path d="M60.0 230.0 L700.0 230.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="60.0" y="22.0" class="t t-s t-m" text-anchor="start">probabilidad</text>
+<rect x="84.0" y="206.4" width="80.0" height="23.6" rx="2" style="fill:var(--warm);stroke:none;stroke-width:0;fill-opacity:0.8"/>
+<text x="124.0" y="200.4" class="t t-s t-b" text-anchor="middle">0,0530</text>
+<rect x="86.0" y="250.0" width="36.0" height="24.0" rx="2" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<rect x="126.0" y="250.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="104.0" y="267.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="144.0" y="267.0" class="t t-s t-mono" text-anchor="middle">20</text>
+<rect x="86.0" y="276.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="126.0" y="276.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="104.0" y="293.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="144.0" y="293.0" class="t t-s t-mono" text-anchor="middle">16</text>
+<text x="124.0" y="320.0" class="t t-s t-m" text-anchor="middle">x = 0</text>
+<rect x="212.0" y="119.1" width="80.0" height="110.9" rx="2" style="fill:var(--warm);stroke:none;stroke-width:0;fill-opacity:0.8"/>
+<text x="252.0" y="113.1" class="t t-s t-b" text-anchor="middle">0,2495</text>
+<rect x="214.0" y="250.0" width="36.0" height="24.0" rx="2" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<rect x="254.0" y="250.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="232.0" y="267.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="272.0" y="267.0" class="t t-s t-mono" text-anchor="middle">19</text>
+<rect x="214.0" y="276.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="254.0" y="276.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="232.0" y="293.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="272.0" y="293.0" class="t t-s t-mono" text-anchor="middle">17</text>
+<text x="252.0" y="320.0" class="t t-s t-m" text-anchor="middle">x = 1</text>
+<rect x="340.0" y="54.4" width="80.0" height="175.6" rx="2" style="fill:var(--muted);stroke:none;stroke-width:0;fill-opacity:0.8"/>
+<text x="380.0" y="48.4" class="t t-s t-b" text-anchor="middle">0,3950</text>
+<rect x="342.0" y="250.0" width="36.0" height="24.0" rx="2" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<rect x="382.0" y="250.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="360.0" y="267.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="400.0" y="267.0" class="t t-s t-mono" text-anchor="middle">18</text>
+<rect x="342.0" y="276.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="382.0" y="276.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="360.0" y="293.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="400.0" y="293.0" class="t t-s t-mono" text-anchor="middle">18</text>
+<text x="380.0" y="320.0" class="t t-s t-m" text-anchor="middle">x = 2</text>
+<rect x="468.0" y="119.1" width="80.0" height="110.9" rx="2" style="fill:var(--warm);stroke:var(--ink);stroke-width:3;fill-opacity:0.8"/>
+<text x="508.0" y="113.1" class="t t-s t-b" text-anchor="middle">0,2495</text>
+<rect x="470.0" y="250.0" width="36.0" height="24.0" rx="2" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<rect x="510.0" y="250.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="488.0" y="267.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="528.0" y="267.0" class="t t-s t-mono" text-anchor="middle">17</text>
+<rect x="470.0" y="276.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="510.0" y="276.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="488.0" y="293.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="528.0" y="293.0" class="t t-s t-mono" text-anchor="middle">19</text>
+<text x="508.0" y="320.0" class="t t-s t-b" text-anchor="middle">x = 3 (observada)</text>
+<rect x="596.0" y="206.4" width="80.0" height="23.6" rx="2" style="fill:var(--warm);stroke:none;stroke-width:0;fill-opacity:0.8"/>
+<text x="636.0" y="200.4" class="t t-s t-b" text-anchor="middle">0,0530</text>
+<rect x="598.0" y="250.0" width="36.0" height="24.0" rx="2" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1"/>
+<rect x="638.0" y="250.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="616.0" y="267.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="656.0" y="267.0" class="t t-s t-mono" text-anchor="middle">16</text>
+<rect x="598.0" y="276.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<rect x="638.0" y="276.0" width="36.0" height="24.0" rx="2" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="616.0" y="293.0" class="t t-s t-mono" text-anchor="middle">0</text>
+<text x="656.0" y="293.0" class="t t-s t-mono" text-anchor="middle">20</text>
+<text x="636.0" y="320.0" class="t t-s t-m" text-anchor="middle">x = 4</text>
+<text x="380.0" y="350.0" class="t t-s t-b" text-anchor="middle">p bilateral = 0,0530 + 0,2495 + 0,2495 + 0,0530 = 0,605 · unilateral (x ≥ 3) = 0,302</text>
+<text x="380.0" y="370.0" class="t t-s t-m" text-anchor="middle">filas: nuevo (defectuosa, buena) arriba y viejo abajo</text>
+</svg></div><figcaption><b>Las cinco tablas posibles.</b> Barras de la hipergeométrica para la celda (nuevo, defectuosa) de 0 a 4, con su probabilidad encima y una tablita de <span class="math">2\times2</span> debajo de cada barra. La barra observada (3) tiene borde grueso; las cuatro que no son más probables que ella (0, 1, 3 y 4) están en naranja y suman el valor p bilateral, <span class="math">0{,}605</span>. La del centro, con 2 y 2, es la única en gris.</figcaption></figure><div class="lab" id="09-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La prueba exacta de Fisher construida: con márgenes fijos, recorre todas las tablas 2 × 2 posibles, mira su probabilidad hipergeométrica y suma las tan extremas como la observada</h3></div><p class="hint">Mueve los dos totales de fila, el total de defectuosas y la celda observada. La gráfica muestra todas las tablas compatibles con esos márgenes como barras de la hipergeométrica; las que entran en el valor p se pintan. La lectura da la tabla observada, el valor p bilateral y el unilateral, y lo compara con la χ² con y sin la corrección de Yates.</p><style>
+[id="09-lab-5"] canvas{max-width:700px;margin:0 auto}
+[id="09-lab-5"] table.i9e-t{border-collapse:collapse;margin:.4rem auto;font-size:.92rem}
+[id="09-lab-5"] .i9e-t th,[id="09-lab-5"] .i9e-t td{border:1px solid var(--line);padding:.25rem .6rem;text-align:center}
+[id="09-lab-5"] .i9e-t th{font-weight:600;color:var(--muted)}
+[id="09-lab-5"] .i9e-t td.i9e-x{background:var(--warm-soft);font-weight:700}
+</style>
+<div class="ctls">
+  <label class="ctl">Baterías del proveedor nuevo = <output id="i9e-n1-o"></output><input id="i9e-n1" type="range" min="3" max="40" step="1" value="20"></label>
+  <label class="ctl">Baterías del proveedor viejo = <output id="i9e-n2-o"></output><input id="i9e-n2" type="range" min="3" max="40" step="1" value="20"></label>
+  <label class="ctl">Defectuosas en total = <output id="i9e-t-o"></output><input id="i9e-t" type="range" min="1" max="20" step="1" value="4"></label>
+  <label class="ctl">Defectuosas del nuevo (observado) = <output id="i9e-x-o"></output><input id="i9e-x" type="range" min="0" max="4" step="1" value="3"></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="i9e-fab">La tabla de la fábrica</button></div>
+<table class="i9e-t" id="i9e-tab" aria-label="Tabla 2 por 2 observada con sus márgenes"></table>
+<canvas id="i9e-cv" role="img" aria-label="Barras de la distribución hipergeométrica de la celda de defectuosas del proveedor nuevo, una barra por cada tabla posible con los márgenes fijos; en naranja las tablas que suman el valor p bilateral y con borde grueso la observada."></canvas>
+<p class="hint">Con los márgenes fijos, cada valor de la celda (nuevo, defectuosa) es una tabla distinta. El valor p bilateral suma las tablas que no son más probables que la observada.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>tablas tan extremas como la observada o más</span><span><i style="background:var(--accent)"></i>tablas más probables</span></div>
+<div class="readout texto" id="i9e-out" aria-live="polite"></div></div><div class="prose"><p>Frank Yates propuso en 1934 acercar la χ² a la prueba exacta restando <span class="math">\tfrac12</span> a cada diferencia antes de elevarla al cuadrado: <span class="math">X^2_Y=\sum(|O-E|-\tfrac12)^2/E</span>. Es la <b>corrección por continuidad de Yates</b> (<i>Yates's continuity correction</i>), la misma idea de la corrección por continuidad de la binomial en <a href="https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html" target="_blank" rel="noopener">Probabilidad cap. 13</a>. Con los proveedores, <span class="math">X^2_Y=0{,}278</span> y <span class="math">p=0{,}598</span>, muy cerca del <span class="math">0{,}605</span> de Fisher, mientras que sin corrección el <span class="math">0{,}292</span> exagera la evidencia. Las dos pruebas condicionales son <b>conservadoras</b> (<i>conservative</i>): por la discreción, su nivel real queda por debajo del nominal. Hoy, con computadoras, la prueba exacta es la opción por omisión en tablas pequeñas.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La misma tabla con pocos y con muchos datos</h3></div><p>Vas a analizar la tabla del proveedor con <code>scipy.stats.chi2_contingency</code> y <code>scipy.stats.fisher_exact</code>, primero con filas de 20 baterías y después con los conteos multiplicados por 10 y por 100 (filas de 200 y de 2000). Trabaja en la carpeta <code>inferencia</code> del <a href="01-describir-datos.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\inferencia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/inferencia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>tabla_proveedores.py</code> y ejecútalo con <code>python tabla_proveedores.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La tabla 2 x 2 de los proveedores: Fisher exacta contra la chi-cuadrado, con pocos y con muchos datos.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python tabla_proveedores.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">from scipy import stats</span>
+<span class="ln"></span>
+<span class="ln">tabla = np.array([[3, 17],    # proveedor nuevo: defectuosas, buenas</span>
+<span class="ln">                  [1, 19]])   # proveedor viejo</span>
+<span class="ln">print(f"{'filas':&gt;6} {'Fisher':&gt;10} {'chi2 Yates':&gt;11} {'chi2 sin':&gt;10} {'phi':&gt;6} {'ventajas':&gt;9} {'esperado min':&gt;13}")</span>
+<span class="ln">for m in (1, 10, 100):</span>
+<span class="ln">    t = tabla * m</span>
+<span class="ln">    fisher = stats.fisher_exact(t)</span>
+<span class="ln">    yates = stats.chi2_contingency(t, correction=True)</span>
+<span class="ln">    sin = stats.chi2_contingency(t, correction=False)</span>
+<span class="ln">    phi = np.sqrt(sin.statistic / t.sum())</span>
+<span class="ln">    print(f"{t[0].sum():6d} {fisher.pvalue:10.3g} {yates.pvalue:11.3g} {sin.pvalue:10.3g} "</span>
+<span class="ln">          f"{phi:6.3f} {fisher.statistic:9.3f} {sin.expected_freq.min():13.0f}")</span>
+<span class="ln"></span>
+<span class="ln"># La tabla turno x defecto, para comparar con el capítulo</span>
+<span class="ln">turnos = np.array([[18, 7, 5], [14, 9, 7], [8, 12, 10]])</span>
+<span class="ln">r = stats.chi2_contingency(turnos)</span>
+<span class="ln">v = np.sqrt(r.statistic / (turnos.sum() * 2))</span>
+<span class="ln">print(f"turno x defecto: chi2 = {r.statistic:.3f}, gl = {r.dof}, p = {r.pvalue:.3f}, V de Cramer = {v:.4f}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 24 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Mira la salida. En esta máquina fue:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"> filas     Fisher  chi2 Yates   chi2 sin    phi  ventajas  esperado min</span>
+<span class="ln">    20      0.605       0.598      0.292  0.167     3.353             2</span>
+<span class="ln">   200    0.00128     0.00154   0.000858  0.167     3.353            20</span>
+<span class="ln">  2000      1e-26    9.79e-26   5.59e-26  0.167     3.353           200</span>
+<span class="ln">turno x defecto: chi2 = 6.884, gl = 4, p = 0.142, V de Cramer = 0.1956</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> con filas de 20 y esperados de 2, la χ² sin corrección da un valor p de <span class="math">0{,}292</span>, la mitad del de Fisher, y la de Yates se acerca a la exacta (<span class="math">0{,}598</span> frente a <span class="math">0{,}605</span>). Con filas de 200 los tres valores p ya dicen lo mismo, alrededor de <span class="math">0{,}001</span>, y con 2000 los tres son del orden de <span class="math">10^{-26}</span>. La φ y el cociente de ventajas no cambian en ninguna fila: la tabla describe la misma asociación, y lo único que crece es la evidencia.</p></div></section>
+<section><h2>Medidas de asociación: φ, V de Cramér y el cociente de ventajas</h2><div class="prose"><p>El valor p dice si hay evidencia de asociación; no dice si la asociación es fuerte. Como <span class="math">X^2</span> crece con <span class="math">n</span>, hacen falta medidas que no dependan del tamaño.</p></div><div class="enunciado enunciado-definicion" id="inf09-def-asociacion"><p class="enunciado-t"><b>Definición 9.14</b> <span class="nombre">(medidas de asociación)</span></p><p>En una tabla <span class="math">2\times2</span> con celdas <span class="math">\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</span>, el <b>coeficiente φ</b> (<i>phi coefficient</i>) es</p><div class="math-display">\phi=\frac{ad-bc}{\sqrt{(a+b)(c+d)(a+c)(b+d)}},</div><p>y el <b>cociente de ventajas</b> (<i>odds ratio</i>) es <span class="math">\widehat\psi=\dfrac{ad}{bc}</span>, el cociente entre las ventajas <span class="math">a/b</span> de la primera fila y <span class="math">c/d</span> de la segunda. En una tabla de <span class="math">r\times c</span>, la <b>V de Cramér</b> (<i>Cramér's V</i>) es <span class="math">V=\sqrt{X^2/\big(n(\min(r,c)-1)\big)}</span>.</p></div><div class="enunciado enunciado-proposicion" id="inf09-escala"><p class="enunciado-t"><b>Proposición 9.15</b> <span class="nombre">(significación contra asociación)</span></p><p>(a) En una tabla <span class="math">2\times2</span>, <span class="math">\phi^2=X^2/n</span>, y <span class="math">V=|\phi|</span>. (b) Si todos los conteos se multiplican por <span class="math">m</span>, <span class="math">X^2</span> se multiplica por <span class="math">m</span> y <span class="math">\phi</span>, <span class="math">V</span> y <span class="math">\widehat\psi</span> no cambian. (c) <span class="math">\widehat\psi</span> tampoco cambia si se multiplica una sola fila o una sola columna por una constante.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf09-escala">Proposición 9.15</a></summary><p>(a) Con <span class="math">n=a+b+c+d</span>, <span class="math">E_a=(a+b)(a+c)/n</span> y <span class="math">a-E_a=(ad-bc)/n</span>; lo mismo vale, con signos alternados, en las otras tres celdas. Entonces <span class="math">X^2=\frac{(ad-bc)^2}{n^2}\sum\frac1{E}</span>, y <span class="math">\sum\frac1E=\frac{n\,\big[(c+d)(b+d)+(c+d)(a+c)+(a+b)(b+d)+(a+b)(a+c)\big]}{(a+b)(c+d)(a+c)(b+d)}=\frac{n^3}{(a+b)(c+d)(a+c)(b+d)}</span>, porque el corchete es <span class="math">(a+b+c+d)^2</span>. Así <span class="math">X^2=n\phi^2</span>. (b) Los esperados escalan como los observados: <span class="math">\frac{(mO-mE)^2}{mE}=m\frac{(O-E)^2}E</span>, y <span class="math">X^2/n</span> no cambia. En <span class="math">\phi</span> y <span class="math">\widehat\psi</span>, el factor <span class="math">m^2</span> se cancela. (c) Multiplicar la fila 1 por <span class="math">k</span> cambia <span class="math">ad/bc</span> en <span class="math">ka\,d/(kb\,c)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La parte (c) es la razón del prestigio del cociente de ventajas en medicina: en un estudio de <b>casos y controles</b> (<i>case-control study</i>) los investigadores eligen cuántos enfermos y cuántos sanos incluir, y aun así el cociente de ventajas estima el de la población. Con los proveedores, <span class="math">\phi=0{,}167</span>, <span class="math">\widehat\psi=57/17=3{,}353</span>: las ventajas de salir defectuosa son más de tres veces mayores con el proveedor nuevo. Pero el intervalo asintótico de Woolf, <span class="math">\log\widehat\psi\pm1{,}96\sqrt{1/a+1/b+1/c+1/d}</span>, que sale del método del <a href="06-intervalos-de-confianza.html">cap. 6</a>, va de <span class="math">0{,}32</span> a <span class="math">35{,}4</span>: con 4 defectuosas no se sabe ni el sentido del efecto. En la tabla de turnos, <span class="math">V=0{,}196</span>, una asociación débil.</p></div><figure class="fig fig-comparacion" id="09-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Tres columnas para la tabla del proveedor multiplicada por 1, 10 y 100: 40, 400 y 4000 baterías. Arriba, la X cuadrado en escala logarítmica crece de 1,11 a 11,1 y a 111, con la línea del valor crítico 3,84. En el medio, el valor p cae de 0,29 a 0,0009 y a 10 a la menos 26. Abajo, phi vale 0,167 y el cociente de ventajas 3,35 en las tres.">
+<text x="30.0" y="30.0" class="t t-s t-m" text-anchor="start">X² (escala log)</text>
+<path d="M110.0 182.7 L720.0 182.7" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="102.0" y="186.7" class="t t-s t-m" text-anchor="end">1</text>
+<path d="M110.0 125.0 L720.0 125.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="102.0" y="129.0" class="t t-s t-m" text-anchor="end">10</text>
+<path d="M110.0 67.3 L720.0 67.3" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="102.0" y="71.3" class="t t-s t-m" text-anchor="end">100</text>
+<path d="M110.0 149.0 L720.0 149.0" style="stroke:var(--warm);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/>
+<text x="722.0" y="143.0" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">3,84</text>
+<rect x="160.0" y="180.1" width="80.0" height="19.9" rx="2" style="fill:var(--accent);stroke:none;stroke-width:1.4;fill-opacity:0.8"/>
+<text x="200.0" y="174.1" class="t t-s t-b" text-anchor="middle">X² = 1,11</text>
+<text x="200.0" y="222.0" class="t t-b" text-anchor="middle">× 1 · n = 40</text>
+<text x="200.0" y="252.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">valor p = 0,29</text>
+<rect x="130.0" y="268.0" width="140.0" height="26.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="200.0" y="286.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">φ = 0,167</text>
+<rect x="130.0" y="300.0" width="140.0" height="26.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="200.0" y="318.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">ventajas = 3,35</text>
+<rect x="370.0" y="122.4" width="80.0" height="77.6" rx="2" style="fill:var(--accent);stroke:none;stroke-width:1.4;fill-opacity:0.8"/>
+<text x="410.0" y="116.4" class="t t-s t-b" text-anchor="middle">X² = 11,1</text>
+<text x="410.0" y="222.0" class="t t-b" text-anchor="middle">× 10 · n = 400</text>
+<text x="410.0" y="252.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">valor p = 0,0009</text>
+<rect x="340.0" y="268.0" width="140.0" height="26.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="410.0" y="286.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">φ = 0,167</text>
+<rect x="340.0" y="300.0" width="140.0" height="26.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="410.0" y="318.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">ventajas = 3,35</text>
+<rect x="580.0" y="64.7" width="80.0" height="135.3" rx="2" style="fill:var(--accent);stroke:none;stroke-width:1.4;fill-opacity:0.8"/>
+<text x="620.0" y="58.7" class="t t-s t-b" text-anchor="middle">X² = 111,1</text>
+<text x="620.0" y="222.0" class="t t-b" text-anchor="middle">× 100 · n = 4000</text>
+<text x="620" y="252" class="t t-s" text-anchor="middle" style="fill:var(--warm)">valor p = 5,6 · 10<tspan baseline-shift="super" style="font-size:75%">−26</tspan></text>
+<rect x="550.0" y="268.0" width="140.0" height="26.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="620.0" y="286.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">φ = 0,167</text>
+<rect x="550.0" y="300.0" width="140.0" height="26.0" rx="4" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="620.0" y="318.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">ventajas = 3,35</text>
+<path d="M110.0 200.0 L720.0 200.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="380.0" y="360.0" class="t t-s t-m" text-anchor="middle">La evidencia (X², p) crece con n; la fuerza de la asociación (φ, cociente de ventajas) no cambia</text>
+</svg></div><figcaption><b>La misma tabla con 40, 400 y 4000 baterías.</b> Tres columnas, una por cada multiplicador de la tabla del proveedor. Arriba, la <span class="math">X^2</span> como barra que crece de <span class="math">1{,}11</span> a <span class="math">11{,}1</span> y a <span class="math">111</span>, con la línea del valor crítico <span class="math">3{,}84</span>. En el medio, el valor p, que cae de <span class="math">0{,}29</span> a <span class="math">0{,}0009</span> y a <span class="math">10^{-26}</span>. Abajo, φ y el cociente de ventajas, iguales en las tres: <span class="math">0{,}167</span> y <span class="math">3{,}35</span>.</figcaption></figure><div class="lab" id="09-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Asociación contra significación: multiplica todos los conteos de la tabla por 10 y mira que la χ² crece mientras φ, la V de Cramér y el cociente de ventajas no se mueven</h3></div><p class="hint">Elige la tabla (la <span class="math">2\times2</span> del proveedor o la de turnos) y mueve el multiplicador de los conteos de 1 a 20. La gráfica dibuja, contra el multiplicador, el valor p de la χ² y la medida de asociación (φ o V) en la misma escala de 0 a 1, con la línea del 5 %. La lectura da <span class="math">X^2</span>, que crece en proporción, y las medidas que no se mueven.</p><style>
+[id="09-lab-4"] canvas{max-width:680px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Tabla
+    <select id="i9d-tab">
+      <option value="p" selected>2 × 2: proveedor × defectuosa (3/17, 1/19)</option>
+      <option value="t">3 × 3: turno × tipo de defecto</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Multiplicador de los conteos m = <output id="i9d-m-o"></output>
+    <input id="i9d-m" type="range" min="1" max="20" step="1" value="1"></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="i9d-10">Multiplicar por 10</button><button type="button" id="i9d-1">Tabla original</button></div>
+<canvas id="i9d-cv" role="img" aria-label="Contra el multiplicador m de 1 a 20, la curva del valor p de la chi-cuadrado, que cae hacia cero, y la recta horizontal de la medida de asociación (phi o V de Cramér), que no cambia; una línea marca el 5 % y un punto marca el multiplicador elegido."></canvas>
+<p class="hint">Multiplicar todos los conteos por m no cambia las proporciones de la tabla: describe la misma asociación con m veces más baterías.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>valor p de la χ² (sin Yates)</span><span><i style="background:var(--accent)"></i>φ o V de Cramér</span><span><i style="background:var(--muted)"></i>nivel 0,05</span></div>
+<div class="readout texto" id="i9d-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="09-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Diagrama de flujo para elegir la prueba con datos de conteo. Si es una variable contra un modelo: con datos agrupados, bondad de ajuste chi-cuadrado con k menos 1 menos m grados, agrupando hasta tener esperados de 5 o más; con una variable continua sin agrupar, Kolmogorov-Smirnov del capítulo 10. Si son dos variables: una tabla de 2 por 2 con algún esperado menor que 5 va a la prueba exacta de Fisher; si no, chi-cuadrado de independencia u homogeneidad con (r − 1)(c − 1) grados. Al final, informar la medida de asociación junto al valor p.">
+<defs><marker id="i9f9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="250.0" y="10.0" width="260.0" height="40.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="35.0" class="t t-s t-b" text-anchor="middle">¿Qué datos de conteo tienes?</text>
+<path d="M330.0 50.0 L160.0 80.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f9-muted)"/>
+<path d="M430.0 50.0 L600.0 80.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f9-muted)"/>
+<rect x="40.0" y="82.0" width="240.0" height="44.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="160.0" y="109.0" class="t t-s t-b" text-anchor="middle">Una variable contra un modelo</text>
+<rect x="480.0" y="82.0" width="240.0" height="44.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="600.0" y="109.0" class="t t-s t-b" text-anchor="middle">Dos variables (una tabla)</text>
+<path d="M160.0 126.0 L160.0 150.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f9-muted)"/>
+<rect x="40.0" y="152.0" width="240.0" height="44.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="160.0" y="179.0" class="t t-s t-b" text-anchor="middle">¿Datos agrupados en clases?</text>
+<path d="M120.0 196.0 L100.0 236.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f9-muted)"/>
+<text x="96.0" y="220.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">sí</text>
+<path d="M200.0 196.0 L230.0 236.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f9-muted)"/>
+<text x="228.0" y="220.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no, continua</text>
+<rect x="10.0" y="238.0" width="180.0" height="76.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="100.0" y="265.0" class="t t-s" text-anchor="middle">χ² de bondad de ajuste</text>
+<text x="100.0" y="281.0" class="t t-s" text-anchor="middle">k − 1 − m grados</text>
+<text x="100.0" y="297.0" class="t t-s" text-anchor="middle">esperados ≥ 5 (agrupar)</text>
+<rect x="200.0" y="238.0" width="150.0" height="76.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="275.0" y="265.0" class="t t-s" text-anchor="middle">Kolmogorov-</text>
+<text x="275.0" y="281.0" class="t t-s" text-anchor="middle">Smirnov o</text>
+<text x="275.0" y="297.0" class="t t-s" text-anchor="middle">Lilliefors (cap. 10)</text>
+<path d="M600.0 126.0 L600.0 150.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f9-muted)"/>
+<rect x="480.0" y="152.0" width="240.0" height="44.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="600.0" y="179.0" class="t t-s t-b" text-anchor="middle">¿2 × 2 con algún esperado &lt; 5?</text>
+<path d="M560.0 196.0 L470.0 236.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f9-muted)"/>
+<text x="508.0" y="220.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">sí</text>
+<path d="M640.0 196.0 L660.0 236.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f9-muted)"/>
+<text x="660.0" y="220.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="380.0" y="238.0" width="170.0" height="76.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="465.0" y="265.0" class="t t-s" text-anchor="middle">Fisher exacta</text>
+<text x="465.0" y="281.0" class="t t-s" text-anchor="middle">(hipergeométrica,</text>
+<text x="465.0" y="297.0" class="t t-s" text-anchor="middle">márgenes fijos)</text>
+<rect x="562.0" y="238.0" width="190.0" height="76.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="657.0" y="265.0" class="t t-s" text-anchor="middle">χ² de independencia u</text>
+<text x="657.0" y="281.0" class="t t-s" text-anchor="middle">homogeneidad</text>
+<text x="657.0" y="297.0" class="t t-s" text-anchor="middle">(r − 1)(c − 1) grados</text>
+<path d="M100.0 314.0 L100.0 346.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M275.0 314.0 L275.0 346.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M465.0 314.0 L465.0 346.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M657.0 314.0 L657.0 346.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M100.0 346.0 L657.0 346.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M380.0 346.0 L380.0 362.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i9f9-muted)"/>
+<rect x="150.0" y="364.0" width="460.0" height="46.0" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="380.0" y="384.0" class="t t-s" text-anchor="middle">Informa el valor p y la medida de asociación:</text>
+<text x="380.0" y="400.0" class="t t-s" text-anchor="middle">φ, V de Cramér o cociente de ventajas</text>
+</svg></div><figcaption><b>¿Qué prueba usar con datos de conteo?</b> Un diagrama de flujo. ¿Una variable contra un modelo? Bondad de ajuste con <span class="math">k-1-m</span> grados, agrupando celdas hasta que los esperados sean de 5 o más; si la variable es continua y sin agrupar, Kolmogorov-Smirnov (<a href="10-estadisticos-de-orden-y-distribucion-empirica.html">cap. 10</a>). ¿Dos variables? ¿Es una tabla <span class="math">2\times2</span> con algún esperado menor que 5? Fisher exacta. Si no, χ² de independencia u homogeneidad con <span class="math">(r-1)(c-1)</span> grados. Al final, siempre: informa la medida de asociación (φ, V o el cociente de ventajas) junto al valor p.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Del laboratorio de Mendel a las pruebas A/B.</b> <code>scipy.stats.chisquare</code> hace la bondad de ajuste (con el argumento <code>ddof</code> para descontar los parámetros estimados), <code>scipy.stats.chi2_contingency</code> la prueba de independencia, con la corrección de Yates por omisión en tablas <span class="math">2\times2</span>, y <code>scipy.stats.fisher_exact</code> la exacta; <code>scipy.stats.power_divergence</code> calcula <span class="math">X^2</span>, <span class="math">G^2</span> y otras de la misma familia. En R son <code>chisq.test</code>, que con <code>simulate.p.value = TRUE</code> calcula el valor p por Monte Carlo, y <code>fisher.test</code>; <code>statsmodels.stats.contingency_tables</code> agrega los residuos ajustados y el cociente de ventajas con su intervalo. En los productos digitales, las plataformas de pruebas A/B como GrowthBook, de código abierto, revisan antes de todo análisis que el reparto de usuarios entre variantes sea el planeado: esa verificación, llamada <i>sample ratio mismatch</i>, es una bondad de ajuste χ² a una multinomial con probabilidades conocidas. Los auditores comparan las frecuencias del primer dígito de las facturas con la ley de Benford con la misma prueba, y los estudios de asociación del genoma completo hacen millones de tablas <span class="math">2\times3</span> o <span class="math">2\times2</span>, una por variante genética, y por eso necesitan las correcciones por comparaciones múltiples.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="inf09-ejr-1"><p class="enunciado-t"><b>Ejercicio 9.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con los 60 días de fallas, calcula los esperados y la <span class="math">X^2</span> contra la Poisson nominal <span class="math">\lambda=2{,}5</span> con las clases <span class="math">0,\dots,4,\ge5</span>, sus grados y el valor p.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">P(X=0)=e^{-2{,}5}=0{,}0821</span> y cada probabilidad siguiente es la anterior por <span class="math">2{,}5/j</span>. El parámetro no se estima.</p></details><details class="solucion"><summary>Solución</summary><p>Las probabilidades son <span class="math">0{,}0821</span>, <span class="math">0{,}2052</span>, <span class="math">0{,}2565</span>, <span class="math">0{,}2138</span>, <span class="math">0{,}1336</span> y <span class="math">0{,}1088</span>, y los esperados <span class="math">4{,}93</span>, <span class="math">12{,}31</span>, <span class="math">15{,}39</span>, <span class="math">12{,}83</span>, <span class="math">8{,}02</span> y <span class="math">6{,}53</span>. <span class="math">X^2=1{,}92+1{,}78+0{,}13+0{,}26+2{,}01+0{,}04=6{,}145</span> con <span class="math">6-1=5</span> grados, porque <span class="math">\lambda</span> se fijó de antemano: <span class="math">p=0{,}292</span>.</p></details><div class="ejercicio" id="inf09-ejr-2"><p class="enunciado-t"><b>Ejercicio 9.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que <span class="math">X^2=\sum_jO_j^2/E_j-n</span> cuando <span class="math">\sum O_j=\sum E_j=n</span>.</p></div><details class="pista"><summary>Pista</summary><p>Desarrolla el cuadrado.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sum\frac{(O_j-E_j)^2}{E_j}=\sum\frac{O_j^2}{E_j}-2\sum O_j+\sum E_j=\sum\frac{O_j^2}{E_j}-2n+n</span>.</p></details><div class="ejercicio" id="inf09-ejr-3"><p class="enunciado-t"><b>Ejercicio 9.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con <span class="math">k=2</span>, demuestra que <span class="math">X^2=Z^2</span>, donde <span class="math">Z=(N_1-np_1)/\sqrt{np_1(1-p_1)}</span>, y deduce el <a class="ref" href="#inf09-pearson-asint">Teorema 9.5</a> para <span class="math">k=2</span> de De Moivre-Laplace.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">N_2-np_2=-(N_1-np_1)</span> y <span class="math">\frac1{p_1}+\frac1{p_2}=\frac1{p_1p_2}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">X^2=(N_1-np_1)^2\big(\frac1{np_1}+\frac1{np_2}\big)=\frac{(N_1-np_1)^2}{np_1(1-p_1)}=Z^2</span>. Por De Moivre-Laplace, <span class="math">Z\xrightarrow{d}N(0,1)</span>, y por la función continua <span class="math">Z^2\xrightarrow{d}\chi^2_1</span>.</p></details><div class="ejercicio" id="inf09-ejr-4"><p class="enunciado-t"><b>Ejercicio 9.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que bajo <span class="math">H_0</span> la media exacta de <span class="math">X^2</span> es <span class="math">k-1</span> para todo <span class="math">n</span>, no solo en el límite.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">E(N_j-np_j)^2=\operatorname{Var}(N_j)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">E(X^2)=\sum_j\frac{np_j(1-p_j)}{np_j}=\sum_j(1-p_j)=k-1</span>. La varianza exacta, en cambio, depende de <span class="math">n</span> y de los <span class="math">1/p_j</span>: las celdas con <span class="math">p_j</span> pequeña la inflan, y por eso fallan las aproximaciones con esperados pequeños.</p></details><div class="ejercicio" id="inf09-ejr-5"><p class="enunciado-t"><b>Ejercicio 9.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Una tabla <span class="math">2\times4</span> tiene totales de fila 50 y 70 y totales de columna 30, 40, 20 y 30. Calcula los esperados bajo independencia y los grados de libertad. ¿Cuántas celdas puedes llenar libremente si los márgenes están fijos?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">E_{ij}=N_{i\cdot}N_{\cdot j}/n</span> con <span class="math">n=120</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Primera fila: <span class="math">12{,}5</span>, <span class="math">16{,}67</span>, <span class="math">8{,}33</span>, <span class="math">12{,}5</span>; segunda: <span class="math">17{,}5</span>, <span class="math">23{,}33</span>, <span class="math">11{,}67</span>, <span class="math">17{,}5</span>. Grados <span class="math">(2-1)(4-1)=3</span>: con los márgenes fijos se llenan tres celdas de la primera fila y las otras cinco quedan determinadas.</p></details><div class="ejercicio" id="inf09-ejr-6"><p class="enunciado-t"><b>Ejercicio 9.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En la tabla del proveedor, cambia los datos a 4 defectuosas del nuevo y 0 del viejo (filas de 20). Calcula el valor p unilateral y el bilateral de Fisher.</p></div><details class="pista"><summary>Pista</summary><p>Los márgenes no cambian: la hipergeométrica es la misma del <a class="ref" href="#inf09-ej-fisher">Ejemplo 9.13</a>.</p></details><details class="solucion"><summary>Solución</summary><p>La tabla observada es la de <span class="math">x=4</span>, con probabilidad <span class="math">0{,}0530</span>. Unilateral: <span class="math">0{,}053</span>. Bilateral: las tablas con probabilidad no mayor, <span class="math">x=0</span> y <span class="math">x=4</span>, suman <span class="math">0{,}106</span>. Ni siquiera 4 contra 0 da significación al 5 % con 20 baterías por proveedor.</p></details><div class="ejercicio" id="inf09-ejr-7"><p class="enunciado-t"><b>Ejercicio 9.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra la parte (a) de la <a class="ref" href="#inf09-escala">Proposición 9.15</a> directamente para la tabla del proveedor: calcula <span class="math">X^2</span> celda por celda y comprueba que es <span class="math">40\phi^2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Los esperados son 2, 18, 2 y 18, y las cuatro diferencias valen <span class="math">\pm1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">X^2=\frac12+\frac1{18}+\frac12+\frac1{18}=\frac{10}9=1{,}111</span>. Y <span class="math">\phi=\frac{3\cdot19-17\cdot1}{\sqrt{20\cdot20\cdot4\cdot36}}=\frac{40}{240}=\frac16</span>, con <span class="math">40\phi^2=\frac{40}{36}=\frac{10}9</span>.</p></details><div class="ejercicio" id="inf09-ejr-8"><p class="enunciado-t"><b>Ejercicio 9.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">N\sim\text{Mult}(n;p^0)</span> y <span class="math">G^2=2\sum_jN_j\log\big(N_j/(np^0_j)\big)</span>. Demuestra que <span class="math">G^2-X^2\xrightarrow{P}0</span> bajo <span class="math">H_0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">N_j=E_j(1+\delta_j)</span> con <span class="math">\delta_j=(N_j-E_j)/E_j=O_P(n^{-1/2})</span> y usa <span class="math">(1+\delta)\log(1+\delta)=\delta+\frac{\delta^2}2+R(\delta)</span>, con <span class="math">|R(\delta)|\le C|\delta|^3</span> para <span class="math">|\delta|\le\frac12</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">G^2=2\sum E_j(1+\delta_j)\log(1+\delta_j)=2\sum E_j\delta_j+\sum E_j\delta_j^2+2\sum E_jR(\delta_j)</span>. El primer término es <span class="math">2\sum(N_j-E_j)=0</span>, el segundo es <span class="math">\sum(N_j-E_j)^2/E_j=X^2</span>, y el tercero está acotado por <span class="math">2C\sum E_j|\delta_j|^3=2C\sum|N_j-E_j|^3/E_j^2</span>, que es <span class="math">O_P(n^{3/2}/n^2)=O_P(n^{-1/2})\to0</span> en probabilidad, porque <span class="math">|N_j-E_j|=O_P(\sqrt n)</span> por el TCL y <span class="math">E_j=np^0_j</span>. Con probabilidad que tiende a uno, todos los <span class="math">|\delta_j|\le\frac12</span> y la cota aplica.</p></details><div class="ejercicio" id="inf09-ejr-9"><p class="enunciado-t"><b>Ejercicio 9.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En la tabla turno × defecto, ¿cuántas baterías de soldadura habría que pasar de la noche a la mañana, cambiando a la vez una de sellado de la mañana a la noche para que las filas sigan sumando 30, hasta que la prueba de homogeneidad rechace al 5 %?</p></div><details class="pista"><summary>Pista</summary><p>Cada paso cambia mañana a <span class="math">(18+t,\,7-t,\,5)</span> y noche a <span class="math">(8-t,\,12+t,\,10)</span>; los totales de columna no cambian, ni los esperados. El valor crítico es <span class="math">9{,}49</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los esperados siguen siendo <span class="math">13{,}33</span>, <span class="math">9{,}33</span> y <span class="math">7{,}33</span>. Con <span class="math">t=1</span> la mañana queda <span class="math">(19,6,5)</span> y la noche <span class="math">(7,13,10)</span>. Los aportes de la mañana son <span class="math">2{,}41</span>, <span class="math">1{,}19</span> y <span class="math">0{,}74</span>; los de la tarde no cambian (<span class="math">0{,}06</span> entre los tres); los de la noche, <span class="math">3{,}01</span>, <span class="math">1{,}44</span> y <span class="math">0{,}97</span>. En total <span class="math">X^2=9{,}82&gt;9{,}49</span>, con <span class="math">p=0{,}044</span>: basta un intercambio. La tabla estaba cerca del borde, y por eso un valor p de <span class="math">0{,}142</span> no prueba que los turnos sean iguales.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi tabla</h3></div><div class="code-copia"><pre><code>Te voy a dar una tabla de contingencia con su contexto (cómo se obtuvieron los datos). Dime si la hipótesis natural es de independencia o de homogeneidad, calcula los esperados, revisa la regla de Cochran, elige entre χ² y Fisher, y dime qué medida de asociación informar. No me des solo el valor p: explícame qué celdas lo causan.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Grados de libertad paso a paso</h3></div><div class="code-copia"><pre><code>Explícame con un ejemplo de bondad de ajuste a una normal con media y varianza estimadas (datos agrupados en 8 clases) por qué la χ² tiene 5 grados de libertad. Después pregúntame qué cambia si estimo los parámetros con los datos sin agrupar, y corrígeme con el resultado de Chernoff y Lehmann.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Los conteos por categoría forman una multinomial, cuyo EMV es la proporción observada de cada celda. La χ² de Pearson suma, celda por celda, la diferencia al cuadrado entre lo observado y lo esperado dividida por lo esperado; bajo el modelo, el TCL multivariante vuelve normal al vector estandarizado, su covarianza es una proyección de rango <span class="math">k-1</span> y la forma cuadrática es chi-cuadrado con <span class="math">k-1</span> grados. Cada parámetro estimado con los conteos resta un grado, y en una tabla de <span class="math">r\times c</span> quedan <span class="math">(r-1)(c-1)</span>, tanto para independencia como para homogeneidad. Con esperados pequeños, en la tabla <span class="math">2\times2</span> se condiciona a los márgenes y la prueba exacta de Fisher usa la hipergeométrica. Y la significación no es la fuerza: <span class="math">X^2</span> crece con <span class="math">n</span>, mientras φ, la V de Cramér y el cociente de ventajas miden la asociación sin importar el tamaño. <b>La χ² mide la distancia entre lo observado y lo esperado bajo el modelo, celda por celda.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la χ² de Pearson con <span class="math">k</span> celdas tiene <span class="math">k-1</span> grados y no <span class="math">k</span>?</summary><p>Porque los conteos suman <span class="math">n</span>: el vector estandarizado vive en un hiperplano de dimensión <span class="math">k-1</span> y su covarianza límite es una proyección de ese rango.</p></details><details><summary>¿Cuántos grados tiene la bondad de ajuste de las fallas a una Poisson con <span class="math">\lambda</span> estimado y 6 clases?</summary><p><span class="math">6-1-1=4</span>.</p></details><details><summary>¿Qué esperados tiene una tabla de independencia?</summary><p><span class="math">E_{ij}=N_{i\cdot}N_{\cdot j}/n</span>, el total de su fila por el de su columna entre el total.</p></details><details><summary>¿Por qué la prueba de Fisher no depende de la probabilidad común de defecto?</summary><p>Porque condiciona a la suma, que es suficiente para ella, y la condicional es hipergeométrica sin <span class="math">p</span>.</p></details><details><summary>Si multiplicas todos los conteos por 10, ¿qué pasa con <span class="math">X^2</span> y con la V de Cramér?</summary><p><span class="math">X^2</span> se multiplica por 10; la V no cambia.</p></details><details><summary>¿Qué ventaja tiene el cociente de ventajas en un estudio de casos y controles?</summary><p>No cambia si se multiplica una fila o una columna por una constante, así que no depende de cuántos casos y controles se eligieron.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la prueba de McNemar y por qué una tabla <span class="math">2\times2</span> de datos pareados (la misma batería antes y después) no se analiza con la χ² de independencia?<small>Pista: busca «McNemar test paired nominal data».</small></li><li>¿Qué es la paradoja de Simpson en tablas de contingencia y cómo la trata la prueba de Cochran-Mantel-Haenszel con varias tablas <span class="math">2\times2</span>?<small>Pista: busca «Cochran-Mantel-Haenszel stratified 2x2 tables».</small></li><li>¿Qué son los modelos log-lineales y cómo generalizan la independencia a tablas de tres o más variables?<small>Pista: busca «log-linear models contingency tables Bishop Fienberg Holland».</small></li><li>¿Qué es la prueba de Barnard y por qué se discute si es más potente que la de Fisher en tablas <span class="math">2\times2</span>?<small>Pista: busca «Barnard exact test unconditional» y <code>scipy.stats.barnard_exact</code>.</small></li><li>¿Por qué Fisher concluyó en 1936 que los datos de los experimentos de Mendel se ajustaban «demasiado bien» a sus leyes?<small>Pista: busca «Fisher 1936 Has Mendel's work been rediscovered chi-square».</small></li><li>¿Qué es la familia de divergencias de Cressie y Read y qué miembros tiene además de <span class="math">X^2</span> y <span class="math">G^2</span>?<small>Pista: busca «Cressie Read power divergence statistic».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test" target="_blank" rel="noopener">Pearson's chi-squared test <small>el estadístico, su historia y sus usos en bondad de ajuste e independencia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Fisher%27s_exact_test" target="_blank" rel="noopener">Fisher's exact test <small>la prueba exacta, el experimento de la dama que prueba el té y la hipergeométrica, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Cram%C3%A9r%27s_V" target="_blank" rel="noopener">Cramér's V <small>la medida de asociación para tablas de cualquier tamaño y su corrección de sesgo, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Odds_ratio" target="_blank" rel="noopener">Odds ratio <small>el cociente de ventajas, su intervalo y su invarianza en estudios de casos y controles, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html" target="_blank" rel="noopener">scipy.stats.chi2_contingency <small>la prueba de independencia en SciPy, con la corrección de Yates y los esperados, en inglés</small></a><a class="vid" href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35f.htm" target="_blank" rel="noopener">Chi-square goodness-of-fit test <small>la bondad de ajuste en el manual de ingeniería estadística del NIST (<i>National Institute of Standards and Technology</i>, el instituto de normas de Estados Unidos), en inglés</small></a><a class="vid" href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/chisq.test.html" target="_blank" rel="noopener">chisq.test en R <small>la documentación oficial, con el valor p por simulación, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=(v,d)=>{const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function gammaQ(a,x){if(x<=0)return 1;if(x<a+1){let s=1/a,t=s;for(let n=1;n<500;n++){t*=x/(a+n);s+=t;if(t<s*1e-15)break;}return 1-s*Math.exp(-x+a*Math.log(x)-lgam(a));}
+    let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<500;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-15)break;}return Math.exp(-x+a*Math.log(x)-lgam(a))*h;}
+  const chi2sf=(x,k)=>gammaQ(k/2,x/2);
+  const fp=p=>p<0.0001?p.toExponential(1).replace('.',','):coma(p,4);
+  const O=[8,17,14,11,4,6],N=60,ET=['0','1','2','3','4','≥5'];
+  function probs(l){const p=[];let q=Math.exp(-l),s=0;for(let j=0;j<5;j++){p.push(q);s+=q;q*=l/(j+1);}p.push(1-s);return p;}
+  function calc(l){const p=probs(l),E=p.map(v=>N*v),C=E.map((e,j)=>(O[j]-e)*(O[j]-e)/e);return {E,C,X:C.reduce((a,b)=>a+b,0)};}
+  let lmin=2.5,xmin=1e9;for(let l=0.8;l<=4.5;l+=0.0005){const x=calc(l).X;if(x<xmin){xmin=x;lmin=l;}}
+  const dibujar=canvasWidget($('#i9a-cv'),w=>w<520?0.95:0.6,(ctx,w,h)=>{
+    const l=+$('#i9a-l').value,R=calc(l);
+    const pl=36,pr=10,pt=12,strip=46,pb=22+strip+8,pw=w-pl-pr,ph=h-pt-pb;
+    const ymax=Math.max(20,...R.E)*1.1;
+    const X=j=>pl+(j+0.5)*pw/6,Y=v=>pt+ph*(1-v/ymax);
+    ctx.clearRect(0,0,w,h);ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let v=0;v<=ymax;v+=5){ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pl,Y(v));ctx.lineTo(pl+pw,Y(v));ctx.stroke();ctx.fillStyle=tok('--muted');ctx.fillText(String(v),pl-5,Y(v));}
+    const bw=pw/6*0.34;
+    for(let j=0;j<6;j++){
+      ctx.fillStyle=tok('--accent');ctx.fillRect(X(j)-bw-1,Y(O[j]),bw,Y(0)-Y(O[j]));
+      ctx.fillStyle=tok('--good-soft');ctx.strokeStyle=tok('--good');ctx.lineWidth=1.5;ctx.fillRect(X(j)+1,Y(R.E[j]),bw,Y(0)-Y(R.E[j]));ctx.strokeRect(X(j)+1,Y(R.E[j]),bw,Y(0)-Y(R.E[j]));
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(ET[j],X(j),Y(0)+5);
+    }
+    ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(pl,Y(0));ctx.lineTo(pl+pw,Y(0));ctx.stroke();
+    const sy=h-strip-4,wr=hexRgb(tok('--warm')),cmax=Math.max(3,...R.C);
+    for(let j=0;j<6;j++){const a=Math.min(1,R.C[j]/cmax);
+      ctx.fillStyle='rgba('+wr.join(',')+','+(0.08+0.82*a).toFixed(3)+')';ctx.fillRect(pl+j*pw/6+2,sy,pw/6-4,strip-6);
+      ctx.fillStyle=a>0.55?tok('--card'):tok('--ink');ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(coma(R.C[j],2),X(j),sy+(strip-6)/2);}
+    ctx.font='11px '+tok('--f-mono');
+  });
+  function leer(){
+    const l=+$('#i9a-l').value,R=calc(l),est=$('#i9a-est').checked,gl=est?4:5,p=chi2sf(R.X,gl);
+    $('#i9a-l-o').textContent=coma(l,3);
+    let jm=0;R.C.forEach((c,j)=>{if(c>R.C[jm])jm=j;});
+    let h='<span class="big">λ = '+coma(l,3)+' · X² = '+coma(R.X,3)+' con '+gl+' grados · valor p = '+fp(p)+'</span>';
+    h+='<span>Esperados: '+R.E.map(e=>coma(e,2)).join(' · ')+'. La celda que más aporta es la de '+ET[jm]+' fallas ('+coma(R.C[jm],2)+').</span>';
+    h+='<span>Mínimo de X² en λ = '+coma(lmin,3)+' (X² = '+coma(xmin,3)+'); el EMV de los 60 días es 2,1167. Valor crítico al 5 %: '+(gl===4?'9,488':'11,070')+'.</span>';
+    if(Math.min(...R.E)<1)h+='<span class="warn">Hay un esperado menor que 1: la aproximación χ² ya no es confiable.</span>';
+    if(p<0.05)h+='<span class="warn">Con este λ la Poisson se rechaza al 5 %: los días observados se alejan demasiado de los esperados.</span>';
+    else if(est&&Math.abs(l-2.1167)>0.15)h+='<span class="warn">Marcaste λ como estimado, pero no es el EMV: el descuento de un grado vale para el λ que se ajusta a los datos.</span>';
+    else h+='<span class="ok">Con este λ los datos son compatibles con la Poisson al 5 %.</span>';
+    $('#i9a-out').innerHTML=h;dibujar();
+  }
+  $('#i9a-l').addEventListener('input',leer);$('#i9a-est').addEventListener('change',leer);
+  $('#i9a-emv').addEventListener('click',()=>{$('#i9a-l').value=2.1167;$('#i9a-est').checked=true;leer();});
+  $('#i9a-nom').addEventListener('click',()=>{$('#i9a-l').value=2.5;$('#i9a-est').checked=false;leer();});
+  $('#i9a-min').addEventListener('click',()=>{$('#i9a-l').value=lmin;$('#i9a-est').checked=true;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const coma=(v,d)=>{const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  const chi2pdf=(x,k)=>x<=0?0:Math.exp((k/2-1)*Math.log(x)-x/2-(k/2)*Math.LN2-lgam(k/2));
+  const miles=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  const L0=2.5,M=10000,LOTE=400,C5=11.0705,C4=9.4877;
+  const cdf=[];{let q=Math.exp(-L0),s=0;for(let j=0;j<60;j++){s+=q;cdf.push(s);q*=L0/(j+1);}}
+  function probs(l){const p=[];let q=Math.exp(-l),s=0;for(let j=0;j<5;j++){p.push(q);s+=q;q*=l/(j+1);}p.push(Math.max(1e-300,1-s));return p;}
+  function X2(O,n,l){const p=probs(l);let x=0;for(let j=0;j<6;j++){const e=n*p[j];x+=(O[j]-e)*(O[j]-e)/e;}return x;}
+  function emvAgr(O){const f=l=>{const p=probs(l);let s=0;for(let j=0;j<6;j++)if(O[j])s+=O[j]*Math.log(p[j]);return s;};
+    let a=0.05,b=12;const g=0.6180339887;let c=b-g*(b-a),d=a+g*(b-a),fc=f(c),fd=f(d);
+    for(let i=0;i<60;i++){if(fc>fd){b=d;d=c;fd=fc;c=b-g*(b-a);fc=f(c);}else{a=c;c=d;fc=fd;d=a+g*(b-a);fd=f(d);}}return (a+b)/2;}
+  let semilla=2026,rng,vals,hechos,token=0;
+  function empezar(){token++;const mio=token;rng=mulberry32(semilla);vals=new Float64Array(M);hechos=0;
+    const modo=$('#i9c-modo').value,n=+$('#i9c-n').value;
+    function tanda(){if(mio!==token)return;const fin=Math.min(M,hechos+LOTE);
+      for(let r=hechos;r<fin;r++){const O=[0,0,0,0,0,0];let suma=0;
+        for(let d=0;d<n;d++){const u=rng();let k=0;while(k<59&&u>cdf[k])k++;suma+=k;O[Math.min(k,5)]++;}
+        const l=modo==='con'?L0:modo==='med'?Math.max(suma/n,0.01):emvAgr(O);vals[r]=X2(O,n,l);}
+      hechos=fin;leer();if(hechos<M)requestAnimationFrame(tanda);}
+    tanda();}
+  const X0=0,X1=22;
+  const dibujar=canvasWidget($('#i9c-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    if(!hechos)return;const bw=0.5,nb=Math.round((X1-X0)/bw),cnt=new Float64Array(nb);
+    for(let i=0;i<hechos;i++){const b=Math.floor((vals[i]-X0)/bw);if(b>=0&&b<nb)cnt[b]++;}
+    let ym=0.2;for(let b=0;b<nb;b++)ym=Math.max(ym,cnt[b]/(hechos*bw));ym*=1.1;
+    const F=frame(ctx,w,h,{x0:X0,x1:X1,y0:0,y1:ym,sx:2,sy:0.05,etiqueta:v=>coma(v,Math.abs(v-Math.round(v))<1e-9?0:2)});
+    F.clip();ctx.globalAlpha=0.5;ctx.fillStyle=tok('--accent');
+    for(let b=0;b<nb;b++){const hh=cnt[b]/(hechos*bw);if(hh)ctx.fillRect(F.X(X0+b*bw)+0.5,F.Y(hh),Math.max(1,F.X(X0+(b+1)*bw)-F.X(X0+b*bw)-1),F.Y(0)-F.Y(hh));}
+    ctx.globalAlpha=1;ctx.restore();
+    curve(ctx,F,x=>chi2pdf(x,5),tok('--warm'),2.5);curve(ctx,F,x=>chi2pdf(x,4),tok('--good'),2.5,[7,4]);
+    [[C5,'--warm'],[C4,'--good']].forEach(([c,t])=>{ctx.strokeStyle=tok(t);ctx.lineWidth=1.2;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(c),F.Y(0));ctx.lineTo(F.X(c),F.Y(ym));ctx.stroke();ctx.setLineDash([]);});
+  });
+  function leer(){
+    const modo=$('#i9c-modo').value,n=+$('#i9c-n').value;let s=0,r5=0,r4=0;
+    for(let i=0;i<hechos;i++){s+=vals[i];if(vals[i]>C5)r5++;if(vals[i]>C4)r4++;}
+    const m=s/hechos,a5=r5/hechos,a4=r4/hechos;
+    let h='<span class="big">Semilla '+semilla+' · '+n+' días · '+miles(hechos)+' de '+miles(M)+' repeticiones</span>';
+    h+='<span>Media simulada de X²: '+coma(m,3)+' (χ² con 5 grados: 5; con 4 grados: 4).</span>';
+    h+='<span>Nivel real si se usan 5 grados (crítico 11,07): '+coma(a5,4)+' · si se usan 4 grados (crítico 9,49): '+coma(a4,4)+' · nominal 0,05.</span>';
+    if(hechos===M){
+      if(modo==='con')h+='<span class="ok">Con λ conocido no se estima nada: la referencia correcta es la χ² con k − 1 = 5 grados, y con ella el nivel real queda cerca del 5 %.</span>';
+      else if(modo==='agr')h+='<span class="ok">Con el EMV de los conteos agrupados, la X² sigue la χ² con k − 1 − m = 4 grados: usar 5 grados daría una prueba que rechaza menos de lo que dice.</span>';
+      else h+='<span class="ok">Con la media de los datos sin agrupar la X² queda entre las dos curvas, muy pegada a la de 4 grados (Chernoff y Lehmann, 1954). Con la Poisson la diferencia es mínima.</span>';
+      if(n===30)h+='<span class="warn">Con 30 días, la celda de 5 o más espera unos 3 días y la de 0, unos 2,5: la aproximación asintótica se nota menos exacta.</span>';
+    }
+    $('#i9c-out').innerHTML=h;dibujar();
+  }
+  $('#i9c-modo').addEventListener('change',empezar);$('#i9c-n').addEventListener('change',empezar);
+  $('#i9c-sem').addEventListener('click',()=>{semilla=(Math.imul(semilla,1103515245)+12345>>>0)%100000;empezar();});
+  $('#i9c-reset').addEventListener('click',()=>{semilla=2026;empezar();});
+  empezar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const coma=(v,d)=>{const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function gammaQ(a,x){if(x<=0)return 1;if(x<a+1){let s=1/a,t=s;for(let n=1;n<500;n++){t*=x/(a+n);s+=t;if(t<s*1e-15)break;}return 1-s*Math.exp(-x+a*Math.log(x)-lgam(a));}
+    let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<500;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-15)break;}return Math.exp(-x+a*Math.log(x)-lgam(a))*h;}
+  const fp=p=>p<0.0001?p.toExponential(1).replace('.',','):coma(p,4);
+  const FIL=['mañana','tarde','noche'],COL=['soldadura','sellado','electrolito'];
+  const FAB=[[18,7,5],[14,9,7],[8,12,10]],IND=[[12,10,8],[12,10,8],[12,10,8]];
+  let T=FAB.map(r=>r.slice());
+  function calc(){const rs=T.map(r=>r[0]+r[1]+r[2]),cs=[0,1,2].map(j=>T[0][j]+T[1][j]+T[2][j]),n=rs[0]+rs[1]+rs[2];
+    const E=[],R=[],C=[];let X=0,ok=true;
+    for(let i=0;i<3;i++){E.push([]);R.push([]);C.push([]);for(let j=0;j<3;j++){const e=n?rs[i]*cs[j]/n:0;E[i].push(e);if(e<=0){ok=false;R[i].push(0);C[i].push(0);continue;}const r=(T[i][j]-e)/Math.sqrt(e);R[i].push(r);C[i].push(r*r);X+=r*r;}}
+    return {rs,cs,n,E,R,C,X,ok};}
+  function tabla(S){
+    const ar=hexRgb(tok('--accent')),wr=hexRgb(tok('--warm'));
+    let h='<tr><th></th>'+COL.map(c=>'<th>'+c+'</th>').join('')+'<th>total</th></tr>';
+    for(let i=0;i<3;i++){h+='<tr><th>'+FIL[i]+'</th>';
+      for(let j=0;j<3;j++){const r=S.R[i][j],a=Math.min(0.75,Math.abs(r)/2.5*0.75),col=r>=0?ar:wr;
+        h+='<td style="background:rgba('+col.join(',')+','+a.toFixed(3)+')"><span class="i9b-n">'+T[i][j]+'</span><span class="i9b-e">E '+coma(S.E[i][j],2)+'</span><span class="i9b-b"><button type="button" data-i="'+i+'" data-j="'+j+'" data-d="-1" aria-label="restar uno a '+FIL[i]+' '+COL[j]+'">−</button><button type="button" data-i="'+i+'" data-j="'+j+'" data-d="1" aria-label="sumar uno a '+FIL[i]+' '+COL[j]+'">+</button></span></td>';}
+      h+='<td>'+S.rs[i]+'</td></tr>';}
+    h+='<tr><th>total</th>'+S.cs.map(c=>'<td>'+c+'</td>').join('')+'<td>'+S.n+'</td></tr>';
+    $('#i9b-tab').innerHTML=h;
+  }
+  let S=calc();
+  const dibujar=canvasWidget($('#i9b-cv'),w=>w<520?0.7:0.42,(ctx,w,h)=>{
+    const pl=34,pr=8,pt=10,pb=30,pw=w-pl-pr,ph=h-pt-pb;const ym=Math.max(3,...S.R.flat().map(Math.abs))*1.1;
+    const Y=v=>pt+ph*(ym-v)/(2*ym);ctx.clearRect(0,0,w,h);
+    ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let v=-Math.floor(ym);v<=ym;v++){ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pl,Y(v));ctx.lineTo(pl+pw,Y(v));ctx.stroke();ctx.fillStyle=tok('--muted');ctx.fillText(String(v).replace('-','−'),pl-5,Y(v));}
+    ctx.strokeStyle=tok('--muted');ctx.setLineDash([5,4]);[1.96,-1.96].forEach(v=>{ctx.beginPath();ctx.moveTo(pl,Y(v));ctx.lineTo(pl+pw,Y(v));ctx.stroke();});ctx.setLineDash([]);
+    const cw=pw/9;
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){const k=i*3+j,r=S.R[i][j],x=pl+k*cw+cw*0.18;
+      ctx.fillStyle=r>=0?tok('--accent'):tok('--warm');ctx.fillRect(x,Math.min(Y(0),Y(r)),cw*0.64,Math.abs(Y(r)-Y(0)));
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.font='10px '+tok('--f-mono');
+      ctx.fillText(FIL[i].slice(0,3)+'·'+COL[j].slice(0,3),pl+k*cw+cw/2,h-pb+6+(k%2)*11);}
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(pl,Y(0));ctx.lineTo(pl+pw,Y(0));ctx.stroke();
+  });
+  function leer(){
+    S=calc();tabla(S);
+    let h;
+    if(!S.ok){h='<span class="warn">Hay una fila o una columna vacía: los esperados de esa fila o columna son cero y la χ² no está definida. Suma alguna batería.</span>';$('#i9b-out').innerHTML=h;dibujar();return;}
+    const p=gammaQ(2,S.X/2),V=Math.sqrt(S.X/(S.n*2));
+    let im=0,jm=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(S.C[i][j]>S.C[im][jm]){im=i;jm=j;}
+    const emin=Math.min(...S.E.flat());
+    h='<span class="big">X² = '+coma(S.X,3)+' con 4 grados · valor p = '+fp(p)+' · V de Cramér = '+coma(V,4)+'</span>';
+    h+='<span>n = '+S.n+'. La celda que más aporta es '+FIL[im]+' × '+COL[jm]+': observado '+T[im][jm]+', esperado '+coma(S.E[im][jm],2)+', aporte '+coma(S.C[im][jm],3)+' ('+Math.round(100*S.C[im][jm]/S.X)+' % del total).</span>';
+    if(emin<5)h+='<span class="warn">El menor esperado es '+coma(emin,2)+': con esperados menores que 5 la aproximación χ² empieza a fallar.</span>';
+    h+=p<0.05?'<span class="warn">Se rechaza la independencia (u homogeneidad) al 5 %: el tipo de defecto cambia con el turno.</span>':'<span class="ok">No se rechaza al 5 %: las diferencias entre turnos caben en el azar con '+S.n+' baterías.</span>';
+    $('#i9b-out').innerHTML=h;dibujar();
+  }
+  $('#i9b-tab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j,d=+b.dataset.d;T[i][j]=Math.max(0,Math.min(300,T[i][j]+d));leer();});
+  $('#i9b-fab').addEventListener('click',()=>{T=FAB.map(r=>r.slice());leer();});
+  $('#i9b-ind').addEventListener('click',()=>{T=IND.map(r=>r.slice());leer();});
+  $('#i9b-x10').addEventListener('click',()=>{T=T.map(r=>r.map(v=>Math.min(300,2*v)));leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  const coma=(v,d)=>{const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function gammaQ(a,x){if(x<=0)return 1;if(x<a+1){let s=1/a,t=s;for(let n=1;n<500;n++){t*=x/(a+n);s+=t;if(t<s*1e-15)break;}return 1-s*Math.exp(-x+a*Math.log(x)-lgam(a));}
+    let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<500;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-15)break;}return Math.exp(-x+a*Math.log(x)-lgam(a))*h;}
+  const lc=(n,k)=>lgam(n+1)-lgam(k+1)-lgam(n-k+1);
+  const fp=p=>p<0.0001?p.toExponential(1).replace('.',','):coma(p,4);
+  function estado(){
+    const n1=+$('#i9e-n1').value,n2=+$('#i9e-n2').value;const ti=$('#i9e-t');ti.max=n1+n2-1;let t=Math.min(+ti.value,n1+n2-1);ti.value=t;
+    const lo=Math.max(0,t-n2),hi=Math.min(n1,t),xi=$('#i9e-x');xi.min=lo;xi.max=hi;let x=Math.max(lo,Math.min(hi,+xi.value));xi.value=x;
+    const P=[];for(let k=lo;k<=hi;k++)P.push(Math.exp(lc(n1,k)+lc(n2,t-k)-lc(n1+n2,t)));
+    const px=P[x-lo];let bil=0,may=0,men=0;P.forEach((q,i)=>{const k=lo+i;if(q<=px*(1+1e-7))bil+=q;if(k>=x)may+=q;if(k<=x)men+=q;});
+    return {n1,n2,t,x,lo,hi,P,px,bil:Math.min(1,bil),may,men};}
+  const dibujar=canvasWidget($('#i9e-cv'),w=>w<520?0.75:0.45,(ctx,w,h)=>{
+    const S=estado(),ym=Math.max(...S.P)*1.18;
+    // eje x desplazado: la tabla k se dibuja en k − lo + 2, para que el eje vertical del marco (x = 0) quede fuera
+    const off=2-S.lo,F=frame(ctx,w,h,{x0:1.3,x1:S.hi-S.lo+2.7,y0:0,y1:ym,sx:S.hi-S.lo>16?2:1,etiqueta:v=>v<1.5?coma(v,2):String(Math.round(v)-off)});
+    F.clip();const bw=0.7,Xk=k=>k+off;
+    S.P.forEach((q,i)=>{const k=S.lo+i,ext=q<=S.px*(1+1e-7);ctx.fillStyle=ext?tok('--warm'):tok('--accent');ctx.globalAlpha=ext?0.85:0.55;
+      ctx.fillRect(F.X(Xk(k)-bw/2),F.Y(q),F.X(Xk(k)+bw/2)-F.X(Xk(k)-bw/2),F.Y(0)-F.Y(q));ctx.globalAlpha=1;
+      if(k===S.x){ctx.strokeStyle=tok('--ink');ctx.lineWidth=3;ctx.strokeRect(F.X(Xk(k)-bw/2),F.Y(q),F.X(Xk(k)+bw/2)-F.X(Xk(k)-bw/2),F.Y(0)-F.Y(q));}
+      if(S.P.length<=12){ctx.fillStyle=tok('--ink');ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(coma(q,3),F.X(Xk(k)),F.Y(q)-3);}});
+    ctx.restore();
+  });
+  function leer(){
+    const S=estado();['n1','n2','t','x'].forEach(k=>$('#i9e-'+k+'-o').textContent=S[k]);
+    const a=S.x,b=S.n1-S.x,c=S.t-S.x,d=S.n2-c;
+    $('#i9e-tab').innerHTML='<tr><th></th><th>defectuosa</th><th>buena</th><th>total</th></tr><tr><th>nuevo</th><td class="i9e-x">'+a+'</td><td>'+b+'</td><td>'+S.n1+'</td></tr><tr><th>viejo</th><td>'+c+'</td><td>'+d+'</td><td>'+S.n2+'</td></tr><tr><th>total</th><td>'+S.t+'</td><td>'+(b+d)+'</td><td>'+(S.n1+S.n2)+'</td></tr>';
+    const n=S.n1+S.n2,E=[S.n1*S.t/n,S.n1*(n-S.t)/n,S.n2*S.t/n,S.n2*(n-S.t)/n],O=[a,b,c,d];
+    let X=0,XY=0;O.forEach((o,i)=>{X+=(o-E[i])*(o-E[i])/E[i];XY+=Math.pow(Math.max(0,Math.abs(o-E[i])-0.5),2)/E[i];});
+    const orr=b*c===0?'∞ o indefinido (hay un cero)':coma(a*d/(b*c),3);
+    let h='<span class="big">Fisher exacta: valor p bilateral '+fp(S.bil)+' · unilateral (el nuevo es peor) '+fp(S.may)+'</span>';
+    h+='<span>Hay '+S.P.length+' tablas posibles (de '+S.lo+' a '+S.hi+'). La observada tiene probabilidad '+coma(S.px,4)+'. Cociente de ventajas '+orr+'.</span>';
+    h+='<span>χ² sin corrección: X² = '+coma(X,3)+', p = '+fp(gammaQ(0.5,X/2))+' · con Yates: '+coma(XY,3)+', p = '+fp(gammaQ(0.5,XY/2))+' · menor esperado '+coma(Math.min(...E),2)+'.</span>';
+    if(Math.min(...E)<5)h+='<span class="warn">Hay esperados menores que 5: confía en la prueba exacta; la χ² sin corrección suele exagerar la evidencia.</span>';
+    else h+='<span class="ok">Todos los esperados son de 5 o más: la χ² con Yates y la prueba exacta deben dar valores p parecidos.</span>';
+    $('#i9e-out').innerHTML=h;dibujar();
+  }
+  ['#i9e-n1','#i9e-n2','#i9e-t','#i9e-x'].forEach(s=>$(s).addEventListener('input',leer));
+  $('#i9e-fab').addEventListener('click',()=>{$('#i9e-n1').value=20;$('#i9e-n2').value=20;$('#i9e-t').max=39;$('#i9e-t').value=4;$('#i9e-x').max=4;$('#i9e-x').value=3;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const coma=(v,d)=>{const r=v.toFixed(d);return (/^-0[.]?0*$/.test(r)?r.slice(1):r).replace('.',',').replace('-','−');};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function gammaQ(a,x){if(x<=0)return 1;if(x<a+1){let s=1/a,t=s;for(let n=1;n<500;n++){t*=x/(a+n);s+=t;if(t<s*1e-15)break;}return 1-s*Math.exp(-x+a*Math.log(x)-lgam(a));}
+    let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<500;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-15)break;}return Math.exp(-x+a*Math.log(x)-lgam(a))*h;}
+  const fp=p=>p<0.0001?p.toExponential(1).replace('.',','):coma(p,4);
+  const TAB={p:[[3,17],[1,19]],t:[[18,7,5],[14,9,7],[8,12,10]]};
+  function chi(T){const r=T.length,c=T[0].length,rs=T.map(f=>f.reduce((a,b)=>a+b,0)),cs=T[0].map((_,j)=>T.reduce((a,f)=>a+f[j],0)),n=rs.reduce((a,b)=>a+b,0);
+    let X=0;for(let i=0;i<r;i++)for(let j=0;j<c;j++){const e=rs[i]*cs[j]/n;X+=(T[i][j]-e)*(T[i][j]-e)/e;}
+    const gl=(r-1)*(c-1);return {X,gl,n,p:gammaQ(gl/2,X/2),V:Math.sqrt(X/(n*(Math.min(r,c)-1)))};}
+  const dibujar=canvasWidget($('#i9d-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    const T0=TAB[$('#i9d-tab').value],m=+$('#i9d-m').value;
+    const F=frame(ctx,w,h,{x0:0.5,x1:20.5,y0:0,y1:1.05,sx:1,sy:0.1,etiqueta:v=>v>1.01?String(Math.round(v)):coma(v,1)});
+    F.clip();
+    ctx.strokeStyle=tok('--muted');ctx.setLineDash([5,4]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(F.X(0.5),F.Y(0.05));ctx.lineTo(F.X(20.5),F.Y(0.05));ctx.stroke();ctx.setLineDash([]);
+    const pts=[];for(let k=1;k<=20;k++){const R=chi(T0.map(f=>f.map(v=>v*k)));pts.push([k,R.p,R.V]);}
+    [[1,'--warm'],[2,'--accent']].forEach(([idx,col])=>{ctx.strokeStyle=tok(col);ctx.lineWidth=2.5;ctx.beginPath();pts.forEach((q,i)=>{const x=F.X(q[0]),y=F.Y(q[idx]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+      pts.forEach(q=>dot(ctx,F.X(q[0]),F.Y(q[idx]),tok(col),q[0]===m?6:2.5));});
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1;ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(F.X(m),F.Y(0));ctx.lineTo(F.X(m),F.Y(1.05));ctx.stroke();ctx.setLineDash([]);
+    ctx.restore();
+  });
+  function leer(){
+    const k=$('#i9d-tab').value,T0=TAB[k],m=+$('#i9d-m').value,T=T0.map(f=>f.map(v=>v*m)),R=chi(T),R1=chi(T0);
+    $('#i9d-m-o').textContent=m;
+    let h='<span class="big">m = '+m+' · n = '+R.n+' · X² = '+coma(R.X,3)+' ('+coma(R.X/R1.X,2)+' veces la original) · valor p = '+fp(R.p)+'</span>';
+    if(k==='p'){const [a,b]=T[0],[c,d]=T[1],phi=(a*d-b*c)/Math.sqrt((a+b)*(c+d)*(a+c)*(b+d));
+      h+='<span>Tabla ('+a+', '+b+' | '+c+', '+d+'). φ = '+coma(phi,4)+' · cociente de ventajas ad/bc = '+coma(a*d/(b*c),3)+' · φ² n = '+coma(phi*phi*R.n,3)+' = X².</span>';}
+    else h+='<span>Filas de '+(30*m)+' baterías. V de Cramér = '+coma(R.V,4)+', igual que con la tabla original ('+coma(R1.V,4)+').</span>';
+    h+=R.p<0.05?'<span class="warn">Con '+R.n+' baterías la asociación ya es «significativa», aunque su fuerza es la misma que con m = 1. Significación no es tamaño del efecto.</span>':'<span class="ok">Todavía no es significativa al 5 %: con pocos datos, la misma asociación no se distingue del azar.</span>';
+    $('#i9d-out').innerHTML=h;dibujar();
+  }
+  $('#i9d-m').addEventListener('input',leer);$('#i9d-tab').addEventListener('change',leer);
+  $('#i9d-10').addEventListener('click',()=>{$('#i9d-m').value=10;leer();});
+  $('#i9d-1').addEventListener('click',()=>{$('#i9d-m').value=1;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

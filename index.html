@@ -39,7 +39,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section>
   <h2>Cómo usar este curso</h2>
   <div class="prose">
-    <p><b>Estado.</b> El curso está en preparación. La <a href="temario.html">tabla de contenido</a> ya tiene los 12 capítulos con sus secciones y sus laboratorios, y está en revisión.</p>
+    <p><b>Estado.</b> Curso completo: los 12 capítulos tienen sus laboratorios, diagramas y prácticas. Empieza por la <a href="temario.html">tabla de contenido</a> o por el primer capítulo.</p>
     <p><b>Para quién es.</b> Para estudiantes de estadística, matemática y actuaría, y para quien usa pruebas e intervalos y quiere saber por qué funcionan. Conviene haber leído Probabilidad: variables y vectores aleatorios, momentos, la normal multivariante y las distribuciones χ², t y F se usan sin volver a explicarlas. El teorema central del límite y la convergencia se usan como herramientas; su demostración está en Probabilidades avanzadas.</p>
     <p><b>Cómo está hecho.</b> Una misma fábrica de baterías recorre el curso: la duración de cada batería (exponencial o normal), la proporción de defectuosas (binomial) y las fallas por día (Poisson). Cada capítulo hace una pregunta sobre esa producción y la responde con un teorema demostrado. Los laboratorios simulan miles de muestras para que se vea la distribución de un estimador, la cobertura de un intervalo o la potencia de una prueba, y las prácticas lo verifican en Python con SciPy o en R. El curso es la base de Modelos lineales, Muestreo y control de calidad, Series de tiempo y Estadística bayesiana.</p>
   </div>
@@ -54,33 +54,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <details class="stage" id="parte-1" open><summary><h2><span class="pn">Parte 1</span> De los datos a la muestra</h2><span class="cuenta" data-etapa-cuenta="1"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="describir-datos"><span class="n">01</span><b>Describir un conjunto de medidas</b><p>Gráficos y medidas numéricas para resumir datos antes de inferir nada.</p></div>
-    <div class="mod soon" data-id="muestra-y-distribuciones-muestrales"><span class="n">02</span><b>La muestra aleatoria y las distribuciones muestrales</b><p>Un estadístico es una variable aleatoria: su distribución dice cuánto se equivoca.</p></div>
+    <a class="mod" data-id="describir-datos" href="01-describir-datos.html"><span class="n">01</span><b>Describir un conjunto de medidas</b><p>Gráficos y medidas numéricas para resumir datos antes de inferir nada.</p></a>
+    <a class="mod" data-id="muestra-y-distribuciones-muestrales" href="02-muestra-y-distribuciones-muestrales.html"><span class="n">02</span><b>La muestra aleatoria y las distribuciones muestrales</b><p>Un estadístico es una variable aleatoria: su distribución dice cuánto se equivoca.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-2" open><summary><h2><span class="pn">Parte 2</span> Estimar</h2><span class="cuenta" data-etapa-cuenta="2"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="metodos-de-estimacion"><span class="n">03</span><b>Método de los momentos y máxima verosimilitud</b><p>Dos recetas para fabricar estimadores y por qué la verosimilitud se volvió la preferida.</p></div>
-    <div class="mod soon" data-id="suficiencia-y-familia-exponencial"><span class="n">04</span><b>Propiedades de los estimadores, suficiencia y familia exponencial</b><p>Sesgo, varianza y error cuadrático medio, y cómo resumir la muestra sin perder información.</p></div>
-    <div class="mod soon" data-id="estimadores-optimos"><span class="n">05</span><b>Estimadores insesgados de varianza mínima y la cota de Cramér-Rao</b><p>Hasta dónde puede bajar la varianza de un estimador y cómo alcanzar ese límite.</p></div>
-    <div class="mod soon" data-id="intervalos-de-confianza"><span class="n">06</span><b>Estimación por intervalos</b><p>Un rango con una garantía de cobertura, construido con cantidades pivotales.</p></div>
+    <a class="mod" data-id="metodos-de-estimacion" href="03-metodos-de-estimacion.html"><span class="n">03</span><b>Método de los momentos y máxima verosimilitud</b><p>Dos recetas para fabricar estimadores y por qué la verosimilitud se volvió la preferida.</p></a>
+    <a class="mod" data-id="suficiencia-y-familia-exponencial" href="04-suficiencia-y-familia-exponencial.html"><span class="n">04</span><b>Propiedades de los estimadores, suficiencia y familia exponencial</b><p>Sesgo, varianza y error cuadrático medio, y cómo resumir la muestra sin perder información.</p></a>
+    <a class="mod" data-id="estimadores-optimos" href="05-estimadores-optimos.html"><span class="n">05</span><b>Estimadores insesgados de varianza mínima y la cota de Cramér-Rao</b><p>Hasta dónde puede bajar la varianza de un estimador y cómo alcanzar ese límite.</p></a>
+    <a class="mod" data-id="intervalos-de-confianza" href="06-intervalos-de-confianza.html"><span class="n">06</span><b>Estimación por intervalos</b><p>Un rango con una garantía de cobertura, construido con cantidades pivotales.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-3" open><summary><h2><span class="pn">Parte 3</span> Contrastar</h2><span class="cuenta" data-etapa-cuenta="3"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="neyman-pearson"><span class="n">07</span><b>Contrastes de hipótesis y el lema de Neyman-Pearson</b><p>Errores de tipo I y II, potencia y la prueba más potente entre dos hipótesis simples.</p></div>
-    <div class="mod soon" data-id="razon-de-verosimilitudes"><span class="n">08</span><b>La razón de verosimilitudes generalizada y los contrastes clásicos</b><p>Una receta general para hipótesis compuestas, y las pruebas sobre medias, varianzas y proporciones que salen de ella.</p></div>
-    <div class="mod soon" data-id="tablas-de-contingencia-y-ajuste"><span class="n">09</span><b>Modelos multinomiales, tablas de contingencia y bondad de ajuste</b><p>La χ² de Pearson para decidir si los datos siguen un modelo o si dos variables son independientes.</p></div>
+    <a class="mod" data-id="neyman-pearson" href="07-neyman-pearson.html"><span class="n">07</span><b>Contrastes de hipótesis y el lema de Neyman-Pearson</b><p>Errores de tipo I y II, potencia y la prueba más potente entre dos hipótesis simples.</p></a>
+    <a class="mod" data-id="razon-de-verosimilitudes" href="08-razon-de-verosimilitudes.html"><span class="n">08</span><b>La razón de verosimilitudes generalizada y los contrastes clásicos</b><p>Una receta general para hipótesis compuestas, y las pruebas sobre medias, varianzas y proporciones que salen de ella.</p></a>
+    <a class="mod" data-id="tablas-de-contingencia-y-ajuste" href="09-tablas-de-contingencia-y-ajuste.html"><span class="n">09</span><b>Modelos multinomiales, tablas de contingencia y bondad de ajuste</b><p>La χ² de Pearson para decidir si los datos siguen un modelo o si dos variables son independientes.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-4" open><summary><h2><span class="pn">Parte 4</span> Sin suponer la distribución</h2><span class="cuenta" data-etapa-cuenta="4"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="estadisticos-de-orden-y-distribucion-empirica"><span class="n">10</span><b>Estadísticos de orden y la función de distribución empírica</b><p>Ordenar la muestra da inferencia sobre cuantiles y pruebas de ajuste que no dependen del modelo.</p></div>
-    <div class="mod soon" data-id="rangos-y-rachas"><span class="n">11</span><b>Pruebas de rangos y de rachas</b><p>Reemplazar los datos por su posición: pruebas que valen para cualquier distribución continua.</p></div>
-    <div class="mod soon" data-id="remuestreo"><span class="n">12</span><b>Remuestreo: permutaciones y *bootstrap*</b><p>Cuando la fórmula no existe, la computadora fabrica la distribución muestral con la propia muestra.</p></div>
+    <a class="mod" data-id="estadisticos-de-orden-y-distribucion-empirica" href="10-estadisticos-de-orden-y-distribucion-empirica.html"><span class="n">10</span><b>Estadísticos de orden y la función de distribución empírica</b><p>Ordenar la muestra da inferencia sobre cuantiles y pruebas de ajuste que no dependen del modelo.</p></a>
+    <a class="mod" data-id="rangos-y-rachas" href="11-rangos-y-rachas.html"><span class="n">11</span><b>Pruebas de rangos y de rachas</b><p>Reemplazar los datos por su posición: pruebas que valen para cualquier distribución continua.</p></a>
+    <a class="mod" data-id="remuestreo" href="12-remuestreo.html"><span class="n">12</span><b>Remuestreo: permutaciones y *bootstrap*</b><p>Cuando la fórmula no existe, la computadora fabrica la distribución muestral con la propia muestra.</p></a>
   </div>
 </details>
 

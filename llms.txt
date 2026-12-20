@@ -9,3 +9,27 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-inferencia/temario.md)
+
+## Parte 1 · De los datos a la muestra
+
+- [01. Describir datos](https://aaramirez.github.io/mate-inferencia/01-describir-datos.md)
+- [02. Distribuciones muestrales](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.md)
+
+## Parte 2 · Estimar
+
+- [03. Momentos y verosimilitud](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.md)
+- [04. Suficiencia](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.md)
+- [05. Estimadores óptimos](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.md)
+- [06. Intervalos de confianza](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.md)
+
+## Parte 3 · Contrastar
+
+- [07. Neyman-Pearson](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.md)
+- [08. Razón de verosimilitudes](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.md)
+- [09. Tablas y bondad de ajuste](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.md)
+
+## Parte 4 · Sin suponer la distribución
+
+- [10. Orden y distribución empírica](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.md)
+- [11. Rangos y rachas](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.md)
+- [12. Remuestreo](https://aaramirez.github.io/mate-inferencia/12-remuestreo.md)

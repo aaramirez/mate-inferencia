@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remuestreo · Inferencia estadística · Inferencia estadística</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo se aprende de una muestra lo que no se ve de la población: distribuciones muestrales, máxima verosimilitud, suficiencia, Cramér-Rao, intervalos de confianza, el lema de Neyman-Pearson, la razón de verosimilitudes, pruebas no paramétricas y remuestreo, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="remuestreo">
+<header class="topbar"><a class="brand" href="index.html">Inferencia <b>estadística</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 12</span><h1>Remuestreo: permutaciones y *bootstrap*</h1><p class="lede">¿Cuál es el error estándar de la mediana de 40 duraciones exponenciales? ¿Y el intervalo de confianza de un cociente de medianas? Para muchas preguntas no hay fórmula, o la que hay supone un modelo en el que no se confía. El remuestreo responde con la computadora: barajar las etiquetas de dos grupos fabrica la distribución nula de cualquier estadístico, y muestrear la muestra con reemplazo fabrica su distribución muestral. Este capítulo demuestra que la prueba de permutación tiene nivel exacto, construye el *bootstrap* de Efron con sus errores estándar y sus intervalos percentil, básico y BCa, muestra dos casos en que falla y cierra el curso con una guía para elegir entre la fórmula, el modelo asintótico y el remuestreo.</p><p class="descargas"><a href="12-remuestreo.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Todo el curso ha buscado la distribución muestral de un estadístico: la de <span class="math">\bar X</span> en el <a href="02-muestra-y-distribuciones-muestrales.html">cap. 2</a>, la del estimador de máxima verosimilitud (EMV, <i>maximum likelihood estimator</i>) en el <a href="03-metodos-de-estimacion.html">cap. 3</a>, la de un pivote en el <a href="06-intervalos-de-confianza.html">cap. 6</a>, la de los rangos en el <a href="11-rangos-y-rachas.html">cap. 11</a>. Siempre con lápiz: una cuenta exacta en un modelo o un límite cuando <span class="math">n\to\infty</span>. Este capítulo la obtiene de otra manera, <b>simulando con los datos mismos</b>. Se usan la distribución empírica <span class="math">\hat F_n</span> del <a href="10-estadisticos-de-orden-y-distribucion-empirica.html">cap. 10</a>, la dualidad entre pruebas e intervalos del <a href="07-neyman-pearson.html">cap. 7</a> y la multinomial de <a href="https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html" target="_blank" rel="noopener">Probabilidad cap. 8</a>.</p></div></section>
+<section><h2>Las pruebas de aleatorización de Fisher: permutar las etiquetas</h2><div class="analogia"><b>Imagínalo así</b><p>Tienes 22 cartas con un número cada una, 12 con el dorso azul y 10 con el dorso rojo, y las azules suman más. ¿Es el color o es suerte? Si el color no importa, los números se repartieron entre los dorsos como al barajar. Entonces baraja: reparte los mismos 22 números al azar en 12 azules y 10 rojas, muchas veces, y mira qué tan seguido las azules superan a las rojas por tanto como en el reparto original. Si casi nunca, el color importa.</p></div><div class="prose"><p>Ronald Fisher describió el razonamiento en <i>The Design of Experiments</i> (1935) con una señora que decía distinguir si en su taza se había servido primero la leche o el té, y Edwin Pitman lo desarrolló en 1937 para comparar medias sin suponer normalidad. Es una <b>prueba de permutación</b> (<i>permutation test</i>) o <b>de aleatorización</b> (<i>randomization test</i>).</p></div><div class="enunciado enunciado-definicion" id="inf12-permutacion"><p class="enunciado-t"><b>Definición 12.1</b> <span class="nombre">(prueba de permutación)</span></p><p>Sean <span class="math">z=(z_1,\dots,z_N)</span> los datos, <span class="math">G</span> un grupo finito de transformaciones de los datos, con <span class="math">|G|=M</span>, y <span class="math">T</span> un estadístico en el que los valores grandes son evidencia contra <span class="math">H_0</span>. El <b>valor p de permutación</b> es</p><div class="math-display" id="eq:inf12-p">p(z)=\frac1M\,\#\{g\in G:\ T(gz)\ge T(z)\}.\tag{12.1}</div></div><div class="prose"><p>Para dos muestras, <span class="math">z</span> junta las <span class="math">m</span> observaciones de un grupo y las <span class="math">n</span> del otro, <span class="math">G</span> son las permutaciones de las <span class="math">N=m+n</span> posiciones y <span class="math">T</span>, por ejemplo, la diferencia de medias entre las primeras <span class="math">m</span> posiciones y las últimas <span class="math">n</span>. Como <span class="math">T</span> solo depende de qué valores caen en el primer grupo, basta recorrer los <span class="math">\binom Nm</span> repartos. Un contraejemplo de la condición de <span class="math">G</span>: si el diseño apareó las baterías de dos en dos, barajar entre pares rompe el diseño, y el grupo correcto solo intercambia dentro de cada par (son los <span class="math">2^n</span> cambios de signo del <a href="11-rangos-y-rachas.html">cap. 11</a>).</p></div><div class="enunciado enunciado-teorema" id="inf12-validez"><p class="enunciado-t"><b>Teorema 12.2</b> <span class="nombre">(validez exacta de la prueba de permutación)</span></p><p>Si bajo <span class="math">H_0</span> la distribución de los datos <span class="math">Z</span> es invariante bajo <span class="math">G</span>, es decir, <span class="math">gZ</span> tiene la misma distribución que <span class="math">Z</span> para cada <span class="math">g\in G</span>, entonces <span class="math">P_{H_0}\bigl(p(Z)\le\alpha\bigr)\le\alpha</span> para todo <span class="math">\alpha\in[0,1]</span>.</p></div><div class="prose"><p>La idea: dentro de cada órbita <span class="math">\{gz:g\in G\}</span> a lo sumo una fracción <span class="math">\alpha</span> de los puntos tiene valor p menor o igual que <span class="math">\alpha</span>, y bajo <span class="math">H_0</span> los datos caen en cualquier punto de su órbita con la misma probabilidad.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf12-validez">Teorema 12.2</a></summary><p><b>Paso 1: el valor p no cambia de referencia dentro de la órbita.</b> Para <span class="math">g\in G</span>, como <span class="math">G</span> es un grupo, <span class="math">\{hg:h\in G\}=G</span>, luego <span class="math">p(gz)=\frac1M\#\{h:T(hz)\ge T(gz)\}</span>: todos los puntos de la órbita se comparan con la misma lista de valores <span class="math">T(hz)</span>.</p><p><b>Paso 2: conteo en la órbita.</b> Sea <span class="math">A=\{g:p(gz)\le\alpha\}</span>. Si <span class="math">g\in A</span> y <span class="math">T(g'z)\ge T(gz)</span>, entonces <span class="math">p(g'z)\le p(gz)\le\alpha</span> y <span class="math">g'\in A</span>. Así, si <span class="math">A</span> no es vacío, <span class="math">A=\{g:T(gz)\ge T(g^*z)\}</span>, donde <span class="math">g^*</span> es un elemento de <span class="math">A</span> con el menor valor de <span class="math">T</span>, y por el paso 1, <span class="math">p(g^*z)=|A|/M</span>. Como <span class="math">p(g^*z)\le\alpha</span>, resulta <span class="math">|A|\le\alpha M</span>.</p><p><b>Paso 3: promedio.</b> Bajo <span class="math">H_0</span>, <span class="math">gZ</span> y <span class="math">Z</span> tienen la misma distribución, luego</p><div class="math-display">P\bigl(p(Z)\le\alpha\bigr)=\frac1M\sum_{g\in G}P\bigl(p(gZ)\le\alpha\bigr)=E\Bigl[\frac1M\#\{g:p(gZ)\le\alpha\}\Bigr]\le\alpha,</div><p>por el paso 2 aplicado a <span class="math">z=Z</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>No se usó ninguna distribución: solo la invariancia. Para dos muestras i.i.d. con <span class="math">F=G</span>, los <span class="math">N</span> datos son i.i.d. y su distribución conjunta es invariante bajo las permutaciones, como en el <a href="11-rangos-y-rachas.html">cap. 11</a>. Las pruebas de rangos son pruebas de permutación con <span class="math">T</span> función de los rangos; la diferencia es que con los datos mismos la distribución de permutación cambia con cada muestra y hay que recalcularla.</p></div><figure class="fig fig-flujo" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Diagrama de flujo de la prueba de permutación en cuatro pasos: los datos con sus etiquetas, 12 de mañana y 10 de noche, y la diferencia observada 1082,67; barajar las etiquetas manteniendo los 22 valores; recalcular la diferencia en cada reparto, B veces o los 646 646 posibles; el valor p como la proporción de repartos al menos tan extremos. Al costado, la condición: bajo la hipótesis nula las etiquetas son intercambiables.">
+<defs><marker id="i12d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="40.0" y="20.0" width="440.0" height="64.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="260.0" y="46.0" class="t t-s t-b" text-anchor="middle">1. Datos con etiquetas</text>
+<text x="260.0" y="66.0" class="t t-s" text-anchor="middle">12 de mañana, 10 de noche · D = 1082,67 h</text>
+<path d="M260.0 84.0 L260.0 114.0" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#i12d1-accent)"/>
+<rect x="40.0" y="118.0" width="440.0" height="64.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="260.0" y="144.0" class="t t-s t-b" text-anchor="middle">2. Barajar las etiquetas</text>
+<text x="260.0" y="164.0" class="t t-s" text-anchor="middle">los 22 valores quedan; cambian los colores</text>
+<path d="M260.0 182.0 L260.0 212.0" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#i12d1-accent)"/>
+<rect x="40.0" y="216.0" width="440.0" height="64.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="260.0" y="242.0" class="t t-s t-b" text-anchor="middle">3. Recalcular D* en cada reparto</text>
+<text x="260.0" y="262.0" class="t t-s" text-anchor="middle">B = 9999 al azar, o los 646 646 posibles</text>
+<path d="M260.0 280.0 L260.0 310.0" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#i12d1-accent)"/>
+<rect x="40.0" y="314.0" width="440.0" height="64.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="260.0" y="340.0" class="t t-s t-b" text-anchor="middle">4. Valor p</text>
+<text x="260.0" y="360.0" class="t t-s" text-anchor="middle">(1 + #{D* ≥ D}) / (B + 1)</text>
+<rect x="520.0" y="20.0" width="220.0" height="120.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="630.0" y="54.0" class="t t-s t-b" text-anchor="middle">Condición</text>
+<text x="630.0" y="74.0" class="t t-s" text-anchor="middle">bajo H₀ las etiquetas</text>
+<text x="630.0" y="94.0" class="t t-s" text-anchor="middle">son intercambiables:</text>
+<text x="630.0" y="114.0" class="t t-s" text-anchor="middle">F = G y datos i.i.d.</text>
+<text x="630.0" y="176.0" class="t t-xs t-m" text-anchor="middle">un reparto al azar:</text>
+<rect x="520.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="540.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="560.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="580.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="600.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="620.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="640.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="660.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="680.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="700.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="720.0" y="186.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="520.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="540.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="560.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="580.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="600.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="620.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="640.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="660.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="680.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="700.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="720.0" y="212.0" width="16.0" height="22.0" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="630.0" y="260.0" class="t t-xs t-m" text-anchor="middle">azul: mañana · naranja: noche</text>
+<path d="M480.0 150.0 L518.0 200.0" style="stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 3"/>
+</svg></div><figcaption><b>La prueba de permutación, en cuatro pasos.</b> De arriba abajo: los datos con sus etiquetas (12 de mañana, 10 de noche) y el estadístico observado <span class="math">D=1082{,}67</span>; barajar las etiquetas manteniendo los 22 valores; recalcular <span class="math">D^*</span> con cada reparto, <span class="math">B</span> veces o los <span class="math">646\,646</span> posibles; el valor p, la proporción de repartos con <span class="math">D^*</span> al menos tan extremo como <span class="math">D</span>. Al costado, la condición: bajo <span class="math">H_0</span> las etiquetas son intercambiables.</figcaption></figure><div class="prose"><p>Con <span class="math">N=22</span> todavía se pueden recorrer todos los repartos; con <span class="math">N=100</span> y dos grupos de 50 hay <span class="math">10^{29}</span>. Entonces se sortean <span class="math">B</span> permutaciones al azar.</p></div><div class="enunciado enunciado-proposicion" id="inf12-montecarlo"><p class="enunciado-t"><b>Proposición 12.3</b> <span class="nombre">(la versión de Monte Carlo también es exacta)</span></p><p>Sean <span class="math">\pi_1,\dots,\pi_B</span> i.i.d. uniformes en <span class="math">G</span>, independientes de <span class="math">Z</span>, y</p><div class="math-display">\hat p=\frac{1+\#\{b:\ T(\pi_bZ)\ge T(Z)\}}{B+1}.</div><p>Bajo la hipótesis del <a class="ref" href="#inf12-validez">Teorema 12.2</a>, <span class="math">P_{H_0}(\hat p\le\alpha)\le\alpha</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf12-montecarlo">Proposición 12.3</a></summary><p>Sea <span class="math">\pi_0</span> uniforme en <span class="math">G</span>, independiente de todo, y <span class="math">Z'</span> con la distribución de <span class="math">Z</span>, independiente de los <span class="math">\pi</span>. Por la invariancia, <span class="math">Z</span> tiene la misma distribución que <span class="math">\pi_0Z'</span>, luego el vector <span class="math">\bigl(T(Z),T(\pi_1Z),\dots,T(\pi_BZ)\bigr)</span> tiene la de <span class="math">\bigl(T(\pi_0Z'),T(\pi_1\pi_0Z'),\dots,T(\pi_B\pi_0Z')\bigr)</span>. Los elementos <span class="math">\pi_0,\pi_1\pi_0,\dots,\pi_B\pi_0</span> son i.i.d. uniformes en <span class="math">G</span>: dado <span class="math">\pi_0</span>, cada <span class="math">\pi_b\pi_0</span> es uniforme y son independientes entre sí. Así los <span class="math">B+1</span> valores son intercambiables, y el puesto de <span class="math">T(Z)</span> entre ellos, contado desde arriba con los empates a favor de <span class="math">H_0</span>, cumple <span class="math">P(\text{puesto}\le k)\le k/(B+1)</span>. Como <span class="math">\hat p\le\alpha</span> equivale a que <span class="math">T(Z)</span> quede entre los <span class="math">\lfloor\alpha(B+1)\rfloor</span> primeros, <span class="math">P(\hat p\le\alpha)\le\alpha</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El <span class="math">+1</span> en el numerador y en el denominador no es cosmético: cuenta los datos observados como una de las permutaciones y garantiza que <span class="math">\hat p</span> nunca sea 0. Por eso conviene <span class="math">B=9999</span>: los valores posibles de <span class="math">\hat p</span> son múltiplos de <span class="math">1/10\,000</span>.</p></div><div class="enunciado enunciado-observacion" id="inf12-fabrica"><p class="enunciado-t"><b>Observación 12.4</b> <span class="nombre">(La fábrica)</span></p><p>Los dos turnos de la fábrica: 12 baterías de la mañana, con media <span class="math">1533{,}17</span> h, y 10 de la noche, con <span class="math">450{,}5</span> h; diferencia <span class="math">D=1082{,}67</span>. Recorriendo los <span class="math">646\,646</span> repartos, <span class="math">P(D^*\ge D)=0{,}0259</span>. Para el valor p bilateral hay dos convenciones: duplicar la cola menor, <span class="math">0{,}0517</span>, o contar <span class="math">|D^*|\ge|D|</span>, <span class="math">0{,}0573</span>; difieren porque con grupos de distinto tamaño la distribución de permutación de <span class="math">D</span> no es simétrica. SciPy duplica: <code>permutation_test</code> con 9999 permutaciones y semilla 2026 da <span class="math">0{,}0472</span>, a dos errores de Monte Carlo (<span class="math">\sqrt{0{,}05\cdot0{,}95/9999}=0{,}0022</span>) del exacto. La prueba de Welch daba <span class="math">0{,}0524</span> y Mann-Whitney, <span class="math">0{,}0806</span>.</p></div><figure class="fig fig-esquema" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Histograma de las 9999 diferencias de medias con las etiquetas de los turnos barajadas, de menos 1800 a 1600 horas, centrado cerca de cero. Una línea en la diferencia observada 1082,67 con la cola derecha sombreada, 0,024 de las réplicas, y otra punteada en menos 1082,67 con la cola izquierda, 0,033. Valores exactos: cola derecha 0,026; bilateral duplicando 0,052; con el valor absoluto 0,057.">
+<rect x="69.3" y="299.3" width="8.6" height="0.7" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="88.2" y="299.3" width="8.6" height="0.7" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="97.6" y="297.9" width="8.6" height="2.1" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="107.1" y="298.6" width="8.6" height="1.4" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="116.5" y="293.7" width="8.6" height="6.3" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="126.0" y="286.0" width="8.6" height="14.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="135.4" y="288.8" width="8.6" height="11.2" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="144.8" y="287.4" width="8.6" height="12.6" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="154.3" y="276.8" width="8.6" height="23.2" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="163.7" y="271.2" width="8.6" height="28.8" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="173.2" y="268.4" width="8.6" height="31.6" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="182.6" y="267.0" width="8.6" height="33.0" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="192.1" y="256.5" width="8.6" height="43.5" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:0.6"/>
+<rect x="201.5" y="247.4" width="8.6" height="52.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="211.0" y="237.5" width="8.6" height="62.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="220.4" y="223.5" width="8.6" height="76.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="229.8" y="216.5" width="8.6" height="83.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="239.3" y="195.4" width="8.6" height="104.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="248.7" y="183.5" width="8.6" height="116.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="258.2" y="175.8" width="8.6" height="124.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="267.6" y="169.5" width="8.6" height="130.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="277.1" y="182.1" width="8.6" height="117.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="286.5" y="174.4" width="8.6" height="125.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="296.0" y="162.5" width="8.6" height="137.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="305.4" y="151.9" width="8.6" height="148.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="314.8" y="121.1" width="8.6" height="178.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="324.3" y="95.8" width="8.6" height="204.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="333.7" y="71.9" width="8.6" height="228.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="343.2" y="86.7" width="8.6" height="213.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="352.6" y="96.5" width="8.6" height="203.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="362.1" y="118.2" width="8.6" height="181.8" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="371.5" y="95.8" width="8.6" height="204.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="381.0" y="99.3" width="8.6" height="200.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="390.4" y="104.9" width="8.6" height="195.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="399.8" y="130.9" width="8.6" height="169.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="409.3" y="93.0" width="8.6" height="207.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="418.7" y="105.6" width="8.6" height="194.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="428.2" y="60.0" width="8.6" height="240.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="437.6" y="75.4" width="8.6" height="224.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="447.1" y="85.3" width="8.6" height="214.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="456.5" y="104.2" width="8.6" height="195.8" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="466.0" y="104.9" width="8.6" height="195.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="475.4" y="115.4" width="8.6" height="184.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="484.8" y="127.4" width="8.6" height="172.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="494.3" y="136.5" width="8.6" height="163.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="503.7" y="118.9" width="8.6" height="181.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="513.2" y="127.4" width="8.6" height="172.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="522.6" y="128.8" width="8.6" height="171.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="532.1" y="145.6" width="8.6" height="154.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="541.5" y="169.5" width="8.6" height="130.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="551.0" y="182.8" width="8.6" height="117.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="560.4" y="174.4" width="8.6" height="125.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="569.8" y="224.9" width="8.6" height="75.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="579.3" y="219.3" width="8.6" height="80.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="588.7" y="213.0" width="8.6" height="87.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="598.2" y="234.7" width="8.6" height="65.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="607.6" y="250.9" width="8.6" height="49.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="617.1" y="260.0" width="8.6" height="40.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.6"/>
+<rect x="626.5" y="248.8" width="8.6" height="51.2" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.6"/>
+<rect x="636.0" y="281.8" width="8.6" height="18.2" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.6"/>
+<rect x="645.4" y="285.3" width="8.6" height="14.7" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.6"/>
+<rect x="654.8" y="290.9" width="8.6" height="9.1" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.6"/>
+<rect x="664.3" y="293.0" width="8.6" height="7.0" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.6"/>
+<rect x="673.7" y="295.1" width="8.6" height="4.9" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.6"/>
+<rect x="683.2" y="299.3" width="8.6" height="0.7" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.6"/>
+<rect x="692.6" y="299.3" width="8.6" height="0.7" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:0.6"/>
+<path d="M50.0 300.0 L730.0 300.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M125.6 300.0 L125.6 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="125.6" y="318.0" class="t t-xs t-m" text-anchor="middle">−1500</text>
+<path d="M220.0 300.0 L220.0 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="220.0" y="318.0" class="t t-xs t-m" text-anchor="middle">−1000</text>
+<path d="M314.4 300.0 L314.4 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="314.4" y="318.0" class="t t-xs t-m" text-anchor="middle">−500</text>
+<path d="M408.9 300.0 L408.9 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="408.9" y="318.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M503.3 300.0 L503.3 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="503.3" y="318.0" class="t t-xs t-m" text-anchor="middle">500</text>
+<path d="M597.8 300.0 L597.8 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="597.8" y="318.0" class="t t-xs t-m" text-anchor="middle">1000</text>
+<path d="M692.2 300.0 L692.2 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="692.2" y="318.0" class="t t-xs t-m" text-anchor="middle">1500</text>
+<path d="M613.4 40.0 L613.4 300.0" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="617.4" y="40.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">D = 1082,67</text>
+<path d="M204.4 40.0 L204.4 300.0" style="stroke:var(--good);stroke-width:2;fill:none;stroke-dasharray:5 3"/>
+<text x="200.4" y="40.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">−1082,67</text>
+<text x="663.9" y="120.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">0,024</text>
+<text x="144.4" y="120.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">0,033</text>
+<text x="380.0" y="334.0" class="t t-s" text-anchor="middle">exactos (646 646 repartos): cola derecha 0,026 · duplicando 0,052 · con |D*| 0,057</text>
+<text x="380.0" y="352.0" class="t t-xs t-m" text-anchor="middle">diferencia de medias con las etiquetas barajadas (h)</text>
+</svg></div><figcaption><b>La distribución de permutación de la diferencia de medias.</b> Histograma de las 9999 diferencias <span class="math">D^*</span> con las etiquetas barajadas (semilla 2026), de <span class="math">-1800</span> a <span class="math">1600</span> h, centrado cerca de 0 y con la cola izquierda un poco más pesada que la derecha. Una línea vertical en <span class="math">D=1082{,}67</span> con la cola derecha sombreada (<span class="math">0{,}024</span> de las réplicas) y otra, punteada, en <span class="math">-1082{,}67</span> con la cola izquierda en otro tono (<span class="math">0{,}033</span>). Rótulos con los valores exactos: cola derecha <span class="math">0{,}026</span>; bilateral, duplicando, <span class="math">0{,}052</span>; con <span class="math">|D^*|</span>, <span class="math">0{,}057</span>.</figcaption></figure><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Prueba de permutación: baraja las etiquetas de dos turnos mil veces y mira dónde cae la diferencia observada</h3></div><p class="hint">Pulsa «Barajar una vez» para ver un reparto: los 22 valores quedan fijos y cambian sus colores, y la diferencia <span class="math">D^*</span> se suma al histograma. «Barajar 1000» agrega mil repartos con semilla 2026. Elige el estadístico (diferencia de medias, de medianas o la <span class="math">U</span> de Mann-Whitney) y la convención bilateral. La lectura da cuántos repartos superaron al observado, el valor p con el <span class="math">+1</span> y su error de Monte Carlo.</p><style>
+[id="12-lab-2"] canvas{max-width:720px;margin:0 auto}
+</style>
+<div class="opciones">
+  <label>Estadístico
+    <select id="i12b-est">
+      <option value="media" selected>Diferencia de medias</option>
+      <option value="mediana">Diferencia de medianas</option>
+      <option value="u">U de Mann-Whitney</option>
+    </select></label>
+  <label>Valor p bilateral (duplicar es lo que hace SciPy)
+    <select id="i12b-conv">
+      <option value="doble" selected>Duplicar la cola menor</option>
+      <option value="abs">Distancia al centro</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="i12b-uno">Barajar una vez</button>
+  <button type="button" id="i12b-mil">Barajar 1000</button>
+  <button type="button" id="i12b-sem">Otra semilla</button>
+  <button type="button" id="i12b-reset">Volver a la semilla 2026</button>
+</div>
+<canvas id="i12b-cv" role="img" aria-label="Arriba, las 22 duraciones de los dos turnos en escala logarítmica, coloreadas según el último reparto al azar de las etiquetas. Abajo, el histograma de los valores del estadístico con las etiquetas barajadas, con una línea en el valor observado y las colas sombreadas."></canvas>
+<p class="hint">Los 22 valores nunca cambian: solo cambia qué 12 se llaman «mañana». Si el turno no importa, el reparto original es uno más entre los 646 646 posibles.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>etiqueta mañana</span><span><i style="background:var(--warm)"></i>etiqueta noche / colas</span><span><i style="background:var(--ink)"></i>valor observado</span></div>
+<div class="readout texto" id="i12b-out" aria-live="polite"></div></div><figure class="fig fig-esquema" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Esquema de la demostración: primero, bajo la hipótesis nula, g por Z tiene la distribución de Z para todo g del grupo; segundo, en cada órbita los puntos con valor p menor o igual que alfa forman una cola superior de T con a lo sumo alfa por M puntos; tercero, promediar sobre el grupo da que la probabilidad de p menor o igual que alfa es a lo sumo alfa. Una rama lateral: con B permutaciones al azar, los B más 1 valores son intercambiables y el valor p con el más uno también es exacto.">
+<defs><marker id="i12d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="i12d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="20.0" y="40.0" width="220.0" height="100.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="130.0" y="72.0" class="t t-s t-b" text-anchor="middle">Invariancia (H₀)</text>
+<text x="130.0" y="94.0" class="t t-s" text-anchor="middle">gZ tiene la ley de Z</text>
+<text x="130.0" y="116.0" class="t t-s" text-anchor="middle">para todo g ∈ G</text>
+<path d="M240.0 90.0 L268.0 90.0" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#i12d3-accent)"/>
+<rect x="270.0" y="40.0" width="220.0" height="100.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="72.0" class="t t-s t-b" text-anchor="middle">Conteo en la órbita</text>
+<text x="380.0" y="94.0" class="t t-s" text-anchor="middle">{g : p(gz) ≤ α} es una</text>
+<text x="380.0" y="116.0" class="t t-s" text-anchor="middle">cola de T con ≤ αM puntos</text>
+<path d="M490.0 90.0 L518.0 90.0" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#i12d3-accent)"/>
+<rect x="520.0" y="40.0" width="220.0" height="100.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="630.0" y="72.0" class="t t-s t-b" text-anchor="middle">Promedio sobre G</text>
+<text x="630.0" y="94.0" class="t t-s" text-anchor="middle">P(p(Z) ≤ α) ≤ α</text>
+<text x="630.0" y="116.0" class="t t-s" text-anchor="middle">para todo α</text>
+<rect x="150.0" y="210.0" width="460.0" height="90.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="380.0" y="237.0" class="t t-s t-b" text-anchor="middle">Monte Carlo: B permutaciones π₁, π₂, … al azar</text>
+<text x="380.0" y="259.0" class="t t-s" text-anchor="middle">T(Z), T(π₁Z), T(π₂Z), … son intercambiables</text>
+<text x="380.0" y="281.0" class="t t-s" text-anchor="middle">⇒ (1 + #) / (B + 1) también es exacto</text>
+<path d="M130.0 140.0 L250.0 208.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i12d3-good)"/>
+</svg></div><figcaption><b>Por qué la prueba de permutación es exacta.</b> Tres cajas encadenadas. Primera: bajo <span class="math">H_0</span>, <span class="math">gZ</span> tiene la distribución de <span class="math">Z</span> para todo <span class="math">g</span> del grupo. Segunda: en cada órbita, el conjunto de puntos con <span class="math">p\le\alpha</span> es una cola superior de <span class="math">T</span> con a lo sumo <span class="math">\alpha M</span> puntos. Tercera: promediar sobre el grupo da <span class="math">P(p(Z)\le\alpha)\le\alpha</span>. Una rama lateral: con <span class="math">B</span> permutaciones al azar, los <span class="math">B+1</span> valores son intercambiables y <span class="math">\hat p=(1+\#)/(B+1)</span> también es exacto.</figcaption></figure><div class="prose"><p>Una advertencia: la prueba es exacta para <span class="math">H_0:F=G</span>. Si las dos poblaciones pueden tener varianzas distintas y solo se quiere probar que las medias son iguales, las etiquetas ya no son intercambiables y el nivel deja de ser exacto; con grupos de distinto tamaño puede alejarse bastante del nominal. Es el problema de Behrens-Fisher del <a href="08-razon-de-verosimilitudes.html">cap. 8</a> otra vez, y lo mitiga permutar un estadístico studentizado como el de Welch.</p></div></section>
+<section><h2>El <i>bootstrap</i> de Efron: muestrear la muestra con reemplazo</h2><div class="prose"><p>Para una prueba, <span class="math">H_0</span> da una simetría que se puede explotar. Para un error estándar o un intervalo no hay simetría que usar: hace falta la distribución de <span class="math">\hat\theta</span> bajo la <span class="math">F</span> verdadera, que no se conoce.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un cocinero quiere saber cuánto varía el sabor de su sopa de una olla a otra, pero solo tiene una olla. Toma cucharadas al azar de esa olla, devolviendo cada vez lo que saca, arma tazas del mismo tamaño y las prueba. La olla hace de población y las tazas, de muestras nuevas. No mejora la sopa, pero dice cuánto cambiaría el sabor si se repitiera la receta.</p></div><div class="prose"><p>Bradley Efron publicó el método en 1979 y lo llamó <b><i>bootstrap</b></i>, por la expresión inglesa <i>to pull oneself up by one's bootstraps</i>, levantarse tirando de los cordones de las propias botas. La idea es el <b>principio de sustitución</b> (<i>plug-in principle</i>): si <span class="math">\theta=t(F)</span> y se estima con <span class="math">\hat\theta=t(\hat F_n)</span>, la distribución de cualquier cantidad <span class="math">R(X,F)</span>, como <span class="math">\hat\theta-\theta</span>, se aproxima por la de <span class="math">R(X^*,\hat F_n)</span>, donde <span class="math">X^*</span> es una muestra de tamaño <span class="math">n</span> de <span class="math">\hat F_n</span>.</p></div><div class="enunciado enunciado-definicion" id="inf12-bootstrap"><p class="enunciado-t"><b>Definición 12.5</b> <span class="nombre">(muestra y réplica bootstrap)</span></p><p>Una <b>muestra bootstrap</b> <span class="math">x^*=(x_1^*,\dots,x_n^*)</span> es una muestra i.i.d. de <span class="math">\hat F_n</span>: <span class="math">n</span> extracciones con reemplazo de <span class="math">\{x_1,\dots,x_n\}</span>, cada una con probabilidad <span class="math">1/n</span>. La <b>réplica</b> es <span class="math">\hat\theta^*=t(x^*)</span>. Las probabilidades y esperanzas en ese mundo, con <span class="math">x</span> fijo, se escriben <span class="math">P^*</span> y <span class="math">E^*</span>. La <b>distribución bootstrap ideal</b> es la distribución exacta de <span class="math">\hat\theta^*</span> bajo <span class="math">P^*</span>; en la práctica se aproxima con <span class="math">B</span> réplicas <span class="math">\hat\theta^*_1,\dots,\hat\theta^*_B</span>.</p></div><div class="prose"><p>Hay <span class="math">n^n</span> sucesiones de extracciones, y <span class="math">\binom{2n-1}{n}</span> muestras distintas si no importa el orden: con <span class="math">n=40</span>, unas <span class="math">5{,}4\cdot10^{22}</span>. Nadie las recorre; <span class="math">B</span> entre 2000 y 10 000 basta para errores estándar e intervalos.</p></div><div class="enunciado enunciado-proposicion" id="inf12-presencia"><p class="enunciado-t"><b>Proposición 12.6</b> <span class="nombre">(cuántos datos entran en una muestra bootstrap)</span></p><p>Los conteos <span class="math">(N_1,\dots,N_n)</span> de veces que aparece cada dato en una muestra bootstrap son multinomiales <span class="math">(n;\frac1n,\dots,\frac1n)</span>. La probabilidad de que un dato fijo no aparezca es <span class="math">(1-\frac1n)^n\to e^{-1}\approx0{,}368</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf12-presencia">Proposición 12.6</a></summary><p>Cada una de las <span class="math">n</span> extracciones independientes cae en el dato <span class="math">i</span> con probabilidad <span class="math">\frac1n</span>: es la multinomial. <span class="math">N_i=0</span> si las <span class="math">n</span> extracciones lo evitan, con probabilidad <span class="math">(1-\frac1n)^n</span>, y <span class="math">n\log(1-\frac1n)=-1+O(\frac1n)\to-1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">n=40</span>, cada batería falta en una muestra bootstrap con probabilidad <span class="math">0{,}3632</span> y está con probabilidad <span class="math">0{,}6368</span>; en promedio, una muestra bootstrap tiene <span class="math">25{,}5</span> baterías distintas.</p></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 434" role="img" aria-label="Dos columnas. A la izquierda, el mundo real: la población F desconocida, una muestra x de 40 baterías, el estimador theta sombrero y la pregunta de cómo varía, sin respuesta porque hay una sola muestra. A la derecha, el mundo bootstrap: la población F sombrero n que pone masa 1 sobre 40 en cada batería; un árbol que se abre en B muestras con reemplazo, cada una con su réplica, y abajo el histograma de las réplicas. Una flecha horizontal: F sombrero n hace de F.">
+<defs><marker id="i12d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="i12d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="150.0" y="24.0" class="t t-b" text-anchor="middle">Mundo real</text>
+<text x="530.0" y="24.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Mundo bootstrap</text>
+<rect x="40.0" y="40.0" width="220.0" height="50.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="150.0" y="60.0" class="t t-s t-b" text-anchor="middle">población F</text>
+<text x="150.0" y="78.0" class="t t-s" text-anchor="middle">(desconocida)</text>
+<path d="M150.0 90.0 L150.0 124.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i12d4-muted)"/>
+<rect x="40.0" y="128.0" width="220.0" height="50.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="150.0" y="148.0" class="t t-s t-b" text-anchor="middle">muestra x</text>
+<text x="150.0" y="166.0" class="t t-s" text-anchor="middle">40 baterías</text>
+<path d="M150.0 178.0 L150.0 212.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i12d4-muted)"/>
+<rect x="40.0" y="216.0" width="220.0" height="50.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="150.0" y="236.0" class="t t-s t-b" text-anchor="middle">t(x)</text>
+<text x="150.0" y="254.0" class="t t-s" text-anchor="middle">mediana 1107 h</text>
+<rect x="40.0" y="300.0" width="220.0" height="70.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="150.0" y="321.0" class="t t-s t-b" text-anchor="middle">¿Cómo varía t(x)?</text>
+<text x="150.0" y="339.0" class="t t-s" text-anchor="middle">Con una sola muestra</text>
+<text x="150.0" y="357.0" class="t t-s" text-anchor="middle">no se ve.</text>
+<path d="M150.0 266.0 L150.0 296.0" style="stroke:var(--warm);stroke-width:1.4;fill:none;stroke-dasharray:4 3"/>
+<rect x="410.0" y="40.0" width="240.0" height="50.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="530.0" y="60.0" class="t t-s t-b" text-anchor="middle">empírica Fₙ</text>
+<text x="530.0" y="78.0" class="t t-s" text-anchor="middle">masa 1/40 en cada batería</text>
+<path d="M262.0 65.0 L406.0 65.0" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#i12d4-accent)"/>
+<text x="334.0" y="58.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">Fₙ hace de F</text>
+<path d="M530.0 90.0 L320.0 140.0" style="stroke:var(--accent);stroke-width:1.1;fill:none" marker-end="url(#i12d4-accent)"/>
+<rect x="286.0" y="144.0" width="68.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.2"/>
+<text x="320.0" y="163.0" class="t t-s t-mono" text-anchor="middle">x*₁</text>
+<path d="M320.0 174.0 L320.0 204.0" style="stroke:var(--accent);stroke-width:1.1;fill:none" marker-end="url(#i12d4-accent)"/>
+<text x="320.0" y="222.0" class="t t-s t-b" text-anchor="middle">t(x*₁)</text>
+<path d="M530.0 90.0 L420.0 140.0" style="stroke:var(--accent);stroke-width:1.1;fill:none" marker-end="url(#i12d4-accent)"/>
+<rect x="386.0" y="144.0" width="68.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.2"/>
+<text x="420.0" y="163.0" class="t t-s t-mono" text-anchor="middle">x*₂</text>
+<path d="M420.0 174.0 L420.0 204.0" style="stroke:var(--accent);stroke-width:1.1;fill:none" marker-end="url(#i12d4-accent)"/>
+<text x="420.0" y="222.0" class="t t-s t-b" text-anchor="middle">t(x*₂)</text>
+<path d="M530.0 90.0 L520.0 140.0" style="stroke:var(--accent);stroke-width:1.1;fill:none" marker-end="url(#i12d4-accent)"/>
+<rect x="486.0" y="144.0" width="68.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.2"/>
+<text x="520.0" y="163.0" class="t t-s t-mono" text-anchor="middle">x*₃</text>
+<path d="M520.0 174.0 L520.0 204.0" style="stroke:var(--accent);stroke-width:1.1;fill:none" marker-end="url(#i12d4-accent)"/>
+<text x="520.0" y="222.0" class="t t-s t-b" text-anchor="middle">t(x*₃)</text>
+<path d="M530.0 90.0 L620.0 140.0" style="stroke:var(--accent);stroke-width:1.1;fill:none"/>
+<text x="620.0" y="166.0" class="t t-b" text-anchor="middle">…</text>
+<path d="M530.0 90.0 L705.0 140.0" style="stroke:var(--accent);stroke-width:1.1;fill:none" marker-end="url(#i12d4-accent)"/>
+<rect x="671.0" y="144.0" width="68.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.2"/>
+<text x="705.0" y="163.0" class="t t-s t-mono" text-anchor="middle">x*(B)</text>
+<path d="M705.0 174.0 L705.0 204.0" style="stroke:var(--accent);stroke-width:1.1;fill:none" marker-end="url(#i12d4-accent)"/>
+<text x="705.0" y="222.0" class="t t-s t-b" text-anchor="middle">t(x*(B))</text>
+<text x="530.0" y="246.0" class="t t-xs t-m" text-anchor="middle">con reemplazo: 40 extracciones cada una</text>
+<rect x="330.4" y="379.2" width="9.2" height="0.8" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="340.4" y="378.3" width="9.2" height="1.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="350.4" y="379.0" width="9.2" height="1.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="360.4" y="377.7" width="9.2" height="2.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="370.4" y="378.7" width="9.2" height="1.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="380.4" y="376.1" width="9.2" height="3.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="390.4" y="369.3" width="9.2" height="10.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="400.4" y="370.4" width="9.2" height="9.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="410.4" y="366.4" width="9.2" height="13.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="420.4" y="367.7" width="9.2" height="12.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="430.4" y="365.7" width="9.2" height="14.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="440.4" y="378.0" width="9.2" height="2.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="450.4" y="373.7" width="9.2" height="6.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="460.4" y="358.8" width="9.2" height="21.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="470.4" y="372.5" width="9.2" height="7.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="480.4" y="354.8" width="9.2" height="25.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="490.4" y="379.9" width="9.2" height="0.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="500.4" y="347.4" width="9.2" height="32.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="510.4" y="354.7" width="9.2" height="25.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="520.4" y="310.7" width="9.2" height="69.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="530.4" y="270.0" width="9.2" height="110.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="540.4" y="333.2" width="9.2" height="46.8" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="550.4" y="343.1" width="9.2" height="36.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="560.4" y="358.6" width="9.2" height="21.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="570.4" y="363.1" width="9.2" height="16.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="580.4" y="361.6" width="9.2" height="18.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="590.4" y="373.1" width="9.2" height="6.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="600.4" y="373.7" width="9.2" height="6.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="610.4" y="375.0" width="9.2" height="5.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="620.4" y="379.9" width="9.2" height="0.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="630.4" y="376.8" width="9.2" height="3.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="640.4" y="378.4" width="9.2" height="1.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="650.4" y="379.4" width="9.2" height="0.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="660.4" y="379.3" width="9.2" height="0.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="670.4" y="379.0" width="9.2" height="1.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<path d="M330.0 380.0 L730.0 380.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="530.0" y="420.0" class="t t-xs t-m" text-anchor="middle">histograma de las B réplicas: la distribución bootstrap</text>
+<text x="330.0" y="396.0" class="t t-xs t-m" text-anchor="middle">500</text>
+<text x="730.0" y="396.0" class="t t-xs t-m" text-anchor="middle">1700 h</text>
+</svg></div><figcaption><b>El mundo real y el mundo bootstrap.</b> Dos columnas paralelas. A la izquierda, el mundo real: la población <span class="math">F</span> desconocida, una muestra <span class="math">x</span> de 40 baterías, el estimador <span class="math">\hat\theta=t(x)</span> y la pregunta «¿cómo varía <span class="math">\hat\theta</span>?», sin respuesta porque hay una sola muestra. A la derecha, el mundo bootstrap: la población <span class="math">\hat F_n</span>, conocida, que pone masa <span class="math">1/40</span> en cada batería; un árbol que se abre en <span class="math">B</span> muestras <span class="math">x^*_1,\dots,x^*_B</span>, cada una con su réplica <span class="math">\hat\theta^*_b</span>, y abajo el histograma de las réplicas. Una flecha horizontal con la leyenda «<span class="math">\hat F_n</span> hace de <span class="math">F</span>».</figcaption></figure><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El <i>bootstrap</i> paso a paso: remuestrea las 40 baterías, mira cada réplica de la mediana y cómo se arma su histograma</h3></div><p class="hint">Pulsa «Una réplica»: 40 extracciones con reemplazo de las 40 baterías (semilla 2026) iluminan los datos elegidos, con un número en los repetidos, y marcan su mediana. «100 réplicas» y «Hasta 9999» agregan réplicas por tandas. El histograma de las medianas crece debajo, con la mediana observada 1107 y el intervalo percentil del 95 %. La lectura da cuántas baterías distintas tuvo la última réplica, el error estándar bootstrap y el sesgo, y cuántos valores distintos tomó la mediana.</p><style>
+[id="12-lab-1"] canvas{max-width:720px;margin:0 auto}
+</style>
+<div class="btns">
+  <button type="button" class="primary" id="i12a-uno">Una réplica</button>
+  <button type="button" id="i12a-cien">100 réplicas</button>
+  <button type="button" id="i12a-todo">Hasta 9999</button>
+  <button type="button" id="i12a-sem">Otra semilla</button>
+  <button type="button" id="i12a-reset">Volver a la semilla 2026</button>
+</div>
+<canvas id="i12a-cv" role="img" aria-label="Arriba, las 40 duraciones de baterías como puntos sobre una recta; las que entraron en la última muestra bootstrap están iluminadas, con un número si salieron más de una vez, y una marca en la mediana de la réplica. Abajo, el histograma de las medianas bootstrap acumuladas, con la mediana observada 1107 y el intervalo percentil del 95 por ciento."></canvas>
+<p class="hint">Cada réplica son 40 extracciones con reemplazo: algunas baterías salen dos o tres veces y otras ninguna. Las medianas de las réplicas solo pueden caer en un dato o en el punto medio de dos, por eso el histograma parece un peine.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>baterías elegidas en la última réplica</span><span><i style="background:var(--warm)"></i>mediana observada 1107</span><span><i style="background:var(--good)"></i>intervalo percentil 95 %</span></div>
+<div class="readout texto" id="i12a-out" aria-live="polite"></div></div><div class="prose"><p>¿Por qué habría de funcionar? Porque <span class="math">\hat F_n\to F</span> uniformemente (Glivenko-Cantelli, <a href="https://aaramirez.github.io/mate-probabilidades-avanzadas/07-leyes-de-los-grandes-numeros.html" target="_blank" rel="noopener">Probabilidades avanzadas cap. 7</a>), y si la distribución de <span class="math">R(X,F)</span> depende con continuidad de <span class="math">F</span>, el sustituto se acerca a la verdadera.</p></div><div class="enunciado enunciado-teorema" id="inf12-consistencia"><p class="enunciado-t"><b>Teorema 12.7</b> <span class="nombre">(consistencia del bootstrap de la media)</span></p><p>Si <span class="math">X_1,X_2,\dots</span> son i.i.d. con varianza finita <span class="math">\sigma^2&gt;0</span>, entonces, para casi toda sucesión de datos,</p><div class="math-display">\sup_x\Bigl|P^*\bigl(\sqrt n(\bar X^*-\bar X)\le x\bigr)-P\bigl(\sqrt n(\bar X-\mu)\le x\bigr)\Bigr|\longrightarrow0.</div></div><div class="prose"><p>Lo demostraron Peter Bickel y David Freedman (1981) y, por separado, Kesar Singh (1981), con la ley fuerte y el teorema central del límite (TCL, <i>central limit theorem</i>) aplicados a arreglos triangulares; Singh probó además que, para la media studentizada, el bootstrap acierta en un orden más que la normal. Vale también para funciones suaves de medias y, con otras herramientas, para la mediana. No se demuestra aquí.</p></div></section>
+<section><h2>Error estándar y sesgo por <i>bootstrap</i></h2><div class="enunciado enunciado-definicion" id="inf12-se-sesgo"><p class="enunciado-t"><b>Definición 12.8</b> <span class="nombre">(error estándar y sesgo bootstrap)</span></p><p>Con <span class="math">B</span> réplicas y <span class="math">\bar\theta^*=\frac1B\sum_b\hat\theta^*_b</span>,</p><div class="math-display" id="eq:inf12-se">\widehat{\operatorname{se}}_{\text{boot}}=\Bigl(\frac1{B-1}\sum_{b=1}^B(\hat\theta^*_b-\bar\theta^*)^2\Bigr)^{1/2},\qquad\widehat{\operatorname{sesgo}}_{\text{boot}}=\bar\theta^*-\hat\theta.\tag{12.2}</div></div><div class="prose"><p>Para la media se puede calcular la versión ideal, sin simular.</p></div><div class="enunciado enunciado-proposicion" id="inf12-media-ideal"><p class="enunciado-t"><b>Proposición 12.9</b> <span class="nombre">(el bootstrap ideal de la media)</span></p><p><span class="math">E^*\bar X^*=\bar x</span> y <span class="math">\operatorname{Var}^*\bar X^*=\hat\sigma^2/n</span>, con <span class="math">\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2</span>. El error estándar bootstrap ideal de la media es <span class="math">\hat\sigma/\sqrt n=\sqrt{(n-1)/n}\;S/\sqrt n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf12-media-ideal">Proposición 12.9</a></summary><p>Cada <span class="math">X_i^*</span> toma los valores <span class="math">x_1,\dots,x_n</span> con probabilidad <span class="math">\frac1n</span>, así que <span class="math">E^*X_i^*=\bar x</span> y <span class="math">\operatorname{Var}^*X_i^*=\frac1n\sum(x_j-\bar x)^2=\hat\sigma^2</span>. Como las <span class="math">X_i^*</span> son independientes bajo <span class="math">P^*</span>, <span class="math">\operatorname{Var}^*\bar X^*=\hat\sigma^2/n</span>, como en el <a href="02-muestra-y-distribuciones-muestrales.html">cap. 2</a> con <span class="math">\hat F_n</span> en lugar de <span class="math">F</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con las 40 baterías, <span class="math">\hat\sigma/\sqrt{40}=150{,}41</span> h, la fórmula <span class="math">s/\sqrt n</span> da <span class="math">152{,}33</span>, y 9999 réplicas con semilla 2026 dan <span class="math">152{,}61</span>. El bootstrap reproduce la fórmula conocida, con el <span class="math">\hat\sigma</span> del EMV en lugar de <span class="math">S</span> y un error de Monte Carlo pequeño.</p><p>Para la <b>mediana</b> la fórmula asintótica del <a href="10-estadisticos-de-orden-y-distribucion-empirica.html">cap. 10</a>, <span class="math">1/(2f(m)\sqrt n)</span>, pide la densidad en la mediana, que no se conoce. Si se supone la exponencial, <span class="math">f(m)=1/(2\theta)</span> y el error estándar es <span class="math">\theta/\sqrt n</span>, que con <span class="math">\hat\theta=1231{,}35</span> da <span class="math">194{,}7</span> h. El bootstrap no supone nada: 9999 réplicas dan <span class="math">\widehat{\operatorname{se}}_{\text{boot}}=162{,}79</span> h y un sesgo de <span class="math">-45{,}5</span> h. Las réplicas de la mediana solo toman 114 valores distintos, porque con <span class="math">n</span> par cada una es el promedio de dos datos; la más frecuente, 1120, sale 1321 veces.</p></div><figure class="fig fig-esquema" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Histograma de barras finas de las 9999 medianas bootstrap de las 40 baterías, entre 500 y 1700 horas. Parece un peine: las réplicas se apilan en pocos valores, 1120 con 1321 réplicas, 1107 con 689 y 1146,5 con 596. La mediana observada 1107 está marcada y el intervalo percentil 680 a 1325,5 va como barra debajo. Error estándar 162,79 y sesgo menos 45,5.">
+<rect x="52.4" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="55.4" y="269.1" width="3.0" height="0.9" rx="0" style="fill:var(--accent)"/>
+<rect x="59.5" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="60.6" y="268.6" width="3.0" height="1.4" rx="0" style="fill:var(--accent)"/>
+<rect x="65.9" y="267.4" width="3.0" height="2.6" rx="0" style="fill:var(--accent)"/>
+<rect x="67.8" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="73.0" y="267.4" width="3.0" height="2.6" rx="0" style="fill:var(--accent)"/>
+<rect x="80.1" y="267.0" width="3.0" height="3.0" rx="0" style="fill:var(--accent)"/>
+<rect x="88.4" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="93.6" y="268.1" width="3.0" height="1.9" rx="0" style="fill:var(--accent)"/>
+<rect x="98.0" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="100.8" y="265.3" width="3.0" height="4.7" rx="0" style="fill:var(--accent)"/>
+<rect x="103.3" y="269.5" width="3.0" height="0.5" rx="0" style="fill:var(--accent)"/>
+<rect x="110.4" y="266.3" width="3.0" height="3.7" rx="0" style="fill:var(--accent)"/>
+<rect x="111.8" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="117.0" y="269.5" width="3.0" height="0.5" rx="0" style="fill:var(--accent)"/>
+<rect x="121.4" y="259.2" width="3.0" height="10.8" rx="0" style="fill:var(--accent)"/>
+<rect x="124.1" y="268.3" width="3.0" height="1.7" rx="0" style="fill:var(--accent)"/>
+<rect x="131.0" y="256.2" width="3.0" height="13.8" rx="0" style="fill:var(--accent)"/>
+<rect x="131.5" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="138.6" y="269.3" width="3.0" height="0.7" rx="0" style="fill:var(--accent)"/>
+<rect x="140.6" y="250.0" width="3.0" height="20.0" rx="0" style="fill:var(--accent)"/>
+<rect x="144.8" y="263.7" width="3.0" height="6.3" rx="0" style="fill:var(--accent)"/>
+<rect x="154.4" y="245.1" width="3.0" height="24.9" rx="0" style="fill:var(--accent)"/>
+<rect x="159.2" y="267.6" width="3.0" height="2.4" rx="0" style="fill:var(--accent)"/>
+<rect x="168.1" y="237.4" width="3.0" height="32.6" rx="0" style="fill:var(--accent)"/>
+<rect x="168.8" y="260.8" width="3.0" height="9.2" rx="0" style="fill:var(--accent)"/>
+<rect x="172.2" y="269.7" width="3.0" height="0.3" rx="0" style="fill:var(--accent)"/>
+<rect x="182.6" y="230.7" width="3.0" height="39.3" rx="0" style="fill:var(--accent)"/>
+<rect x="185.1" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="192.9" y="268.4" width="3.0" height="1.6" rx="0" style="fill:var(--accent)"/>
+<rect x="197.0" y="225.1" width="3.0" height="44.9" rx="0" style="fill:var(--accent)"/>
+<rect x="202.5" y="263.9" width="3.0" height="6.1" rx="0" style="fill:var(--accent)"/>
+<rect x="212.8" y="269.7" width="3.0" height="0.3" rx="0" style="fill:var(--accent)"/>
+<rect x="216.2" y="251.5" width="3.0" height="18.5" rx="0" style="fill:var(--accent)"/>
+<rect x="221.1" y="269.7" width="3.0" height="0.3" rx="0" style="fill:var(--accent)"/>
+<rect x="222.4" y="268.4" width="3.0" height="1.6" rx="0" style="fill:var(--accent)"/>
+<rect x="230.7" y="208.9" width="3.0" height="61.1" rx="0" style="fill:var(--accent)"/>
+<rect x="236.2" y="263.0" width="3.0" height="7.0" rx="0" style="fill:var(--accent)"/>
+<rect x="236.6" y="269.5" width="3.0" height="0.5" rx="0" style="fill:var(--accent)"/>
+<rect x="244.4" y="267.4" width="3.0" height="2.6" rx="0" style="fill:var(--accent)"/>
+<rect x="250.4" y="269.1" width="3.0" height="0.9" rx="0" style="fill:var(--accent)"/>
+<rect x="250.6" y="249.1" width="3.0" height="20.9" rx="0" style="fill:var(--accent)"/>
+<rect x="258.9" y="256.8" width="3.0" height="13.2" rx="0" style="fill:var(--accent)"/>
+<rect x="264.4" y="205.4" width="3.0" height="64.6" rx="0" style="fill:var(--accent)"/>
+<rect x="264.8" y="266.0" width="3.0" height="4.0" rx="0" style="fill:var(--accent)"/>
+<rect x="280.9" y="269.7" width="3.0" height="0.3" rx="0" style="fill:var(--accent)"/>
+<rect x="282.7" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="284.3" y="194.8" width="3.0" height="75.2" rx="0" style="fill:var(--accent)"/>
+<rect x="292.6" y="239.7" width="3.0" height="30.3" rx="0" style="fill:var(--accent)"/>
+<rect x="297.1" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="298.5" y="257.8" width="3.0" height="12.2" rx="0" style="fill:var(--accent)"/>
+<rect x="304.2" y="200.2" width="3.0" height="69.8" rx="0" style="fill:var(--accent)"/>
+<rect x="310.7" y="268.3" width="3.0" height="1.7" rx="0" style="fill:var(--accent)"/>
+<rect x="312.5" y="180.5" width="3.0" height="89.5" rx="0" style="fill:var(--accent)"/>
+<rect x="314.6" y="269.3" width="3.0" height="0.7" rx="0" style="fill:var(--accent)"/>
+<rect x="318.5" y="222.5" width="3.0" height="47.5" rx="0" style="fill:var(--accent)"/>
+<rect x="320.8" y="184.9" width="3.0" height="85.1" rx="0" style="fill:var(--accent)"/>
+<rect x="326.7" y="150.0" width="3.0" height="120.0" rx="0" style="fill:var(--accent)"/>
+<rect x="330.6" y="266.2" width="3.0" height="3.8" rx="0" style="fill:var(--accent)"/>
+<rect x="330.8" y="269.5" width="3.0" height="0.5" rx="0" style="fill:var(--accent)"/>
+<rect x="332.7" y="40.0" width="3.0" height="230.0" rx="0" style="fill:var(--accent)"/>
+<rect x="334.5" y="267.7" width="3.0" height="2.3" rx="0" style="fill:var(--accent)"/>
+<rect x="335.6" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="338.9" y="258.0" width="3.0" height="12.0" rx="0" style="fill:var(--accent)"/>
+<rect x="342.8" y="266.9" width="3.0" height="3.1" rx="0" style="fill:var(--accent)"/>
+<rect x="344.8" y="166.2" width="3.0" height="103.8" rx="0" style="fill:var(--accent)"/>
+<rect x="348.7" y="237.6" width="3.0" height="32.4" rx="0" style="fill:var(--accent)"/>
+<rect x="350.8" y="269.7" width="3.0" height="0.3" rx="0" style="fill:var(--accent)"/>
+<rect x="355.6" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="357.0" y="208.2" width="3.0" height="61.8" rx="0" style="fill:var(--accent)"/>
+<rect x="359.0" y="268.4" width="3.0" height="1.6" rx="0" style="fill:var(--accent)"/>
+<rect x="360.9" y="214.1" width="3.0" height="55.9" rx="0" style="fill:var(--accent)"/>
+<rect x="363.8" y="269.7" width="3.0" height="0.3" rx="0" style="fill:var(--accent)"/>
+<rect x="364.8" y="230.5" width="3.0" height="39.5" rx="0" style="fill:var(--accent)"/>
+<rect x="365.0" y="259.2" width="3.0" height="10.8" rx="0" style="fill:var(--accent)"/>
+<rect x="369.8" y="266.9" width="3.0" height="3.1" rx="0" style="fill:var(--accent)"/>
+<rect x="377.1" y="254.2" width="3.0" height="15.8" rx="0" style="fill:var(--accent)"/>
+<rect x="381.0" y="232.0" width="3.0" height="38.0" rx="0" style="fill:var(--accent)"/>
+<rect x="381.9" y="266.0" width="3.0" height="4.0" rx="0" style="fill:var(--accent)"/>
+<rect x="383.8" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="385.8" y="258.7" width="3.0" height="11.3" rx="0" style="fill:var(--accent)"/>
+<rect x="389.7" y="268.8" width="3.0" height="1.2" rx="0" style="fill:var(--accent)"/>
+<rect x="397.3" y="241.6" width="3.0" height="28.4" rx="0" style="fill:var(--accent)"/>
+<rect x="401.9" y="268.8" width="3.0" height="1.2" rx="0" style="fill:var(--accent)"/>
+<rect x="402.1" y="243.2" width="3.0" height="26.8" rx="0" style="fill:var(--accent)"/>
+<rect x="405.8" y="266.9" width="3.0" height="3.1" rx="0" style="fill:var(--accent)"/>
+<rect x="406.9" y="247.9" width="3.0" height="22.1" rx="0" style="fill:var(--accent)"/>
+<rect x="418.1" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="422.0" y="263.4" width="3.0" height="6.6" rx="0" style="fill:var(--accent)"/>
+<rect x="423.4" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="426.9" y="256.2" width="3.0" height="13.8" rx="0" style="fill:var(--accent)"/>
+<rect x="438.3" y="269.3" width="3.0" height="0.7" rx="0" style="fill:var(--accent)"/>
+<rect x="440.1" y="269.5" width="3.0" height="0.5" rx="0" style="fill:var(--accent)"/>
+<rect x="443.1" y="266.3" width="3.0" height="3.7" rx="0" style="fill:var(--accent)"/>
+<rect x="446.8" y="258.5" width="3.0" height="11.5" rx="0" style="fill:var(--accent)"/>
+<rect x="456.4" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="461.2" y="269.3" width="3.0" height="0.7" rx="0" style="fill:var(--accent)"/>
+<rect x="461.9" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<rect x="463.1" y="260.8" width="3.0" height="9.2" rx="0" style="fill:var(--accent)"/>
+<rect x="466.5" y="269.7" width="3.0" height="0.3" rx="0" style="fill:var(--accent)"/>
+<rect x="479.3" y="266.2" width="3.0" height="3.8" rx="0" style="fill:var(--accent)"/>
+<rect x="481.2" y="269.0" width="3.0" height="1.0" rx="0" style="fill:var(--accent)"/>
+<rect x="486.4" y="269.7" width="3.0" height="0.3" rx="0" style="fill:var(--accent)"/>
+<rect x="497.4" y="267.9" width="3.0" height="2.1" rx="0" style="fill:var(--accent)"/>
+<rect x="502.7" y="269.5" width="3.0" height="0.5" rx="0" style="fill:var(--accent)"/>
+<rect x="515.5" y="268.3" width="3.0" height="1.7" rx="0" style="fill:var(--accent)"/>
+<rect x="520.8" y="268.8" width="3.0" height="1.2" rx="0" style="fill:var(--accent)"/>
+<rect x="526.1" y="269.0" width="3.0" height="1.0" rx="0" style="fill:var(--accent)"/>
+<rect x="526.3" y="269.3" width="3.0" height="0.7" rx="0" style="fill:var(--accent)"/>
+<rect x="526.5" y="269.8" width="3.0" height="0.2" rx="0" style="fill:var(--accent)"/>
+<path d="M50.0 270.0 L600.0 270.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M50.0 270.0 L50.0 275.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="50.0" y="288.0" class="t t-xs t-m" text-anchor="middle">500</text>
+<path d="M141.7 270.0 L141.7 275.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="141.7" y="288.0" class="t t-xs t-m" text-anchor="middle">700</text>
+<path d="M233.3 270.0 L233.3 275.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="233.3" y="288.0" class="t t-xs t-m" text-anchor="middle">900</text>
+<path d="M325.0 270.0 L325.0 275.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="325.0" y="288.0" class="t t-xs t-m" text-anchor="middle">1100</text>
+<path d="M416.7 270.0 L416.7 275.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="416.7" y="288.0" class="t t-xs t-m" text-anchor="middle">1300</text>
+<path d="M508.3 270.0 L508.3 275.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="508.3" y="288.0" class="t t-xs t-m" text-anchor="middle">1500</text>
+<path d="M600.0 270.0 L600.0 275.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="600.0" y="288.0" class="t t-xs t-m" text-anchor="middle">1700</text>
+<path d="M328.2 30.0 L328.2 270.0" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3"/>
+<text x="324.2" y="26.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--warm)">observada 1107</text>
+<text x="340.2" y="48.0" class="t t-xs t-b" text-anchor="start">1120: 1321</text>
+<rect x="132.5" y="300.0" width="295.9" height="10.0" rx="3" style="fill:var(--good)"/>
+<text x="279.2" y="330.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">percentil 95 %: (680; 1325,5)</text>
+<rect x="620.0" y="60.0" width="130.0" height="150.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="685.0" y="91.0" class="t t-s t-b" text-anchor="middle">9999 réplicas</text>
+<text x="685.0" y="115.0" class="t t-s" text-anchor="middle">114 valores</text>
+<text x="685.0" y="139.0" class="t t-s" text-anchor="middle">distintos</text>
+<text x="685.0" y="163.0" class="t t-s" text-anchor="middle">se = 162,79</text>
+<text x="685.0" y="187.0" class="t t-s" text-anchor="middle">sesgo = −45,5</text>
+</svg></div><figcaption><b>Las 9999 medianas bootstrap.</b> Un histograma de barras finas entre 500 y 1700 h que parece un peine: las réplicas se apilan en unos pocos valores (1120 con 1321 réplicas, 1107 con 689, 1146,5 con 596). La mediana observada 1107 marcada con una línea, el intervalo percentil <span class="math">(680;\,1325{,}5)</span> como una barra horizontal debajo y, al costado, el error estándar <span class="math">162{,}79</span> y el sesgo <span class="math">-45{,}5</span>.</figcaption></figure><div class="prose"><p>¿Conviene corregir el sesgo, usando <span class="math">\hat\theta-\widehat{\operatorname{sesgo}}=2\hat\theta-\bar\theta^*</span>? Casi nunca: la estimación del sesgo es ruidosa y la corrección puede aumentar el error cuadrático. Efron y Tibshirani sugieren ignorarlo si es menor que un cuarto del error estándar; aquí es <span class="math">0{,}28</span> veces, en el límite. Más útil es mirarlo como diagnóstico: un sesgo grande avisa que la distribución de <span class="math">\hat\theta</span> no está centrada y que los intervalos simétricos fallarán.</p><p>El antecesor del bootstrap es la <b>navaja</b> (<i>jackknife</i>) de Maurice Quenouille (1949) y John Tukey (1958), que recalcula el estimador dejando fuera un dato cada vez. Falla con la mediana: al quitar uno de los 20 datos de abajo la mediana de las 39 restantes es 1120, al quitar uno de arriba es 1094, y con solo dos valores no hay forma de estimar bien la variabilidad.</p></div></section>
+<section><h2>Intervalos <i>bootstrap</i>: percentil, básico y BCa</h2><div class="prose"><p>Con las <span class="math">B</span> réplicas ordenadas, sea <span class="math">\hat q_u</span> su cuantil <span class="math">u</span>. Hay varias maneras de convertirlas en un intervalo de nivel <span class="math">1-\alpha</span>.</p></div><div class="enunciado enunciado-definicion" id="inf12-intervalos"><p class="enunciado-t"><b>Definición 12.10</b> <span class="nombre">(intervalos percentil y básico)</span></p><p>El <b>intervalo percentil</b> (<i>percentile</i>) es <span class="math">(\hat q_{\alpha/2},\ \hat q_{1-\alpha/2})</span>. El <b>intervalo básico</b> (<i>basic</i>) es <span class="math">(2\hat\theta-\hat q_{1-\alpha/2},\ 2\hat\theta-\hat q_{\alpha/2})</span>.</p></div><div class="prose"><p>El básico es el método del pivote del <a href="06-intervalos-de-confianza.html">cap. 6</a>: se supone que <span class="math">\hat\theta-\theta</span> se distribuye como <span class="math">\hat\theta^*-\hat\theta</span>, cuyos cuantiles son <span class="math">\hat q_u-\hat\theta</span>; despejar <span class="math">\theta</span> de <span class="math">\hat q_{\alpha/2}-\hat\theta\le\hat\theta-\theta\le\hat q_{1-\alpha/2}-\hat\theta</span> da el intervalo. El percentil parece más ingenuo, pero tiene una virtud.</p></div><div class="enunciado enunciado-proposicion" id="inf12-percentil"><p class="enunciado-t"><b>Proposición 12.11</b> <span class="nombre">(el intervalo percentil respeta las transformaciones)</span></p><p>Supón que existe <span class="math">g</span> creciente tal que, con <span class="math">\phi=g(\theta)</span> y <span class="math">\hat\phi=g(\hat\theta)</span>, la diferencia <span class="math">\hat\phi-\phi</span> tiene una distribución <span class="math">H</span> simétrica alrededor de 0 que no depende de <span class="math">\theta</span>, y que <span class="math">\hat\phi^*-\hat\phi</span> también tiene distribución <span class="math">H</span> bajo <span class="math">P^*</span>. Entonces el intervalo percentil ideal es exacto, y se obtiene sin conocer <span class="math">g</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf12-percentil">Proposición 12.11</a></summary><p>Sea <span class="math">h_u</span> el cuantil <span class="math">u</span> de <span class="math">H</span>; por la simetría, <span class="math">h_{\alpha/2}=-h_{1-\alpha/2}</span>. El intervalo exacto para <span class="math">\phi</span> es <span class="math">(\hat\phi-h_{1-\alpha/2},\ \hat\phi-h_{\alpha/2})=(\hat\phi+h_{\alpha/2},\ \hat\phi+h_{1-\alpha/2})</span>. Bajo <span class="math">P^*</span>, <span class="math">\hat\phi^*=\hat\phi+(\hat\phi^*-\hat\phi)</span> tiene cuantiles <span class="math">\hat\phi+h_u</span>, y como <span class="math">g</span> es creciente, los cuantiles de <span class="math">\hat\theta^*=g^{-1}(\hat\phi^*)</span> son <span class="math">g^{-1}(\hat\phi+h_u)</span>. Luego el intervalo percentil es <span class="math">\bigl(g^{-1}(\hat\phi+h_{\alpha/2}),\ g^{-1}(\hat\phi+h_{1-\alpha/2})\bigr)</span>, la imagen por <span class="math">g^{-1}</span> del intervalo exacto para <span class="math">\phi</span>, que cubre a <span class="math">\theta</span> con probabilidad <span class="math">1-\alpha</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La hipótesis de simetría es la que falla en la práctica: si <span class="math">\hat\theta</span> tiene sesgo o su varianza cambia con <span class="math">\theta</span>, el percentil queda corrido. El <b>BCa</b> (<i>bias-corrected and accelerated</i>), propuesto por Efron en 1987, corrige las dos cosas. Supone que existe una <span class="math">g</span> creciente con</p><div class="math-display">\frac{g(\hat\theta)-g(\theta)}{1+a\,g(\theta)}\sim N(-z_0,\,1),</div><p>donde <span class="math">z_0</span> mide el sesgo en la escala transformada y <span class="math">a</span>, la <b>aceleración</b>, cuánto cambia la desviación con el parámetro. Bajo ese modelo, el intervalo exacto se obtiene tomando las réplicas en los niveles</p><div class="math-display" id="eq:inf12-bca">\alpha_1=\Phi\Bigl(\hat z_0+\frac{\hat z_0+\Phi^{-1}(\alpha/2)}{1-\hat a\bigl(\hat z_0+\Phi^{-1}(\alpha/2)\bigr)}\Bigr),\qquad\alpha_2=\Phi\Bigl(\hat z_0+\frac{\hat z_0+\Phi^{-1}(1-\alpha/2)}{1-\hat a\bigl(\hat z_0+\Phi^{-1}(1-\alpha/2)\bigr)}\Bigr),\tag{12.3}</div><p>y el intervalo es <span class="math">(\hat q_{\alpha_1},\ \hat q_{\alpha_2})</span>. El sesgo se estima con la fracción de réplicas por debajo de <span class="math">\hat\theta</span>, <span class="math">\hat z_0=\Phi^{-1}\bigl(\#\{\hat\theta^*_b&lt;\hat\theta\}/B\bigr)</span>, y la aceleración con la navaja: si <span class="math">\hat\theta_{(i)}</span> es el estimador sin el dato <span class="math">i</span> y <span class="math">\hat\theta_{(\cdot)}</span> su promedio,</p><div class="math-display">\hat a=\frac{\sum_i(\hat\theta_{(\cdot)}-\hat\theta_{(i)})^3}{6\bigl[\sum_i(\hat\theta_{(\cdot)}-\hat\theta_{(i)})^2\bigr]^{3/2}}.</div><p>Con <span class="math">\hat z_0=\hat a=0</span> el BCa es el percentil. Peter Hall (1988) probó que los extremos del BCa tienen error <span class="math">O(n^{-1})</span> en la probabilidad de cobertura de cada cola, frente a <span class="math">O(n^{-1/2})</span> del percentil y del básico: es <b>exacto de segundo orden</b>. Ese resultado se enuncia sin demostración.</p></div><figure class="fig fig-esquema" id="12-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Histograma de 9999 medias bootstrap de las 40 baterías, levemente asimétrico a la derecha, con la media observada 1231,35. Debajo, dos reglas: los niveles nominales 0,025 y 0,975 y los niveles del BCa, 0,038 y 0,985, corridos a la derecha por z0 igual a 0,045 y a igual a 0,027. El percentil da 941,9 a 1544,1 y el BCa 968,8 a 1574,6.">
+<defs><marker id="i12d7-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="i12d7-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="61.7" y="229.3" width="10.5" height="0.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="73.1" y="229.6" width="10.5" height="0.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="84.4" y="229.3" width="10.5" height="0.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="95.7" y="228.5" width="10.5" height="1.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="107.1" y="228.5" width="10.5" height="1.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="118.4" y="225.5" width="10.5" height="4.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="129.7" y="222.6" width="10.5" height="7.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="141.1" y="218.1" width="10.5" height="11.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="152.4" y="216.3" width="10.5" height="13.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="163.7" y="207.4" width="10.5" height="22.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="175.1" y="206.3" width="10.5" height="23.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="186.4" y="197.3" width="10.5" height="32.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="197.7" y="188.8" width="10.5" height="41.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="209.1" y="167.3" width="10.5" height="62.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="220.4" y="153.2" width="10.5" height="76.8" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="231.7" y="139.1" width="10.5" height="90.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="243.1" y="135.0" width="10.5" height="95.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="254.4" y="116.1" width="10.5" height="113.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="265.7" y="88.3" width="10.5" height="141.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="277.1" y="72.7" width="10.5" height="157.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="288.4" y="74.9" width="10.5" height="155.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="299.7" y="51.5" width="10.5" height="178.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="311.1" y="45.6" width="10.5" height="184.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="322.4" y="43.4" width="10.5" height="186.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="333.7" y="31.1" width="10.5" height="198.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="345.1" y="30.0" width="10.5" height="200.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="356.4" y="46.3" width="10.5" height="183.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="367.7" y="51.2" width="10.5" height="178.8" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="379.1" y="56.7" width="10.5" height="173.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="390.4" y="61.5" width="10.5" height="168.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="401.7" y="80.8" width="10.5" height="149.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="413.1" y="89.7" width="10.5" height="140.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="424.4" y="115.3" width="10.5" height="114.7" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="435.7" y="140.2" width="10.5" height="89.8" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="447.1" y="132.4" width="10.5" height="97.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="458.4" y="139.5" width="10.5" height="90.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="469.7" y="169.1" width="10.5" height="60.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="481.1" y="172.9" width="10.5" height="57.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="492.4" y="191.4" width="10.5" height="38.6" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="503.7" y="195.5" width="10.5" height="34.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="515.1" y="201.1" width="10.5" height="28.9" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="526.4" y="207.0" width="10.5" height="23.0" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="537.7" y="205.5" width="10.5" height="24.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="549.1" y="216.6" width="10.5" height="13.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="560.4" y="218.5" width="10.5" height="11.5" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="571.7" y="222.6" width="10.5" height="7.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="583.1" y="222.9" width="10.5" height="7.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="594.4" y="225.9" width="10.5" height="4.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="605.7" y="226.7" width="10.5" height="3.3" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="617.1" y="227.8" width="10.5" height="2.2" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="628.4" y="228.9" width="10.5" height="1.1" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="639.7" y="229.6" width="10.5" height="0.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="651.1" y="229.6" width="10.5" height="0.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="662.4" y="229.6" width="10.5" height="0.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="673.7" y="229.6" width="10.5" height="0.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<rect x="719.1" y="229.6" width="10.5" height="0.4" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:0.6"/>
+<path d="M50.0 230.0 L730.0 230.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M106.7 230.0 L106.7 235.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="106.7" y="248.0" class="t t-xs t-m" text-anchor="middle">800</text>
+<path d="M220.0 230.0 L220.0 235.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="220.0" y="248.0" class="t t-xs t-m" text-anchor="middle">1000</text>
+<path d="M333.3 230.0 L333.3 235.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="333.3" y="248.0" class="t t-xs t-m" text-anchor="middle">1200</text>
+<path d="M446.7 230.0 L446.7 235.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="446.7" y="248.0" class="t t-xs t-m" text-anchor="middle">1400</text>
+<path d="M560.0 230.0 L560.0 235.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="560.0" y="248.0" class="t t-xs t-m" text-anchor="middle">1600</text>
+<path d="M673.3 230.0 L673.3 235.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="673.3" y="248.0" class="t t-xs t-m" text-anchor="middle">1800</text>
+<path d="M351.1 30.0 L351.1 230.0" style="stroke:var(--ink);stroke-width:1.4;fill:none;stroke-dasharray:4 3"/>
+<text x="355.1" y="40.0" class="t t-xs t-b" text-anchor="start">media 1231,35</text>
+<text x="10.0" y="282.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">percentil</text>
+<text x="10.0" y="352.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">BCa</text>
+<path d="M187.1 268.0 L187.1 254.0" style="stroke:var(--accent);stroke-width:1.4;fill:none" marker-end="url(#i12d7-accent)"/>
+<circle cx="187.1" cy="276.0" r="3" style="fill:var(--accent)"/>
+<text x="187.1" y="292.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">nivel 0,025 → 941,9</text>
+<path d="M528.3 268.0 L528.3 254.0" style="stroke:var(--accent);stroke-width:1.4;fill:none" marker-end="url(#i12d7-accent)"/>
+<circle cx="528.3" cy="276.0" r="3" style="fill:var(--accent)"/>
+<text x="528.3" y="292.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">nivel 0,975 → 1544,1</text>
+<path d="M202.3 338.0 L202.3 254.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i12d7-warm)"/>
+<circle cx="202.3" cy="346.0" r="3" style="fill:var(--warm)"/>
+<text x="202.3" y="362.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">nivel 0,038 → 968,8</text>
+<path d="M545.6 338.0 L545.6 254.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i12d7-warm)"/>
+<circle cx="545.6" cy="346.0" r="3" style="fill:var(--warm)"/>
+<text x="545.6" y="362.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">nivel 0,985 → 1574,6</text>
+<text x="560.0" y="390.0" class="t t-s t-b" text-anchor="middle">z₀ = 0,045 · a = 0,027</text>
+</svg></div><figcaption><b>Cómo corre el BCa los percentiles.</b> El histograma de 9999 medias bootstrap de las 40 baterías, levemente asimétrico a la derecha, con la media observada <span class="math">1231{,}35</span>. Debajo, dos reglas: la de los niveles nominales <span class="math">0{,}025</span> y <span class="math">0{,}975</span>, y la de los niveles del BCa con <span class="math">\hat z_0=0{,}045</span> y <span class="math">\hat a=0{,}027</span>, corridos a la derecha. Flechas de cada nivel a su cuantil en el histograma: el percentil termina en <span class="math">(941{,}9;\,1544{,}1)</span> y el BCa en <span class="math">(968{,}8;\,1574{,}6)</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="inf12-ej-mediana"><p class="enunciado-t"><b>Ejemplo 12.12</b> <span class="nombre">(los tres intervalos de la mediana)</span></p><p>Con 9999 réplicas y semilla 2026 (<code>scipy.stats.bootstrap</code>), los intervalos del 95 % para la mediana de las 40 baterías son: percentil <span class="math">(680;\,1325{,}5)</span>, básico <span class="math">(888{,}5;\,1534)</span> y BCa <span class="math">(701;\,1369)</span>. El básico se corre a la derecha porque refleja la distribución de las réplicas, que tiene su cola larga a la izquierda (sesgo <span class="math">-45{,}5</span>). En el BCa, <span class="math">\hat z_0=\Phi^{-1}(0{,}486)=-0{,}034</span> y <span class="math">\hat a=0</span>: las 40 medianas de la navaja toman solo los valores 1094 y 1120, veinte veces cada uno, y su asimetría es nula. El intervalo libre de distribución del <a href="10-estadisticos-de-orden-y-distribucion-empirica.html">cap. 10</a>, <span class="math">[659;\,1369)</span>, tiene cobertura garantizada <span class="math">0{,}9615</span>; los bootstrap solo la tienen aproximada.</p></div><div class="enunciado enunciado-ejemplo" id="inf12-ej-media"><p class="enunciado-t"><b>Ejemplo 12.13</b> <span class="nombre">(los tres intervalos de la media contra el exacto)</span></p><p>Para la media, con la misma semilla: percentil <span class="math">(941{,}9;\,1544{,}1)</span>, básico <span class="math">(918{,}6;\,1520{,}8)</span>, BCa <span class="math">(968{,}8;\,1574{,}6)</span>, con <span class="math">\hat z_0=0{,}045</span> y <span class="math">\hat a=0{,}027</span>. El intervalo exacto con el pivote <span class="math">2\sum X_i/\theta\sim\chi^2_{80}</span> del <a href="06-intervalos-de-confianza.html">cap. 6</a> es <span class="math">(923{,}8;\,1723{,}6)</span>, largo hacia la derecha porque la exponencial es asimétrica. El BCa es el único bootstrap que se corre en esa dirección, pero se queda corto: con <span class="math">n=40</span> todos los intervalos bootstrap son algo más angostos que lo debido, porque <span class="math">\hat F_n</span> no tiene la cola de la exponencial.</p></div><figure class="fig fig-comparacion" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Intervalos del 95 por ciento sobre una escala de 600 a 1800 horas. Arriba, para la mediana: estadísticos de orden 659 a 1369, percentil 680 a 1325,5, básico 888,5 a 1534 y BCa 701 a 1369, con la mediana observada 1107 y la verdadera 831,8 marcadas. Abajo, para la media: exacto con la chi cuadrado de 80 grados 923,8 a 1723,6, Wald 849,8 a 1612,9, percentil 941,9 a 1544,1, básico 918,6 a 1520,8 y BCa 968,8 a 1574,6, con la media 1231,35 y la verdadera 1200 marcadas.">
+<path d="M190.0 30.0 L190.0 396.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="190.0" y="412.0" class="t t-xs t-m" text-anchor="middle">600</text>
+<path d="M281.7 30.0 L281.7 396.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="281.7" y="412.0" class="t t-xs t-m" text-anchor="middle">800</text>
+<path d="M373.3 30.0 L373.3 396.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="373.3" y="412.0" class="t t-xs t-m" text-anchor="middle">1000</text>
+<path d="M465.0 30.0 L465.0 396.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="465.0" y="412.0" class="t t-xs t-m" text-anchor="middle">1200</text>
+<path d="M556.7 30.0 L556.7 396.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="556.7" y="412.0" class="t t-xs t-m" text-anchor="middle">1400</text>
+<path d="M648.3 30.0 L648.3 396.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="648.3" y="412.0" class="t t-xs t-m" text-anchor="middle">1600</text>
+<path d="M740.0 30.0 L740.0 396.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="740.0" y="412.0" class="t t-xs t-m" text-anchor="middle">1800</text>
+<text x="10.0" y="44.0" class="t t-b" text-anchor="start">mediana</text>
+<text x="182.0" y="66.0" class="t t-s" text-anchor="end">orden [X₍₁₄₎, X₍₂₇₎)</text>
+<path d="M217.0 62.0 L542.5 62.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<text x="182.0" y="96.0" class="t t-s" text-anchor="end">percentil</text>
+<path d="M226.7 92.0 L522.5 92.0" style="stroke:var(--accent);stroke-width:6;fill:none"/>
+<text x="182.0" y="126.0" class="t t-s" text-anchor="end">básico</text>
+<path d="M322.2 122.0 L618.1 122.0" style="stroke:var(--accent);stroke-width:6;fill:none"/>
+<text x="182.0" y="156.0" class="t t-s" text-anchor="end">BCa</text>
+<path d="M236.3 152.0 L542.5 152.0" style="stroke:var(--warm);stroke-width:6;fill:none"/>
+<path d="M422.4 48.0 L422.4 164.0" style="stroke:var(--ink);stroke-width:1.4;fill:none;stroke-dasharray:4 3"/>
+<text x="426.4" y="46.0" class="t t-xs t-b" text-anchor="start">observada 1107</text>
+<path d="M296.2 48.0 L296.2 164.0" style="stroke:var(--good);stroke-width:1.4;fill:none;stroke-dasharray:2 3"/>
+<text x="292.2" y="46.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">verdadera 831,8</text>
+<text x="10.0" y="219.0" class="t t-b" text-anchor="start">media</text>
+<text x="182.0" y="241.0" class="t t-s" text-anchor="end">exacto χ²₈₀</text>
+<path d="M338.4 237.0 L705.0 237.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<text x="182.0" y="271.0" class="t t-s" text-anchor="end">Wald</text>
+<path d="M304.5 267.0 L654.2 267.0" style="stroke:var(--muted);stroke-width:6;fill:none"/>
+<text x="182.0" y="301.0" class="t t-s" text-anchor="end">percentil</text>
+<path d="M346.7 297.0 L622.7 297.0" style="stroke:var(--accent);stroke-width:6;fill:none"/>
+<text x="182.0" y="331.0" class="t t-s" text-anchor="end">básico</text>
+<path d="M336.0 327.0 L612.0 327.0" style="stroke:var(--accent);stroke-width:6;fill:none"/>
+<text x="182.0" y="361.0" class="t t-s" text-anchor="end">BCa</text>
+<path d="M359.0 357.0 L636.7 357.0" style="stroke:var(--warm);stroke-width:6;fill:none"/>
+<path d="M479.4 223.0 L479.4 369.0" style="stroke:var(--ink);stroke-width:1.4;fill:none;stroke-dasharray:4 3"/>
+<text x="483.4" y="221.0" class="t t-xs t-b" text-anchor="start">observada 1231,35</text>
+<path d="M465.0 223.0 L465.0 369.0" style="stroke:var(--good);stroke-width:1.4;fill:none;stroke-dasharray:2 3"/>
+<text x="461.0" y="221.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">verdadera 1200</text>
+</svg></div><figcaption><b>Siete intervalos sobre la misma recta.</b> Arriba, para la mediana: el de estadísticos de orden <span class="math">[659;\,1369)</span>, percentil, básico y BCa, como barras horizontales sobre una escala de 600 a 1800 h, con la mediana observada 1107 y la verdadera <span class="math">831{,}8</span> marcadas. Abajo, para la media: exacto con la <span class="math">\chi^2_{80}</span> <span class="math">(923{,}8;\,1723{,}6)</span>, Wald <span class="math">(849{,}8;\,1612{,}9)</span>, percentil, básico y BCa, con <span class="math">\bar x=1231{,}35</span> y la verdadera 1200 marcadas. Los bootstrap de la media cortan antes que el exacto por la derecha.</figcaption></figure><div class="lab" id="12-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Percentil, básico y BCa lado a lado sobre las mismas duraciones: mueve la asimetría de la población y mira cómo se separan los tres intervalos</h3></div><p class="hint">Mueve la asimetría de la población: las 40 duraciones salen de una lognormal con media 1200 h y parámetro <span class="math">\sigma</span> entre <span class="math">0{,}1</span> (casi simétrica) y <span class="math">1{,}5</span> (muy asimétrica), con semilla 2026. Con 2000 réplicas de la media, la gráfica muestra su histograma y los tres intervalos como barras, con la media verdadera. La lectura da <span class="math">\hat z_0</span>, <span class="math">\hat a</span> y los extremos. «Medir la cobertura» repite el experimento con 300 muestras y cuenta cuántas veces cada intervalo contiene a 1200: mira cuál se acerca al 95 % cuando la asimetría crece.</p><style>
+[id="12-lab-4"] canvas{max-width:720px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Asimetría de la población: σ de la lognormal = <output id="i12d-s-o"></output>
+    <input id="i12d-s" type="range" min="0.1" max="1.5" step="0.1" value="0.8"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="i12d-cob">Medir la cobertura (300 muestras)</button>
+  <button type="button" id="i12d-sem">Otra semilla</button>
+  <button type="button" id="i12d-reset">Volver a la semilla 2026</button>
+</div>
+<canvas id="i12d-cv" role="img" aria-label="Histograma de 2000 medias bootstrap de 40 duraciones lognormales con media 1200 horas, con la media verdadera marcada, y debajo tres barras horizontales con los intervalos del 95 por ciento percentil, básico y BCa."></canvas>
+<p class="hint">Con σ chico la población es casi simétrica y los tres intervalos coinciden. Al subir σ la distribución de las réplicas se tuerce: el básico se va hacia la izquierda y el BCa hacia la derecha.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>percentil</span><span><i style="background:var(--muted)"></i>básico</span><span><i style="background:var(--warm)"></i>BCa</span><span><i style="background:var(--good)"></i>media verdadera 1200</span></div>
+<div class="readout texto" id="i12d-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Intervalos bootstrap y prueba de permutación en Python y en R</h3></div><p>Vas a calcular con <code>scipy.stats.bootstrap</code> los tres intervalos de la mediana y de la media de las 40 baterías, con <code>scipy.stats.permutation_test</code> el valor p de los dos turnos, y a repetir lo mismo en R con el paquete <i>boot</i>. Trabaja en la carpeta <code>inferencia</code> del <a href="01-describir-datos.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\inferencia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/inferencia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>remuestreo_baterias.py</code> dentro de <code>inferencia</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Remuestreo con la fábrica: bootstrap de la mediana de las 40 baterías y prueba de permutación de los dos turnos.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python remuestreo_baterias.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">from scipy import stats</span>
+<span class="ln"></span>
+<span class="ln">vida = np.array([179, 1519, 515, 824, 1173, 1282, 1542, 22, 1094, 761, 2027, 3338, 1647, 538, 201, 659, 333,</span>
+<span class="ln">                 1120, 436, 1261, 3712, 569, 1058, 67, 1543, 1440, 971, 2280, 479, 3131, 1190, 1120, 701,</span>
+<span class="ln">                 1369, 429, 2247, 3201, 193, 2837, 246])</span>
+<span class="ln">manana = np.array([3540, 153, 1281, 996, 5405, 292, 268, 527, 2418, 2909, 211, 398])</span>
+<span class="ln">noche = np.array([362, 7, 8, 337, 1034, 1191, 1030, 244, 70, 222])</span>
+<span class="ln"></span>
+<span class="ln"># 1. Bootstrap: 9999 réplicas, la misma semilla para cada método</span>
+<span class="ln">print("Intervalos bootstrap del 95 % (9999 réplicas, semilla 2026)")</span>
+<span class="ln">for estadistico, nombre in [(np.median, "mediana"), (np.mean, "media")]:</span>
+<span class="ln">    for metodo in ["percentile", "basic", "BCa"]:</span>
+<span class="ln">        r = stats.bootstrap((vida,), estadistico, n_resamples=9999, method=metodo,</span>
+<span class="ln">                            random_state=np.random.default_rng(2026))</span>
+<span class="ln">        lo, hi = r.confidence_interval</span>
+<span class="ln">        print(f"  {nombre:8s} {metodo:10s} ({lo:7.1f}; {hi:7.1f})   error estándar {r.standard_error:6.2f}")</span>
+<span class="ln">medianas = stats.bootstrap((vida,), np.median, n_resamples=9999, method="percentile",</span>
+<span class="ln">                           random_state=np.random.default_rng(2026)).bootstrap_distribution</span>
+<span class="ln">print(f"Sesgo bootstrap de la mediana: {medianas.mean() - np.median(vida):.1f} h;"</span>
+<span class="ln">      f" valores distintos entre las réplicas: {len(np.unique(medianas))}")</span>
+<span class="ln">print("Intervalo exacto de la media con la chi-cuadrado de 80 gl:",</span>
+<span class="ln">      np.round(2 * vida.sum() / stats.chi2.ppf([0.975, 0.025], 80), 1))</span>
+<span class="ln"></span>
+<span class="ln"># 2. Permutación: diferencia de medias entre turnos</span>
+<span class="ln">dif = lambda a, b, axis: a.mean(axis=axis) - b.mean(axis=axis)</span>
+<span class="ln">p = stats.permutation_test((manana, noche), dif, n_resamples=9999, vectorized=True,</span>
+<span class="ln">                           random_state=np.random.default_rng(2026))</span>
+<span class="ln">print(f"\nDiferencia observada {p.statistic:.2f} h; valor p de permutación {p.pvalue:.4f}")</span>
+<span class="ln">print(f"Welch: {stats.ttest_ind(manana, noche, equal_var=False).pvalue:.4f}")</span>
+<span class="ln"></span>
+<span class="ln">fig, ejes = plt.subplots(1, 2, figsize=(11, 4))</span>
+<span class="ln">ejes[0].hist(medianas, bins=60, color="tab:blue", alpha=0.7)</span>
+<span class="ln">ejes[0].axvline(np.median(vida), color="k", ls="--", label="mediana observada 1107")</span>
+<span class="ln">ejes[0].set_title("9999 medianas bootstrap"); ejes[0].legend()</span>
+<span class="ln">ejes[1].hist(p.null_distribution, bins=60, color="tab:green", alpha=0.7)</span>
+<span class="ln">ejes[1].axvline(p.statistic, color="k", ls="--", label="diferencia observada")</span>
+<span class="ln">ejes[1].set_title("Diferencias con las etiquetas barajadas"); ejes[1].legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("remuestreo_baterias.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 46 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python remuestreo_baterias.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Ahora en R. Si tienes R instalado, guarda este guion como <code>remuestreo_baterias.R</code> y córrelo con <code>Rscript remuestreo_baterias.R</code>; si no, pégalo en la consola de <a href="https://webr.r-wasm.org/latest/" target="_blank" rel="noopener">webR</a>, que corre R en el navegador sin instalar nada (si avisa que falta <i>boot</i>, ejecuta antes <code>install.packages("boot")</code>).</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Remuestreo con la fábrica en R: paquete boot y permutación a mano</span>
+<span class="ln">library(boot)</span>
+<span class="ln">vida &lt;- c(179, 1519, 515, 824, 1173, 1282, 1542, 22, 1094, 761, 2027, 3338, 1647, 538, 201, 659, 333,</span>
+<span class="ln">          1120, 436, 1261, 3712, 569, 1058, 67, 1543, 1440, 971, 2280, 479, 3131, 1190, 1120, 701,</span>
+<span class="ln">          1369, 429, 2247, 3201, 193, 2837, 246)</span>
+<span class="ln">manana &lt;- c(3540, 153, 1281, 996, 5405, 292, 268, 527, 2418, 2909, 211, 398)</span>
+<span class="ln">noche &lt;- c(362, 7, 8, 337, 1034, 1191, 1030, 244, 70, 222)</span>
+<span class="ln"></span>
+<span class="ln">set.seed(2026)</span>
+<span class="ln">b &lt;- boot(vida, statistic = function(x, i) median(x[i]), R = 9999)</span>
+<span class="ln">print(b)</span>
+<span class="ln">print(boot.ci(b, type = c("perc", "basic", "bca")))</span>
+<span class="ln"></span>
+<span class="ln">set.seed(2026)</span>
+<span class="ln">bm &lt;- boot(vida, statistic = function(x, i) mean(x[i]), R = 9999)</span>
+<span class="ln">print(boot.ci(bm, type = c("perc", "basic", "bca")))</span>
+<span class="ln"></span>
+<span class="ln"># Prueba de permutación de la diferencia de medias</span>
+<span class="ln">set.seed(2026)</span>
+<span class="ln">todos &lt;- c(manana, noche)</span>
+<span class="ln">obs &lt;- mean(manana) - mean(noche)</span>
+<span class="ln">dif &lt;- replicate(9999, {</span>
+<span class="ln">  i &lt;- sample(length(todos), length(manana))</span>
+<span class="ln">  mean(todos[i]) - mean(todos[-i])</span>
+<span class="ln">})</span>
+<span class="ln">p_mayor &lt;- (sum(dif &gt;= obs) + 1) / (9999 + 1)</span>
+<span class="ln">p_menor &lt;- (sum(dif &lt;= obs) + 1) / (9999 + 1)</span>
+<span class="ln">cat("Diferencia observada:", round(obs, 2), "\n")</span>
+<span class="ln">cat("Valor p bilateral (el doble de la cola menor):", round(min(1, 2 * min(p_mayor, p_menor)), 4), "\n")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 29 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> Python da para la mediana percentil <span class="math">(680;\,1325{,}5)</span>, básico <span class="math">(888{,}5;\,1534)</span> y BCa <span class="math">(701;\,1369)</span>, y para la media <span class="math">(941{,}9;\,1544{,}1)</span>, <span class="math">(918{,}6;\,1520{,}8)</span> y <span class="math">(968{,}8;\,1574{,}6)</span>; el valor p de permutación es <span class="math">0{,}0472</span>. R, con otro generador de azar, da para la media <span class="math">(949;\,1539)</span>, <span class="math">(924;\,1514)</span> y <span class="math">(970;\,1566)</span>: intervalos parecidos, con el BCa corrido a la derecha en los dos entornos porque la distribución es asimétrica; su valor p de permutación es <span class="math">0{,}0516</span>, cerca del exacto <span class="math">0{,}0517</span>. Para la mediana, el percentil y el básico coinciden casi en las dos herramientas, pero el BCa de R sale <span class="math">(659;\,1282)</span>: SciPy estima la aceleración con la navaja, que con la mediana da <span class="math">\hat a=0</span>, y <i>boot</i> la estima por regresión sobre las réplicas. Con un estadístico tan escalonado, el BCa no es estable.</p></div></section>
+<section><h2>Cuándo falla: el máximo de una uniforme y los datos dependientes</h2><div class="prose"><p>El bootstrap no es magia: funciona cuando la distribución del estadístico depende con suavidad de <span class="math">F</span>, y <span class="math">\hat F_n</span> es una buena copia de <span class="math">F</span> en lo que importa para ese estadístico. El ejemplo clásico de fracaso aparece ya en el trabajo de Bickel y Freedman de 1981.</p></div><div class="enunciado enunciado-proposicion" id="inf12-maximo"><p class="enunciado-t"><b>Proposición 12.14</b> <span class="nombre">(el bootstrap del máximo no es consistente)</span></p><p>Sean <span class="math">X_1,\dots,X_n</span> i.i.d. uniformes en <span class="math">(0,\theta)</span> y <span class="math">\hat\theta=X_{(n)}</span>, el EMV. Entonces <span class="math">n(\theta-X_{(n)})/\theta\xrightarrow{d}\text{Exp}(1)</span>, una distribución continua, mientras que</p><div class="math-display">P^*\bigl(X^*_{(n)}=X_{(n)}\bigr)=1-\Bigl(1-\frac1n\Bigr)^n\longrightarrow1-e^{-1}\approx0{,}632,</div><p>de modo que la distribución bootstrap de <span class="math">n(X_{(n)}-X^*_{(n)})/X_{(n)}</span> tiene un átomo de masa cercana a <span class="math">0{,}632</span> en 0 y no converge a la verdadera.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf12-maximo">Proposición 12.14</a></summary><p>Para <span class="math">t\in(0,n)</span>, <span class="math">P\bigl(n(\theta-X_{(n)})/\theta&gt;t\bigr)=P\bigl(X_{(n)}&lt;\theta(1-t/n)\bigr)=(1-t/n)^n\to e^{-t}</span>. En el mundo bootstrap, <span class="math">X^*_{(n)}=X_{(n)}</span> salvo que las <span class="math">n</span> extracciones eviten el dato máximo, lo que pasa con probabilidad <span class="math">(1-\frac1n)^n</span> por la <a class="ref" href="#inf12-presencia">Proposición 12.6</a>. Una distribución límite con un átomo de masa <span class="math">1-e^{-1}</span> en 0 no puede ser la <span class="math">\text{Exp}(1)</span>, que es continua. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">n=40</span>, la réplica queda atascada en el mismo máximo con probabilidad <span class="math">0{,}6368</span>. El problema es que el máximo depende del borde de <span class="math">F</span>, y <span class="math">\hat F_n</span> no tiene nada más allá del dato mayor. Lo arreglan el <b>bootstrap paramétrico</b>, que muestrea de <span class="math">U(0,\hat\theta)</span> en vez de <span class="math">\hat F_n</span>, o remuestrear <span class="math">m\ll n</span> datos (<i>m-out-of-n bootstrap</i>).</p></div><figure class="fig fig-comparacion" id="12-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 412" role="img" aria-label="Dos paneles con n igual a 40. Arriba, la densidad verdadera de n por theta menos el máximo sobre theta, casi una exponencial de media 1 que baja suave desde 1. Abajo, la distribución bootstrap de n por el máximo menos el máximo bootstrap sobre el máximo: una barra alta en 0 con masa 0,637 y barras más bajas en los saltos al segundo, tercer y cuarto dato mayor, con masas 0,235, 0,084 y 0,029.">
+<text x="70.0" y="26.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">verdadera: n(θ − X₍ₙ₎)/θ ≈ Exp(1)</text>
+<path d="M70.0 170.0 L70.0 40.0 L78.0 48.0 L85.9 55.5 L93.9 62.5 L101.9 69.1 L109.9 75.3 L117.8 81.1 L125.8 86.5 L133.8 91.6 L141.8 96.5 L149.7 101.0 L157.7 105.2 L165.7 109.2 L173.7 112.9 L181.6 116.4 L189.6 119.7 L197.6 122.8 L205.6 125.7 L213.5 128.4 L221.5 130.9 L229.5 133.3 L237.5 135.6 L245.4 137.7 L253.4 139.7 L261.4 141.5 L269.4 143.3 L277.3 144.9 L285.3 146.5 L293.3 147.9 L301.3 149.3 L309.2 150.5 L317.2 151.7 L325.2 152.8 L333.2 153.9 L341.1 154.9 L349.1 155.8 L357.1 156.7 L365.1 157.5 L373.0 158.3 L381.0 159.0 L389.0 159.7 L397.0 160.3 L404.9 160.9 L412.9 161.4 L420.9 162.0 L428.9 162.5 L436.8 162.9 L444.8 163.4 L452.8 163.8 L460.8 164.2 L468.7 164.5 L476.7 164.8 L484.7 165.2 L492.7 165.5 L500.6 165.7 L508.6 166.0 L516.6 166.2 L524.6 166.5 L532.5 166.7 L540.5 166.9 L548.5 167.1 L556.5 167.3 L564.4 167.4 L572.4 167.6 L580.4 167.7 L588.4 167.9 L596.3 168.0 L604.3 168.1 L612.3 168.2 L620.3 168.4 L628.2 168.5 L636.2 168.5 L644.2 168.6 L652.2 168.7 L660.1 168.8 L668.1 168.9 L676.1 168.9 L684.1 169.0 L692.0 169.1 L700.0 169.1 L700.0 170.0 Z" style="stroke:var(--good);stroke-width:2;fill:var(--good-soft)"/>
+<path d="M70.0 170.0 L700.0 170.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="70.0" y="186.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="196.0" y="186.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="322.0" y="186.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<text x="448.0" y="186.0" class="t t-xs t-m" text-anchor="middle">3</text>
+<text x="574.0" y="186.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<text x="700.0" y="186.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<text x="70.0" y="206.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">bootstrap: n(X₍ₙ₎ − X*₍ₙ₎)/X₍ₙ₎ con una muestra de 40 uniformes</text>
+<rect x="63.0" y="240.0" width="14.0" height="120.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="82.0" y="234.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">0,637</text>
+<rect x="168.0" y="315.8" width="14.0" height="44.2" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="175.0" y="309.8" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">0,235</text>
+<rect x="308.6" y="344.1" width="14.0" height="15.9" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="315.6" y="338.1" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">0,084</text>
+<rect x="385.2" y="354.5" width="14.0" height="5.5" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="392.2" y="334.5" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">0,029</text>
+<path d="M70.0 360.0 L700.0 360.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="70.0" y="376.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="196.0" y="376.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="322.0" y="376.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<text x="448.0" y="376.0" class="t t-xs t-m" text-anchor="middle">3</text>
+<text x="574.0" y="376.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<text x="700.0" y="376.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<text x="380.0" y="400.0" class="t t-s" text-anchor="middle">átomo en 0: la réplica repite el máximo con probabilidad 1 − (1 − 1/40)⁴⁰ = 0,637</text>
+</svg></div><figcaption><b>El máximo: la distribución verdadera y la bootstrap.</b> Dos paneles con <span class="math">n=40</span>. Arriba, la densidad verdadera de <span class="math">n(\theta-X_{(n)})/\theta</span>, casi una <span class="math">\text{Exp}(1)</span> que baja suave desde 1. Abajo, la distribución bootstrap de <span class="math">n(X_{(n)}-X^*_{(n)})/X_{(n)}</span>: una barra alta en 0 con masa <span class="math">0{,}637</span> y barras cada vez más bajas en los saltos al segundo, tercer y cuarto dato mayor, con masas <span class="math">0{,}235</span>, <span class="math">0{,}084</span> y <span class="math">0{,}029</span>.</figcaption></figure><div class="lab" id="12-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El <i>bootstrap</i> que falla: remuestrea el máximo de una uniforme y mira la réplica atascada en el mismo valor con probabilidad 1 − (1 − 1/n)ⁿ ≈ 63 %</h3></div><p class="hint">Mueve <span class="math">n</span> entre 5 y 200. El laboratorio saca una muestra uniforme en <span class="math">(0,1)</span> con semilla 2026 y 4000 réplicas bootstrap de su máximo, y dibuja el histograma de <span class="math">n(X_{(n)}-X^*_{(n)})/X_{(n)}</span> junto a la densidad <span class="math">\text{Exp}(1)</span> que debería imitar. La lectura compara la fracción de réplicas iguales al máximo con <span class="math">1-(1-1/n)^n</span> y con <span class="math">1-e^{-1}</span>. Elige «Paramétrico», que muestrea de la uniforme en <span class="math">(0,X_{(n)})</span>, y mira cómo desaparece el átomo.</p><style>
+[id="12-lab-3"] canvas{max-width:700px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Tamaño de la muestra n = <output id="i12c-n-o"></output>
+    <input id="i12c-n" type="range" min="5" max="200" step="1" value="40"></label>
+</div>
+<div class="opciones">
+  <label>Cómo se remuestrea
+    <select id="i12c-tipo">
+      <option value="np" selected>No paramétrico</option>
+      <option value="par">Paramétrico</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="i12c-sem">Otra semilla</button>
+  <button type="button" id="i12c-reset">Volver a la semilla 2026</button>
+</div>
+<canvas id="i12c-cv" role="img" aria-label="Histograma de 4000 réplicas bootstrap de n por el máximo menos el máximo bootstrap, dividido por el máximo, entre 0 y 6, con la densidad exponencial de media 1 encima. En el bootstrap no paramétrico, una barra muy alta en 0 concentra cerca del 63 por ciento de las réplicas."></canvas>
+<p class="hint">La cantidad verdadera n(θ − X₍ₙ₎)/θ tiende a una Exp(1), continua. Mira la primera barra: con el bootstrap no paramétrico la réplica repite el máximo observado muy seguido.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>réplicas bootstrap</span><span><i style="background:var(--warm)"></i>réplicas iguales al máximo (en 0)</span><span><i style="background:var(--good)"></i>densidad Exp(1)</span></div>
+<div class="readout texto" id="i12c-out" aria-live="polite"></div></div><div class="prose"><p>El segundo fracaso es más común. El bootstrap de Efron supone datos <b>i.i.d.</b>: al sortear cada dato por separado destruye cualquier dependencia. Si las fallas de días seguidos están correlacionadas, como en un proceso autorregresivo <span class="math">X_t=\phi X_{t-1}+\varepsilon_t</span>, la varianza de la media es aproximadamente <span class="math">\frac{\sigma_X^2}n\frac{1+\phi}{1-\phi}</span>, y el bootstrap i.i.d. estima solo <span class="math">\sigma_X^2/n</span>. Con <span class="math">\phi=0{,}6</span> el cociente es <span class="math">1/4</span>: el error estándar bootstrap sale a la mitad del verdadero y los intervalos, la mitad de anchos. El remedio es el <b>bootstrap por bloques</b> (<i>block bootstrap</i>) de Hans Künsch (1989): remuestrear bloques de observaciones consecutivas, que conservan la dependencia de corto alcance. Es tema de <a href="https://aaramirez.github.io/mate-series-de-tiempo/temario.html" target="_blank" rel="noopener">Series de tiempo</a>.</p></div><figure class="fig fig-esquema" id="12-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Tres filas de 24 casillas. Arriba, una serie de 24 días de fallas con rachas de días malos seguidos, más oscuros cuantas más fallas. En el medio, el bootstrap i.i.d.: 24 días sorteados uno por uno, y las rachas desaparecen. Abajo, el bootstrap por bloques: seis bloques de 4 días consecutivos sorteados con reemplazo y pegados, que conservan las rachas dentro de cada bloque.">
+<text x="40.0" y="30.0" class="t t-s t-b" text-anchor="start">serie original (fallas por día)</text>
+<rect x="40.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="52.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="68.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="80.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="96.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="108.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="124.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.5299999999999999"/>
+<text x="136.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="152.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="164.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="180.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.9799999999999999"/>
+<text x="192.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">6</text>
+<rect x="208.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="220.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="236.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.6799999999999999"/>
+<text x="248.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<rect x="264.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="276.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="292.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="304.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="320.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="332.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="348.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.08"/>
+<text x="360.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">0</text>
+<rect x="376.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="388.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="404.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="416.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="432.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.6799999999999999"/>
+<text x="444.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<rect x="460.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="472.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="488.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="500.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="516.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.5299999999999999"/>
+<text x="528.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="544.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="556.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="572.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="584.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="600.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.08"/>
+<text x="612.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">0</text>
+<rect x="628.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="640.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="656.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="668.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="684.0" y="40.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="696.5" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<text x="40.0" y="140.0" class="t t-s t-b" text-anchor="start">bootstrap i.i.d.: día por día</text>
+<rect x="40.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.08"/>
+<text x="52.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">0</text>
+<rect x="68.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="80.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="96.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="108.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="124.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="136.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="152.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="164.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="180.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.08"/>
+<text x="192.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">0</text>
+<rect x="208.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="220.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="236.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="248.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="264.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="276.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="292.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="304.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="320.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="332.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="348.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="360.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="376.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="388.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="404.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="416.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="432.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.5299999999999999"/>
+<text x="444.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="460.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="472.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="488.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.08"/>
+<text x="500.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">0</text>
+<rect x="516.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="528.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="544.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="556.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="572.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.6799999999999999"/>
+<text x="584.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<rect x="600.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.5299999999999999"/>
+<text x="612.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="628.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="640.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="656.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.5299999999999999"/>
+<text x="668.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="684.0" y="150.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="696.5" y="176.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<text x="40.0" y="250.0" class="t t-s t-b" text-anchor="start">bootstrap por bloques de 4 días</text>
+<rect x="40.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.9799999999999999"/>
+<text x="52.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">6</text>
+<rect x="68.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="80.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="96.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.6799999999999999"/>
+<text x="108.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<rect x="124.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="136.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="152.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="164.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="180.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.6799999999999999"/>
+<text x="192.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<rect x="208.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="220.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="236.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="248.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="264.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="276.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="292.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="304.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="320.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.6799999999999999"/>
+<text x="332.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<rect x="348.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="360.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="376.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="388.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="404.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="416.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="432.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.5299999999999999"/>
+<text x="444.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="460.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="472.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="488.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="500.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="516.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.5299999999999999"/>
+<text x="528.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="544.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.83"/>
+<text x="556.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="572.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.9799999999999999"/>
+<text x="584.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">6</text>
+<rect x="600.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="612.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="628.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.08"/>
+<text x="640.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">0</text>
+<rect x="656.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.22999999999999998"/>
+<text x="668.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="684.0" y="260.0" width="25.0" height="40.0" rx="2" style="fill:var(--warm);stroke:var(--warm);stroke-width:0.8;fill-opacity:0.38"/>
+<text x="696.5" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="38.0" y="257.0" width="113.0" height="46.0" rx="4" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="150.0" y="257.0" width="113.0" height="46.0" rx="4" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="262.0" y="257.0" width="113.0" height="46.0" rx="4" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="374.0" y="257.0" width="113.0" height="46.0" rx="4" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="486.0" y="257.0" width="113.0" height="46.0" rx="4" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="598.0" y="257.0" width="113.0" height="46.0" rx="4" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<text x="712.0" y="345.0" class="t t-xs t-m" text-anchor="end">cada bloque guarda la dependencia de días vecinos</text>
+</svg></div><figcaption><b>Remuestrear datos que dependen unos de otros.</b> Arriba, una serie de 24 días de fallas con rachas de días malos seguidos. En el medio, el bootstrap i.i.d.: 24 días sorteados uno por uno, y las rachas desaparecen. Abajo, el bootstrap por bloques: la serie cortada en bloques de 4 días consecutivos, seis bloques sorteados con reemplazo y pegados, que conservan las rachas dentro de cada bloque.</figcaption></figure><div class="prose"><p>Otros casos donde hay que desconfiar: medias de poblaciones con varianza infinita (Athreya, 1987), parámetros en el borde del espacio, cuantiles extremos y muestras muy chicas, donde <span class="math">\hat F_n</span> tiene muy pocos puntos.</p></div></section>
+<section><h2>Elegir entre la fórmula, el modelo asintótico y el remuestreo</h2><div class="prose"><p>Para las 40 baterías hay ahora muchos intervalos del 95 % para la media: exacto con la <span class="math">\chi^2_{80}</span> <span class="math">(923{,}8;\,1723{,}6)</span>, Wald <span class="math">(849{,}8;\,1612{,}9)</span>, <span class="math">t</span> <span class="math">(923{,}2;\,1539{,}5)</span> y los tres bootstrap. ¿Cuál usar? Depende de cuánto se confía en el modelo y de cuánto se sabe del estimador.</p><ul><li><b>Si hay un modelo creíble y un pivote exacto</b>, se usa: es el mejor intervalo posible. El de la <span class="math">\chi^2_{80}</span> aprovecha que la vida es exponencial, y si la exponencial es cierta, nada lo mejora.</li><li><b>Si hay un modelo y <span class="math">n</span> es grande</b>, los intervalos asintóticos de Wald, de la razón de verosimilitudes o del <i>score</i> de los caps. <a href="06-intervalos-de-confianza.html">6</a> y <a href="08-razon-de-verosimilitudes.html">8</a> son buenos y baratos. Con <span class="math">n=40</span> y datos asimétricos, Wald todavía corta mal las colas.</li><li><b>Si no hay fórmula</b> (la mediana, un cociente de medianas, un cuantil del 90 %, una métrica de un modelo de aprendizaje automático) <b>o el modelo es dudoso</b>, el bootstrap, con preferencia por el BCa o por el bootstrap studentizado.</li><li><b>Para probar que dos o más grupos vienen de la misma distribución</b>, la permutación da nivel exacto con cualquier estadístico; si basta el orden, los rangos del <a href="11-rangos-y-rachas.html">cap. 11</a> son permutaciones ya tabuladas.</li><li><b>Para cuantiles</b>, el intervalo de estadísticos de orden del <a href="10-estadisticos-de-orden-y-distribucion-empirica.html">cap. 10</a> tiene cobertura garantizada sin simular nada.</li></ul></div><figure class="fig fig-flujo" id="12-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 560" role="img" aria-label="Diagrama de decisión. ¿Es una prueba de que los grupos son iguales? Si las etiquetas son intercambiables bajo la hipótesis nula, permutación o rangos. Si no es una prueba: ¿hay un modelo creíble? Con modelo y pivote exacto, la fórmula exacta; con n grande y estimador regular, Wald, razón de verosimilitudes o score. Sin modelo: si los datos no son i.i.d., bootstrap por bloques; si el estadístico depende del borde de la distribución, bootstrap paramétrico o m de n; si no, bootstrap BCa. Al pie: para cuantiles, estadísticos de orden.">
+<defs><marker id="i12d10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="i12d10-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M380 10 L570 40 L380 70 L190 40 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="380.0" y="44.0" class="t t-s t-b" text-anchor="middle">¿Probar que los grupos son iguales?</text>
+<path d="M570.0 40.0 L620.0 40.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i12d10-good)"/>
+<text x="594.0" y="32.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="624.0" y="18.0" width="130.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="689.0" y="37.0" class="t t-s" text-anchor="middle">permutación</text>
+<text x="689.0" y="53.0" class="t t-s" text-anchor="middle">o rangos</text>
+<text x="689.0" y="82.0" class="t t-xs t-m" text-anchor="middle">(etiquetas</text>
+<text x="689.0" y="96.0" class="t t-xs t-m" text-anchor="middle">intercambiables)</text>
+<path d="M380.0 70.0 L380.0 106.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i12d10-warm)"/>
+<text x="388.0" y="92.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<path d="M380 108 L540 140 L380 172 L220 140 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="380.0" y="144.0" class="t t-s t-b" text-anchor="middle">¿Hay un modelo creíble?</text>
+<path d="M230.0 150.0 L180.0 196.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i12d10-good)"/>
+<text x="196.0" y="168.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">sí</text>
+<path d="M530.0 150.0 L580.0 196.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i12d10-warm)"/>
+<text x="566.0" y="168.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<path d="M180 200 L310 232 L180 264 L50 232 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="180.0" y="236.0" class="t t-s t-b" text-anchor="middle">¿Pivote exacto?</text>
+<path d="M120.0 256.0 L100.0 300.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i12d10-good)"/>
+<text x="104.0" y="280.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">sí</text>
+<rect x="20.0" y="304.0" width="150.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="95.0" y="323.0" class="t t-s" text-anchor="middle">fórmula exacta</text>
+<text x="95.0" y="339.0" class="t t-s" text-anchor="middle">(caps. 6 y 8)</text>
+<path d="M240.0 256.0 L260.0 300.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i12d10-warm)"/>
+<text x="256.0" y="280.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="190.0" y="304.0" width="170.0" height="70.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="275.0" y="324.0" class="t t-s" text-anchor="middle">n grande, regular:</text>
+<text x="275.0" y="343.0" class="t t-s" text-anchor="middle">Wald, razón de</text>
+<text x="275.0" y="362.0" class="t t-s" text-anchor="middle">verosimilitudes, score</text>
+<path d="M580 200 L700 232 L580 264 L460 232 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="580.0" y="236.0" class="t t-s t-b" text-anchor="middle">¿Datos i.i.d.?</text>
+<path d="M690.0 244.0 L720.0 296.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i12d10-warm)"/>
+<text x="712.0" y="266.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="650.0" y="300.0" width="104.0" height="46.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="702.0" y="319.0" class="t t-s" text-anchor="middle">bootstrap</text>
+<text x="702.0" y="335.0" class="t t-s" text-anchor="middle">por bloques</text>
+<path d="M560.0 262.0 L540.0 310.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i12d10-good)"/>
+<text x="544.0" y="290.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">sí</text>
+<path d="M520 314 L670 350 L520 386 L370 350 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="520.0" y="346.5" class="t t-s t-b" text-anchor="middle">¿Depende del borde</text>
+<text x="520.0" y="361.5" class="t t-s t-b" text-anchor="middle">(máximo, mínimo)?</text>
+<path d="M420.0 370.0 L380.0 420.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i12d10-warm)"/>
+<text x="392.0" y="394.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--warm)">sí</text>
+<rect x="260.0" y="424.0" width="200.0" height="46.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="360.0" y="443.0" class="t t-s" text-anchor="middle">bootstrap paramétrico</text>
+<text x="360.0" y="459.0" class="t t-s" text-anchor="middle">o m de n</text>
+<path d="M620.0 370.0 L650.0 420.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i12d10-good)"/>
+<text x="646.0" y="394.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">no</text>
+<rect x="560.0" y="424.0" width="180.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="650.0" y="443.0" class="t t-s" text-anchor="middle">bootstrap BCa</text>
+<text x="650.0" y="459.0" class="t t-s" text-anchor="middle">(o studentizado)</text>
+<rect x="20.0" y="494.0" width="720.0" height="40.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="380.0" y="518.0" class="t t-s" text-anchor="middle">Para cuantiles: intervalo con estadísticos de orden (cap. 10), con cobertura garantizada</text>
+</svg></div><figcaption><b>¿Fórmula, asintótico o remuestreo?</b> Un diagrama de decisión. ¿Es una prueba de que los grupos son iguales? Sí: ¿las etiquetas son intercambiables bajo <span class="math">H_0</span>? Entonces permutación (o rangos). No: ¿hay un modelo en el que se confía? Sí: ¿existe un pivote exacto? Entonces la fórmula exacta; si no, ¿<span class="math">n</span> grande y estimador regular? Entonces Wald, razón de verosimilitudes o <i>score</i>. Sin modelo: ¿los datos son i.i.d.? Si no, bootstrap por bloques. Si sí: ¿el estadístico depende del borde de la distribución (máximo, mínimo)? Entonces bootstrap paramétrico o <span class="math">m</span> de <span class="math">n</span>; si no, bootstrap BCa. Al pie, para cuantiles: estadísticos de orden.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Remuestreo en el software y en el aprendizaje automático.</b> SciPy incluye <code>scipy.stats.bootstrap</code> desde la versión 1.7 (2021), con los métodos <code>percentile</code>, <code>basic</code> y <code>BCa</code>, y <code>scipy.stats.permutation_test</code> desde la 1.8; en R, el paquete <i>boot</i> de Angelo Canty y Brian Ripley acompaña el libro de Davison y Hinkley (1997), y en webR corre en el navegador. En aprendizaje automático, el <i>bagging</i> de Leo Breiman (1996) promedia modelos entrenados en muestras bootstrap, y los bosques aleatorios evalúan cada árbol con el <span class="math">36{,}8\,\%</span> de los datos que su muestra no incluyó, el error fuera de la bolsa (<i>out-of-bag</i>). Las métricas de un clasificador, como la exactitud o el área bajo la curva ROC (<i>receiver operating characteristic</i>, característica operativa del receptor), se informan con intervalos bootstrap sobre el conjunto de prueba, y la validación cruzada de <a href="https://aaramirez.github.io/aprendizaje-estadistico/04-validacion.html" target="_blank" rel="noopener">Aprendizaje estadístico</a> es la otra gran técnica de remuestreo. En las pruebas A/B, las permutaciones sirven para métricas sin fórmula sencilla, y en los ensayos clínicos aleatorizados, la prueba de aleatorización es la que justifica el diseño.</p></div><div class="prose"><p>Con esto termina el curso. Empezó describiendo 40 duraciones y preguntándose qué dicen sobre millones de baterías; construyó la muestra aleatoria, los estimadores y su precisión, los intervalos y las pruebas con sus garantías demostradas, las pruebas que no suponen una distribución y, por último, el remuestreo, que reemplaza la cuenta por la simulación. Lo que sigue abre en varias direcciones:</p><ul><li><a href="https://aaramirez.github.io/mate-modelos-lineales/temario.html" target="_blank" rel="noopener">Modelos lineales</a>: la regresión y el modelo del análisis de varianza (ANOVA, <i>analysis of variance</i>), donde la vida de una batería depende de la temperatura y del proveedor.</li><li><a href="https://aaramirez.github.io/mate-muestreo/temario.html" target="_blank" rel="noopener">Muestreo y control de calidad</a>: los planes de inspección por atributos y las poblaciones finitas, donde la muestra se saca sin reemplazo de un lote.</li><li><a href="https://aaramirez.github.io/mate-series-de-tiempo/temario.html" target="_blank" rel="noopener">Series de tiempo</a>: las fallas día a día como datos dependientes, con el bootstrap por bloques.</li><li><a href="https://aaramirez.github.io/mate-estadistica-bayesiana/temario.html" target="_blank" rel="noopener">Estadística bayesiana</a>: el parámetro como variable aleatoria, la distribución a priori y los intervalos de credibilidad.</li><li><a href="https://aaramirez.github.io/mate-simulacion/temario.html" target="_blank" rel="noopener">Simulación</a>: cómo se generan las variables aleatorias y cómo se controla el error de Monte Carlo que este capítulo usó.</li></ul></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="inf12-ejr-ausente"><p class="enunciado-t"><b>Ejercicio 12.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En una muestra bootstrap de las 40 baterías, ¿cuál es la probabilidad de que no aparezca la de 3712 h? ¿Cuántas baterías distintas tiene, en promedio, una muestra bootstrap?</p></div><details class="pista"><summary>Pista</summary><p>Usa la <a class="ref" href="#inf12-presencia">Proposición 12.6</a> y la linealidad de la esperanza con un indicador por batería.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(1-\frac1{40})^{40}=0{,}3632</span>. El número de distintas es <span class="math">\sum_i\mathbf 1\{N_i&gt;0\}</span>, con esperanza <span class="math">40\cdot0{,}6368=25{,}5</span>.</p></details><div class="ejercicio" id="inf12-ejr-basico"><p class="enunciado-t"><b>Ejercicio 12.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con la mediana observada 1107 y los cuantiles <span class="math">\hat q_{0{,}025}=680</span> y <span class="math">\hat q_{0{,}975}=1325{,}5</span> de las réplicas, calcula el intervalo básico.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">(2\hat\theta-\hat q_{0{,}975},\ 2\hat\theta-\hat q_{0{,}025})</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(2214-1325{,}5;\ 2214-680)=(888{,}5;\ 1534)</span>, el que da SciPy.</p></details><div class="ejercicio" id="inf12-ejr-te"><p class="enunciado-t"><b>Ejercicio 12.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>La señora de Fisher recibe 8 tazas, 4 con la leche primero y 4 con el té primero, y debe elegir las 4 de leche primero. Si acierta las 4, ¿cuál es el valor p de la prueba de permutación? ¿Y si acierta 3?</p></div><details class="pista"><summary>Pista</summary><p>Bajo <span class="math">H_0</span> elige 4 tazas al azar entre <span class="math">\binom84</span> repartos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\binom84=70</span>, y un solo reparto acierta las 4: <span class="math">p=1/70=0{,}0143</span>. Acertar 3 o más: <span class="math">1+\binom43\binom41=17</span> repartos, <span class="math">p=17/70=0{,}243</span>, que no es evidencia.</p></details><div class="ejercicio" id="inf12-ejr-distintas"><p class="enunciado-t"><b>Ejercicio 12.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que hay <span class="math">\binom{2n-1}n</span> muestras bootstrap distintas sin importar el orden, y calcúlalo para <span class="math">n=3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Una muestra sin orden es un vector <span class="math">(N_1,\dots,N_n)</span> de enteros <span class="math">\ge0</span> que suman <span class="math">n</span>: estrellas y barras.</p></details><details class="solucion"><summary>Solución</summary><p>Los vectores <span class="math">(N_1,\dots,N_n)</span> con suma <span class="math">n</span> corresponden a colocar <span class="math">n</span> estrellas y <span class="math">n-1</span> barras en una fila de <span class="math">2n-1</span> lugares: <span class="math">\binom{2n-1}n</span>. Con <span class="math">n=3</span>, <span class="math">\binom53=10</span>.</p></details><div class="ejercicio" id="inf12-ejr-varianza"><p class="enunciado-t"><b>Ejercicio 12.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2</span>. Demuestra que <span class="math">E^*(\hat\sigma^{2*})=\frac{n-1}n\hat\sigma^2</span>, de modo que el sesgo bootstrap ideal es <span class="math">-\hat\sigma^2/n</span>. Compáralo con el sesgo verdadero <span class="math">-\sigma^2/n</span>.</p></div><details class="pista"><summary>Pista</summary><p>En el mundo bootstrap, <span class="math">\hat\sigma^{2*}</span> es el estimador con <span class="math">n</span> de una muestra i.i.d. de una población con varianza <span class="math">\hat\sigma^2</span>; aplica el cálculo de <span class="math">E\,S^2</span> del <a href="02-muestra-y-distribuciones-muestrales.html">cap. 2</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Como en el cap. 2, <span class="math">E\bigl(\frac1n\sum(X_i-\bar X)^2\bigr)=\frac{n-1}n\sigma^2</span> para cualquier población con varianza <span class="math">\sigma^2</span>; con la población <span class="math">\hat F_n</span>, de varianza <span class="math">\hat\sigma^2</span>, sale <span class="math">E^*(\hat\sigma^{2*})=\frac{n-1}n\hat\sigma^2</span>. El sesgo bootstrap es <span class="math">-\hat\sigma^2/n</span>, la estimación por sustitución del sesgo verdadero <span class="math">-\sigma^2/n</span>, y corregirlo da <span class="math">\frac{n+1}n\hat\sigma^2</span>, cerca pero no igual a <span class="math">S^2</span>.</p></details><div class="ejercicio" id="inf12-ejr-simetrica"><p class="enunciado-t"><b>Ejercicio 12.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si los dos grupos tienen el mismo tamaño, <span class="math">m=n</span>, la distribución de permutación de la diferencia de medias es simétrica alrededor de 0, y que entonces las dos convenciones del valor p bilateral coinciden.</p></div><details class="pista"><summary>Pista</summary><p>Intercambiar los dos grupos es una biyección entre repartos.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">m=n</span>, a cada reparto le corresponde el que intercambia los grupos, y ese cambia <span class="math">D^*</span> por <span class="math">-D^*</span>; es una biyección, así que <span class="math">D^*</span> y <span class="math">-D^*</span> tienen la misma distribución. Entonces <span class="math">P(D^*\ge d)=P(D^*\le-d)</span>, y <span class="math">P(|D^*|\ge d)=2P(D^*\ge d)</span> para <span class="math">d&gt;0</span>. Con 12 y 10 baterías no hay tal biyección, y por eso <span class="math">0{,}0517\ne0{,}0573</span>.</p></details><div class="ejercicio" id="inf12-ejr-montecarlo"><p class="enunciado-t"><b>Ejercicio 12.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Supón que los valores <span class="math">T(Z),T(\pi_1Z),\dots,T(\pi_BZ)</span> son distintos con probabilidad 1. Demuestra que bajo <span class="math">H_0</span>, <span class="math">P(\hat p\le\alpha)=\lfloor\alpha(B+1)\rfloor/(B+1)</span>, y deduce por qué conviene <span class="math">B=9999</span> y no <span class="math">B=10\,000</span>.</p></div><details class="pista"><summary>Pista</summary><p>Sin empates, el puesto de <span class="math">T(Z)</span> entre los <span class="math">B+1</span> valores intercambiables es uniforme en <span class="math">\{1,\dots,B+1\}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\hat p=k/(B+1)</span> si <span class="math">T(Z)</span> ocupa el puesto <span class="math">k</span> desde arriba, y el puesto es uniforme, luego <span class="math">P(\hat p\le\alpha)=P(k\le\alpha(B+1))=\lfloor\alpha(B+1)\rfloor/(B+1)</span>. Con <span class="math">B=9999</span> y <span class="math">\alpha=0{,}05</span> da exactamente <span class="math">500/10\,000=0{,}05</span>; con <span class="math">B=10\,000</span>, <span class="math">500/10\,001</span>, un poco menos: la prueba es levemente conservadora.</p></details><div class="ejercicio" id="inf12-ejr-maximo"><p class="enunciado-t"><b>Ejercicio 12.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En el bootstrap del máximo, demuestra que <span class="math">P^*\bigl(X^*_{(n)}=X_{(n-j)}\bigr)=\bigl(\frac{n-j}n\bigr)^n-\bigl(\frac{n-j-1}n\bigr)^n</span> para <span class="math">j=0,\dots,n-1</span> (sin empates en los datos) y que tiende a <span class="math">e^{-j}(1-e^{-1})</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">X^*_{(n)}\le X_{(k)}</span> si las <span class="math">n</span> extracciones caen entre los <span class="math">k</span> datos más chicos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P^*(X^*_{(n)}\le X_{(k)})=(k/n)^n</span>. Restando los casos <span class="math">k=n-j</span> y <span class="math">k=n-j-1</span> sale la fórmula, y <span class="math">(1-\frac jn)^n\to e^{-j}</span>, luego el límite es <span class="math">e^{-j}-e^{-(j+1)}=e^{-j}(1-e^{-1})</span>: con <span class="math">n=40</span>, <span class="math">0{,}637</span>, <span class="math">0{,}235</span> y <span class="math">0{,}084</span> para <span class="math">j=0,1,2</span> (los límites son <span class="math">0{,}632</span>, <span class="math">0{,}233</span> y <span class="math">0{,}086</span>). Es una geométrica sobre los saltos entre los datos mayores, no la exponencial continua.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Bootstrap, permutación o fórmula?</h3></div><div class="code-copia"><pre><code>Dame seis problemas de inferencia (un error estándar de una mediana, comparar dos grupos chicos, un intervalo para el máximo, una serie de ventas diarias, la exactitud de un clasificador, una proporción con $n=1000$) sin decirme el método. Para cada uno diré si usaría una fórmula exacta, una aproximación asintótica, una permutación o un bootstrap, y qué variante. Corrígeme y explícame qué fallaría con mi elección.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que la prueba de permutación tiene nivel exacto. Revisa que use la invariancia de la distribución bajo el grupo y no la independencia, que el conteo dentro de la órbita esté bien hecho con empates y que el promedio final sea correcto. Señala el primer paso que falla sin darme la demostración completa.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cuando la distribución de un estadístico no tiene fórmula, la computadora la fabrica con los datos. Si bajo <span class="math">H_0</span> las etiquetas son intercambiables, barajarlas genera la distribución nula exacta de cualquier estadístico, y el valor p de permutación, también el de Monte Carlo con el <span class="math">+1</span>, tiene nivel exacto. Si se quiere un error estándar o un intervalo, el bootstrap pone la distribución empírica en lugar de la población y remuestrea con reemplazo: reproduce el error estándar de la media, da uno para la mediana sin suponer un modelo, y sus intervalos percentil, básico y BCa son aproximados, con el BCa más preciso cuando hay asimetría. Falla cuando el estadístico depende del borde de la distribución o cuando los datos son dependientes. <b>La muestra es la mejor imagen que se tiene de la población: remuestrearla imita sacar muestras nuevas.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué condición garantiza que una prueba de permutación tenga nivel exacto?</summary><p>Que bajo <span class="math">H_0</span> la distribución de los datos sea invariante bajo el grupo de permutaciones que se usa (intercambiabilidad).</p></details><details><summary>¿Por qué se suma 1 en el numerador y en el denominador del valor p de Monte Carlo?</summary><p>Porque los datos observados cuentan como una permutación más; así el valor p nunca es 0 y la prueba es exacta.</p></details><details><summary>¿Qué probabilidad tiene un dato fijo de quedar fuera de una muestra bootstrap de tamaño <span class="math">n</span> grande?</summary><p><span class="math">(1-1/n)^n\to e^{-1}\approx0{,}368</span>.</p></details><details><summary>¿Cuál es el error estándar bootstrap ideal de la media?</summary><p><span class="math">\hat\sigma/\sqrt n</span>, con <span class="math">\hat\sigma</span> la desviación con divisor <span class="math">n</span>.</p></details><details><summary>¿En qué se diferencian el intervalo percentil y el básico?</summary><p>El percentil toma los cuantiles de las réplicas; el básico los refleja alrededor de <span class="math">\hat\theta</span>, <span class="math">(2\hat\theta-\hat q_{1-\alpha/2},\ 2\hat\theta-\hat q_{\alpha/2})</span>.</p></details><details><summary>¿Qué corrigen <span class="math">z_0</span> y <span class="math">a</span> en el BCa?</summary><p>El sesgo de la distribución de las réplicas y el cambio de la desviación con el parámetro.</p></details><details><summary>¿Por qué falla el bootstrap del máximo de una uniforme?</summary><p>Porque la réplica repite el máximo observado con probabilidad cercana a <span class="math">0{,}632</span>, y la distribución verdadera es continua.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el bootstrap studentizado (bootstrap-<span class="math">t</span>) y por qué también es exacto de segundo orden?<small>Pista: busca «bootstrap-t interval second order accuracy Hall».</small></li><li>¿Qué es el bootstrap bayesiano de Rubin y en qué se diferencia del de Efron?<small>Pista: busca «Bayesian bootstrap Rubin 1981 Dirichlet weights».</small></li><li>¿Cómo se elige el largo de los bloques en el bootstrap por bloques?<small>Pista: busca «optimal block length moving block bootstrap Politis White».</small></li><li>¿Qué es el <i>wild bootstrap</i> y para qué sirve en la regresión con varianzas desiguales?<small>Pista: busca «wild bootstrap heteroskedasticity regression».</small></li><li>¿Cómo se controla la tasa de falsos descubrimientos con muchas pruebas de permutación a la vez?<small>Pista: busca «Westfall Young permutation multiple testing».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Bootstrapping_%28statistics%29" target="_blank" rel="noopener">Bootstrapping (statistics) <small>historia, variantes y casos de fracaso del bootstrap, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Permutation_test" target="_blank" rel="noopener">Permutation test <small>las pruebas de permutación y de aleatorización, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html" target="_blank" rel="noopener">scipy.stats.bootstrap <small>documentación de SciPy con los métodos percentil, básico y BCa, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html" target="_blank" rel="noopener">scipy.stats.permutation_test <small>documentación de SciPy de la prueba de permutación, en inglés</small></a><a class="vid" href="https://cran.r-project.org/package=boot" target="_blank" rel="noopener">El paquete boot <small>funciones de Davison y Hinkley para R, en el archivo de paquetes de R, en inglés</small></a><a class="vid" href="https://webr.r-wasm.org/latest/" target="_blank" rel="noopener">webR <small>R en el navegador, sin instalar nada</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const coma=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const ALL=[3540,153,1281,996,5405,292,268,527,2418,2909,211,398,362,7,8,337,1034,1191,1030,244,70,222];
+  const N=22,m=12;let semilla=2026,rng,vals=[],lab=null;
+  const med=a=>{const s=a.slice().sort((x,y)=>x-y),k=s.length;return k%2?s[(k-1)/2]:(s[k/2-1]+s[k/2])/2;};
+  function T(idx){const A=[],B=[];for(let i=0;i<N;i++)(idx[i]<m?A:B).push(ALL[i]);const e=$('#i12b-est').value;
+    if(e==='media')return A.reduce((s,v)=>s+v,0)/m-B.reduce((s,v)=>s+v,0)/(N-m);
+    if(e==='mediana')return med(A)-med(B);let u=0;A.forEach(a=>B.forEach(b=>{u+=a>b?1:0;}));return u;}
+  const ident=[...Array(N).keys()];
+  const centro=()=>$('#i12b-est').value==='u'?60:0;
+  function reiniciar(){rng=mulberry32(semilla);vals=[];lab=null;leer();}
+  function barajar(){const p=ident.slice();for(let i=N-1;i>0;i--){const j=Math.floor(rng()*(i+1));[p[i],p[j]]=[p[j],p[i]];}lab=p;vals.push(T(p));}
+  const dibujar=canvasWidget($('#i12b-cv'),w=>w<520?0.95:0.6,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const L=36,R=w-12,lo=Math.log10(5),hi=Math.log10(8000),X=v=>L+(Math.log10(v)-lo)/(hi-lo)*(R-L),y1=h*0.16;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,y1);ctx.lineTo(R,y1);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';[10,100,1000].forEach(t=>ctx.fillText(t+' h',X(t),y1+4));
+    const l=lab||ident;ALL.forEach((v,i)=>{ctx.beginPath();ctx.arc(X(v),y1-8-(i%2)*7,5,0,7);ctx.fillStyle=l[i]<m?tok('--accent'):tok('--warm');ctx.fill();});
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText(lab?'último reparto al azar':'reparto observado',L,12);
+    const obs=T(ident),c=centro(),e=$('#i12b-est').value;
+    let x0,x1;if(e==='u'){x0=0;x1=120;}else if(e==='media'){x0=-2000;x1=2000;}else{x0=-1500;x1=1500;}
+    const nb=e==='u'?60:60,bw=(x1-x0)/nb,cnt=new Array(nb).fill(0);vals.forEach(v=>{const b=Math.floor((v-x0)/bw);if(b>=0&&b<nb)cnt[b]++;});
+    let mx=1;cnt.forEach(v=>mx=Math.max(mx,v));
+    const top=h*0.3,yb=h*0.88,Xh=v=>L+(v-x0)/(x1-x0)*(R-L);
+    ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(L,yb);ctx.lineTo(R,yb);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    const st=e==='u'?20:500;for(let t=Math.ceil(x0/st)*st;t<=x1;t+=st)ctx.fillText(coma(t,0),Xh(t),yb+4);
+    const d=Math.abs(obs-c);
+    cnt.forEach((k,b)=>{if(!k)return;const a=x0+b*bw,mid=a+bw/2,hh=k/mx*(yb-top);const cola=$('#i12b-conv').value==='abs'?Math.abs(mid-c)>=d:(mid>=c+d||mid<=c-d);
+      ctx.fillStyle=cola?tok('--warm'):tok('--accent');ctx.globalAlpha=0.6;ctx.fillRect(Xh(a)+0.5,yb-hh,Math.max(1,Xh(a+bw)-Xh(a)-1),hh);});
+    ctx.globalAlpha=1;ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(Xh(obs),top-8);ctx.lineTo(Xh(obs),yb);ctx.stroke();
+    ctx.fillStyle=tok('--ink');ctx.font='600 11px '+tok('--f-body');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('observado '+coma(obs,e==='u'?0:1),Xh(obs)-4,top);
+  });
+  function leer(){
+    const obs=T(ident),B=vals.length,c=centro(),e=$('#i12b-est').value;
+    let ge=0,le=0,ab=0;vals.forEach(v=>{if(v>=obs-1e-9)ge++;if(v<=obs+1e-9)le++;if(Math.abs(v-c)>=Math.abs(obs-c)-1e-9)ab++;});
+    let h='<span class="big">Semilla '+semilla+' · '+B.toLocaleString('es')+' repartos · observado '+coma(obs,e==='u'?0:2)+'</span>';
+    if(B){const pge=(ge+1)/(B+1),ple=(le+1)/(B+1),p=$('#i12b-conv').value==='doble'?Math.min(1,2*Math.min(pge,ple)):(ab+1)/(B+1),err=Math.sqrt(p*(1-p)/B);
+      h+='<span>Repartos con valor ≥ observado: '+ge+'. Valor p con el +1: '+coma(p,4)+' ± '+coma(2*err,4)+' (dos errores de Monte Carlo).</span>';
+      if(e==='media')h+='<span>Exacto, con los 646 646 repartos: '+($('#i12b-conv').value==='doble'?'0,0517':'0,0573')+'. Welch daba 0,0524.</span>';
+      if(e==='u')h+='<span>Con U la prueba de permutación es Mann-Whitney: el exacto es 0,0804.</span>';
+      h+=B<1000?'<span>Con pocos repartos el valor p salta mucho: baraja mil veces.</span>':(B<9000?'<span>El error de Monte Carlo baja como 1/√B: para fijar la segunda cifra hacen falta unos 10 000 repartos. Sigue barajando.</span>':'<span class="ok">Con '+B.toLocaleString('es')+' repartos el error de Monte Carlo ya es menor que media centésima.</span>');}
+    else h+='<span>Pulsa «Barajar una vez» para ver un reparto de las etiquetas.</span>';
+    $('#i12b-out').innerHTML=h;dibujar();
+  }
+  $('#i12b-uno').addEventListener('click',()=>{barajar();leer();});
+  $('#i12b-mil').addEventListener('click',()=>{for(let i=0;i<1000;i++)barajar();leer();});
+  $('#i12b-sem').addEventListener('click',()=>{semilla=(Math.imul(semilla,1103515245)+12345>>>0)%100000;reiniciar();});
+  $('#i12b-reset').addEventListener('click',()=>{semilla=2026;reiniciar();});
+  $('#i12b-est').addEventListener('change',()=>{vals=[];rng=mulberry32(semilla);lab=null;leer();});
+  $('#i12b-conv').addEventListener('change',leer);
+  reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const coma=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const DATA=[179,1519,515,824,1173,1282,1542,22,1094,761,2027,3338,1647,538,201,659,333,1120,436,1261,3712,569,1058,67,1543,1440,971,2280,479,3131,1190,1120,701,1369,429,2247,3201,193,2837,246];
+  const n=40,OBS=1107,MAXB=9999;
+  let semilla=2026,rng,meds=[],cuenta=null,anim=0;
+  const mediana=a=>{const s=a.slice().sort((x,y)=>x-y);return (s[19]+s[20])/2;};
+  function reiniciar(){cancelAnimationFrame(anim);anim=0;rng=mulberry32(semilla);meds=[];cuenta=null;leer();}
+  function replica(guardar){const c=new Array(n).fill(0),x=new Array(n);for(let i=0;i<n;i++){const j=Math.floor(rng()*n);c[j]++;x[i]=DATA[j];}meds.push(mediana(x));if(guardar)cuenta=c;}
+  const q=(s,u)=>{const p=u*(s.length-1),i=Math.floor(p),f=p-i;return i+1<s.length?s[i]*(1-f)+s[i+1]*f:s[i];};
+  const dibujar=canvasWidget($('#i12a-cv'),w=>w<520?0.95:0.6,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const L=36,R=w-12,X0=0,X1=3800,X=v=>L+(v-X0)/(X1-X0)*(R-L);
+    const y1=h*0.2;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,y1);ctx.lineTo(R,y1);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let t=0;t<=3500;t+=500)ctx.fillText(String(t),X(t),y1+4);
+    DATA.forEach((v,i)=>{const c=cuenta?cuenta[i]:0;ctx.beginPath();ctx.arc(X(v),y1-8,c?5:3.5,0,7);ctx.fillStyle=c?tok('--accent'):tok('--line');ctx.fill();
+      if(c>1){ctx.fillStyle=tok('--ink');ctx.font='600 10px '+tok('--f-mono');ctx.textBaseline='bottom';ctx.fillText('×'+c,X(v),y1-14-(i%2)*10);}});
+    if(cuenta&&meds.length){const m=meds[meds.length-1];ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(m),y1-38);ctx.lineTo(X(m),y1);ctx.stroke();}
+    // histograma
+    const H0=500,H1=1800,Xh=v=>L+(v-H0)/(H1-H0)*(R-L),yb=h*0.86,top=h*0.36;
+    ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(L,yb);ctx.lineTo(R,yb);ctx.stroke();
+    ctx.fillStyle=tok('--muted');ctx.font='10px '+tok('--f-mono');ctx.textBaseline='top';
+    for(let t=600;t<=1800;t+=200)ctx.fillText(String(t),Xh(t),yb+4);
+    if(meds.length){const m={};meds.forEach(v=>m[v]=(m[v]||0)+1);let mx=0;Object.values(m).forEach(c=>mx=Math.max(mx,c));
+      ctx.fillStyle=tok('--accent');Object.keys(m).forEach(k=>{const v=+k;if(v<H0||v>H1)return;const hh=m[k]/mx*(yb-top);ctx.fillRect(Xh(v)-1.5,yb-hh,3,hh);});
+      if(meds.length>=40){const s=meds.slice().sort((a,b)=>a-b),lo=q(s,0.025),hi=q(s,0.975);ctx.fillStyle=tok('--good');ctx.globalAlpha=0.85;ctx.fillRect(Xh(lo),yb+18,Xh(hi)-Xh(lo),6);ctx.globalAlpha=1;}}
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(Xh(OBS),top-6);ctx.lineTo(Xh(OBS),yb);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--warm');ctx.font='600 11px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('1107',Xh(OBS)+4,top);
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-body');ctx.fillText('medianas bootstrap',L,top-12);ctx.fillText('las 40 baterías (horas)',L,12);
+  });
+  function leer(){
+    const B=meds.length;let h='<span class="big">Semilla '+semilla+' · '+B.toLocaleString('es')+' réplicas</span>';
+    if(cuenta){const dist=cuenta.filter(c=>c>0).length;h+='<span>Última réplica: '+dist+' baterías distintas de 40 (se esperan 25,5), mediana '+coma(meds[B-1],1)+' h.</span>';}
+    if(B>=2){const mu=meds.reduce((s,v)=>s+v,0)/B,se=Math.sqrt(meds.reduce((s,v)=>s+(v-mu)**2,0)/(B-1)),s=meds.slice().sort((a,b)=>a-b),dv=new Set(meds).size;
+      h+='<span>Error estándar bootstrap '+coma(se,2)+' h · sesgo '+coma(mu-OBS,1)+' h · '+dv+' valores distintos de la mediana.</span>';
+      if(B>=40)h+='<span>Intervalo percentil 95 %: ('+coma(q(s,0.025),1)+'; '+coma(q(s,0.975),1)+'). SciPy, con su propio generador y 9999 réplicas: (680; 1325,5), error estándar 162,79.</span>';}
+    else h+='<span>Pulsa «Una réplica» para sacar la primera muestra bootstrap.</span>';
+    if(B>=MAXB)h+='<span class="ok">Listo: 9999 réplicas. Cambia la semilla y mira cuánto se mueven el error estándar y el intervalo: es el error de Monte Carlo.</span>';
+    $('#i12a-out').innerHTML=h;dibujar();
+  }
+  function paso(){for(let i=0;i<400&&meds.length<MAXB;i++)replica(i===0);leer();if(meds.length<MAXB)anim=requestAnimationFrame(paso);else anim=0;}
+  $('#i12a-uno').addEventListener('click',()=>{if(meds.length<MAXB){replica(true);leer();}});
+  $('#i12a-cien').addEventListener('click',()=>{for(let i=0;i<100&&meds.length<MAXB;i++)replica(i===99);leer();});
+  $('#i12a-todo').addEventListener('click',()=>{if(!anim)anim=requestAnimationFrame(paso);});
+  $('#i12a-sem').addEventListener('click',()=>{semilla=(Math.imul(semilla,1103515245)+12345>>>0)%100000;reiniciar();});
+  $('#i12a-reset').addEventListener('click',()=>{semilla=2026;reiniciar();});
+  reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const coma=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const Phi=x=>{const t=1/(1+0.2316419*Math.abs(x)),y=t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));const q=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*y;return x>=0?1-q:q;};
+  function Pinv(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155211781],c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416];
+    const pl=0.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+    if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+    q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+  const n=40,B=2000,MU=1200;let semilla=2026,act=null,cob=null,anim=0;
+  const sig=()=>+$('#i12d-s').value;
+  function muestra(rng,s){const m=Math.log(MU)-s*s/2,x=[];for(let i=0;i<n;i+=2){const u1=1-rng(),u2=rng(),R=Math.sqrt(-2*Math.log(u1));x.push(Math.exp(m+s*R*Math.cos(2*Math.PI*u2)));if(i+1<n)x.push(Math.exp(m+s*R*Math.sin(2*Math.PI*u2)));}return x;}
+  const q=(s,u)=>{const p=Math.min(Math.max(u,0),1)*(s.length-1),i=Math.floor(p),f=p-i;return i+1<s.length?s[i]*(1-f)+s[i+1]*f:s[i];};
+  function intervalos(x,rng,Bn){
+    const t=x.reduce((a,v)=>a+v,0)/n,r=new Float64Array(Bn);
+    for(let b=0;b<Bn;b++){let s=0;for(let i=0;i<n;i++)s+=x[Math.floor(rng()*n)];r[b]=s/n;}
+    const s=Array.from(r).sort((a,b)=>a-b);let menos=0;for(const v of s){if(v<t)menos++;else break;}
+    const z0=Pinv(Math.min(Math.max(menos/Bn,1e-4),1-1e-4));
+    const tot=x.reduce((a,v)=>a+v,0),jk=x.map(v=>(tot-v)/(n-1)),jm=jk.reduce((a,v)=>a+v,0)/n;let s2=0,s3=0;jk.forEach(v=>{const d=jm-v;s2+=d*d;s3+=d*d*d;});const a=s3/(6*Math.pow(s2,1.5));
+    const adj=al=>{const z=Pinv(al);return Phi(z0+(z0+z)/(1-a*(z0+z)));};
+    return {t,s,z0,a,per:[q(s,0.025),q(s,0.975)],bas:[2*t-q(s,0.975),2*t-q(s,0.025)],bca:[q(s,adj(0.025)),q(s,adj(0.975))]};
+  }
+  function calcular(){const rng=mulberry32(semilla),x=muestra(rng,sig());act=intervalos(x,rng,B);}
+  const dibujar=canvasWidget($('#i12d-cv'),w=>w<520?0.9:0.55,(ctx,w,h)=>{
+    if(!act)return;ctx.clearRect(0,0,w,h);const L=36,R=w-12,s=act.s,lo=Math.min(s[0],act.bas[0],act.bca[0],MU)*0.97,hi=Math.max(s[B-1],act.bas[1],act.bca[1],MU)*1.03;
+    const X=v=>L+(v-lo)/(hi-lo)*(R-L),yb=h*0.58,top=h*0.06,nb=50,bw=(hi-lo)/nb,cnt=new Array(nb).fill(0);s.forEach(v=>{const b=Math.min(nb-1,Math.floor((v-lo)/bw));cnt[b]++;});
+    let mx=1;cnt.forEach(c=>mx=Math.max(mx,c));ctx.fillStyle=tok('--accent');ctx.globalAlpha=0.35;
+    cnt.forEach((c,b)=>{const hh=c/mx*(yb-top);ctx.fillRect(X(lo+b*bw)+0.5,yb-hh,Math.max(1,X(lo+(b+1)*bw)-X(lo+b*bw)-1),hh);});ctx.globalAlpha=1;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,yb);ctx.lineTo(R,yb);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    const st=(hi-lo)>1200?400:((hi-lo)>500?200:100);for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)ctx.fillText(String(v),X(v),yb+4);
+    const filas=[['percentil',act.per,'--accent'],['básico',act.bas,'--muted'],['BCa',act.bca,'--warm']];
+    filas.forEach((f,i)=>{const y=yb+30+i*(h-yb-40)/3;ctx.strokeStyle=tok(f[2]);ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(X(f[1][0]),y);ctx.lineTo(X(f[1][1]),y);ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='11px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(f[0],2,y-10);});
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.setLineDash([5,3]);ctx.beginPath();ctx.moveTo(X(MU),top);ctx.lineTo(X(MU),h-4);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(X(act.t),top);ctx.lineTo(X(act.t),yb);ctx.stroke();
+  });
+  function leer(){
+    const s=sig();$('#i12d-s-o').textContent=coma(s,1);const e2=Math.exp(s*s),g=(e2+2)*Math.sqrt(e2-1);
+    let h='<span class="big">Semilla '+semilla+' · lognormal con σ = '+coma(s,1)+' (asimetría '+coma(g,2)+') · media muestral '+coma(act.t,1)+'</span>';
+    h+='<span>Percentil ('+coma(act.per[0],1)+'; '+coma(act.per[1],1)+') · básico ('+coma(act.bas[0],1)+'; '+coma(act.bas[1],1)+') · BCa ('+coma(act.bca[0],1)+'; '+coma(act.bca[1],1)+')</span>';
+    h+='<span>Sesgo estimado z₀ = '+coma(act.z0,3)+' · aceleración a = '+coma(act.a,4)+'</span>';
+    if(cob){const k=cob.k;h+='<span>Cobertura en '+k+' muestras: percentil '+coma(cob.c[0]/Math.max(k,1),3)+' · básico '+coma(cob.c[1]/Math.max(k,1),3)+' · BCa '+coma(cob.c[2]/Math.max(k,1),3)+' (nominal 0,950)</span>';
+      if(k>=300){const best=['percentil','básico','BCa'][cob.c.map(v=>Math.abs(v/k-0.95)).reduce((bi,v,i,a)=>v<a[bi]?i:bi,0)];h+='<span class="ok">El más cercano al 95 % con esta asimetría: '+best+'. Con colas largas los tres quedan por debajo: n = 40 no ve la cola.</span>';}}
+    else h+='<span>Pulsa «Medir la cobertura» para repetir el experimento con 300 muestras nuevas (1000 réplicas cada una).</span>';
+    $('#i12d-out').innerHTML=h;dibujar();
+  }
+  function medir(){cancelAnimationFrame(anim);const rng=mulberry32(semilla+7);cob={k:0,c:[0,0,0]};
+    const paso=()=>{for(let i=0;i<8&&cob.k<300;i++){const x=muestra(rng,sig()),I=intervalos(x,rng,1000);[I.per,I.bas,I.bca].forEach((iv,j)=>{if(iv[0]<=MU&&MU<=iv[1])cob.c[j]++;});cob.k++;}
+      leer();if(cob.k<300)anim=requestAnimationFrame(paso);else anim=0;};anim=requestAnimationFrame(paso);}
+  const todo=()=>{cancelAnimationFrame(anim);anim=0;cob=null;calcular();leer();};
+  $('#i12d-s').addEventListener('input',todo);
+  $('#i12d-cob').addEventListener('click',medir);
+  $('#i12d-sem').addEventListener('click',()=>{semilla=(Math.imul(semilla,1103515245)+12345>>>0)%100000;todo();});
+  $('#i12d-reset').addEventListener('click',()=>{semilla=2026;todo();});
+  todo();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const coma=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const B=4000,BW=0.2,X1=6;let semilla=2026,res=null;
+  function simular(){
+    const n=+$('#i12c-n').value,rng=mulberry32(semilla),x=[];for(let i=0;i<n;i++)x.push(rng());
+    let mx=0;x.forEach(v=>mx=Math.max(mx,v));const par=$('#i12c-tipo').value==='par',r=new Float64Array(B);let ig=0;
+    for(let b=0;b<B;b++){let m=0;for(let i=0;i<n;i++){const v=par?rng()*mx:x[Math.floor(rng()*n)];if(v>m)m=v;}if(m===mx)ig++;r[b]=n*(mx-m)/mx;}
+    res={n,r,ig,mx,par};
+  }
+  const dibujar=canvasWidget($('#i12c-cv'),w=>w<520?0.75:0.48,(ctx,w,h)=>{
+    if(!res)return;const nb=Math.round(X1/BW),cnt=new Array(nb).fill(0);let cero=0;
+    res.r.forEach(v=>{if(v===0)cero++;const b=Math.floor(v/BW);if(b>=0&&b<nb)cnt[b]++;});
+    const dens=cnt.map(c=>c/(B*BW));let ym=1.2;dens.forEach(v=>ym=Math.max(ym,v));ym=Math.min(ym*1.08,3.6);
+    const F=frame(ctx,w,h,{x0:0,x1:X1,y0:0,y1:ym,sx:1,sy:ym>2?0.5:0.2,etiqueta:v=>coma(v,Math.abs(v-Math.round(v))<1e-9?0:1)});
+    F.clip();
+    for(let b=0;b<nb;b++){if(!cnt[b])continue;const hh=dens[b];
+      if(b===0&&cero){const hc=cero/(B*BW);ctx.fillStyle=tok('--warm');ctx.globalAlpha=0.7;ctx.fillRect(F.X(0)+0.5,F.Y(hc),F.X(BW)-F.X(0)-1,F.Y(0)-F.Y(hc));
+        ctx.fillStyle=tok('--accent');ctx.globalAlpha=0.55;ctx.fillRect(F.X(0)+0.5,F.Y(hh),F.X(BW)-F.X(0)-1,F.Y(hc)-F.Y(hh));continue;}
+      ctx.fillStyle=tok('--accent');ctx.globalAlpha=0.55;ctx.fillRect(F.X(b*BW)+0.5,F.Y(hh),F.X((b+1)*BW)-F.X(b*BW)-1,F.Y(0)-F.Y(hh));}
+    ctx.globalAlpha=1;ctx.restore();
+    window.Lab.curve(ctx,F,x=>x<0?NaN:Math.exp(-x),tok('--good'),2.5);
+  });
+  function leer(){
+    $('#i12c-n-o').textContent=res.n;const n=res.n,f=res.ig/B,teo=1-Math.pow(1-1/n,n);
+    let h='<span class="big">Semilla '+semilla+' · n = '+n+' · '+B+' réplicas · '+(res.par?'paramétrico':'no paramétrico')+'</span>';
+    h+='<span>Réplicas con X*₍ₙ₎ = X₍ₙ₎: '+coma(f,4)+(res.par?'':' · teórico 1 − (1 − 1/n)ⁿ = '+coma(teo,4))+' · límite 1 − e⁻¹ = 0,6321</span>';
+    let m=0;res.r.forEach(v=>m+=v);m/=B;
+    h+='<span>Media de las réplicas '+coma(m,3)+' (la Exp(1) tiene media 1).</span>';
+    h+=res.par?'<span class="ok">Al muestrear de la uniforme ajustada, el máximo bootstrap tiene densidad continua y el histograma sigue a la Exp(1): no hay átomo.</span>'
+             :'<span class="warn">Un átomo de masa cercana a 0,63 en el 0 que no desaparece al crecer n: el bootstrap no paramétrico del máximo no es consistente.</span>';
+    $('#i12c-out').innerHTML=h;dibujar();
+  }
+  const todo=()=>{simular();leer();};
+  $('#i12c-n').addEventListener('input',todo);
+  $('#i12c-tipo').addEventListener('change',todo);
+  $('#i12c-sem').addEventListener('click',()=>{semilla=(Math.imul(semilla,1103515245)+12345>>>0)%100000;todo();});
+  $('#i12c-reset').addEventListener('click',()=>{semilla=2026;todo();});
+  todo();
+})();
+</script>
+</body>
+</html>

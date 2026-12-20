@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rangos y rachas · Inferencia estadística · Inferencia estadística</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo se aprende de una muestra lo que no se ve de la población: distribuciones muestrales, máxima verosimilitud, suficiencia, Cramér-Rao, intervalos de confianza, el lema de Neyman-Pearson, la razón de verosimilitudes, pruebas no paramétricas y remuestreo, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="rangos-y-rachas">
+<header class="topbar"><a class="brand" href="index.html">Inferencia <b>estadística</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 12</span><h1>Pruebas de rangos y de rachas</h1><p class="lede">Si se cambia cada duración por su puesto en la fila, del más corto al más largo, se pierde algo de información y se gana una libertad enorme: bajo la hipótesis nula, todos los órdenes posibles tienen la misma probabilidad, sea cual sea la distribución de la vida de las baterías. Este capítulo demuestra ese hecho y construye con él la prueba de los signos, la de rangos con signo de Wilcoxon, la de Wilcoxon-Mann-Whitney, la de Kruskal-Wallis, las correlaciones de Spearman y de Kendall y la prueba de rachas, con sus medias, sus varianzas y su distribución exacta.</p><p class="descargas"><a href="11-rangos-y-rachas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>La prueba <span class="math">t</span> del <a href="08-razon-de-verosimilitudes.html">cap. 8</a> supone normalidad, y las duraciones de las baterías son exponenciales: muy asimétricas y con colas largas. El <a href="10-estadisticos-de-orden-y-distribucion-empirica.html">cap. 10</a> mostró que los estadísticos de orden dan intervalos para los cuantiles sin suponer ninguna distribución. Este capítulo sigue esa línea: las pruebas usan solo el <b>orden</b> de los datos, y por eso su nivel es exacto para cualquier distribución continua. Se usan la binomial y las combinaciones de <a href="https://aaramirez.github.io/mate-probabilidad/08-modelos-discretos.html" target="_blank" rel="noopener">Probabilidad cap. 8</a> y el teorema central del límite de <a href="https://aaramirez.github.io/mate-probabilidades-avanzadas/08-teorema-central-del-limite.html" target="_blank" rel="noopener">Probabilidades avanzadas cap. 8</a>.</p></div></section>
+<section><h2>Por qué los rangos son libres de distribución bajo H₀</h2><div class="analogia"><b>Imagínalo así</b><p>En una carrera de 22 corredores, el cronómetro de la meta se rompe y solo se anota el orden de llegada. Si todos los corredores fueran igual de buenos, cualquier orden sería igual de probable, rápida o lenta que haya sido la carrera. Si los doce de un club llegan casi todos adelante, el orden solo ya es evidencia contra la igualdad. Las pruebas de rangos razonan así: ignoran los tiempos y miran los puestos.</p></div><div class="enunciado enunciado-definicion" id="inf11-rango"><p class="enunciado-t"><b>Definición 11.1</b> <span class="nombre">(rango)</span></p><p>Sean <span class="math">x_1,\dots,x_N</span> números distintos. El <b>rango</b> (<i>rank</i>) de <span class="math">x_i</span> es su puesto en la muestra ordenada,</p><div class="math-display">r_i=\sum_{j=1}^N\mathbf 1\{x_j\le x_i\}.</div><p>El vector de rangos <span class="math">r=(r_1,\dots,r_N)</span> es una permutación de <span class="math">\{1,\dots,N\}</span>. Si hay valores repetidos (<b>empates</b>, <i>ties</i>), cada uno recibe el promedio de los puestos que ocupan: el <b>rango medio</b> (<i>midrank</i>).</p></div><div class="prose"><p>Por ejemplo, para <span class="math">(1173,\,22,\,1542)</span> los rangos son <span class="math">(2,1,3)</span>. Un contraejemplo de la definición sin empates: en las 40 baterías el valor 1120 aparece dos veces, en los puestos 21 y 22, y cada copia recibe el rango medio <span class="math">21{,}5</span>.</p></div><div class="enunciado enunciado-lema" id="inf11-sin-empates"><p class="enunciado-t"><b>Lema 11.2</b> <span class="nombre">(sin empates casi seguramente)</span></p><p>Si <span class="math">X_1,\dots,X_N</span> son independientes con funciones de distribución continuas, <span class="math">P(X_i=X_j)=0</span> para <span class="math">i\ne j</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-sin-empates">Lema 11.2</a></summary><p>Por la independencia y el teorema de Fubini, <span class="math">P(X_i=X_j)=\int P(X_j=x)\,dF_i(x)</span>. Como <span class="math">F_j</span> es continua, <span class="math">P(X_j=x)=F_j(x)-F_j(x^-)=0</span> para todo <span class="math">x</span>, y la integral vale <span class="math">0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="inf11-uniforme"><p class="enunciado-t"><b>Teorema 11.3</b> <span class="nombre">(los rangos son uniformes sobre las permutaciones)</span></p><p>Si <span class="math">X_1,\dots,X_N</span> son i.i.d. con función de distribución continua <span class="math">F</span>, el vector de rangos <span class="math">R</span> es uniforme sobre las <span class="math">N!</span> permutaciones: <span class="math">P(R=r)=1/N!</span> para cada permutación <span class="math">r</span>, cualquiera que sea <span class="math">F</span>.</p></div><div class="prose"><p>La idea: permutar las variables no cambia su distribución conjunta, y permutarlas permuta los rangos; luego todas las permutaciones tienen la misma probabilidad.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-uniforme">Teorema 11.3</a></summary><p>Sea <span class="math">\pi</span> una permutación de <span class="math">\{1,\dots,N\}</span> y <span class="math">Y_i=X_{\pi(i)}</span>. Como las <span class="math">X_i</span> son i.i.d., la distribución conjunta de <span class="math">(Y_1,\dots,Y_N)</span> es el producto <span class="math">F\otimes\dots\otimes F</span>, la misma que la de <span class="math">X</span>. El rango de <span class="math">Y_i</span> es</p><div class="math-display">\sum_j\mathbf 1\{Y_j\le Y_i\}=\sum_j\mathbf 1\{X_{\pi(j)}\le X_{\pi(i)}\}=R_{\pi(i)},</div><p>porque <span class="math">j\mapsto\pi(j)</span> recorre todos los índices. Así el vector de rangos de <span class="math">Y</span> es <span class="math">R\circ\pi</span>, y como <span class="math">Y</span> y <span class="math">X</span> tienen la misma distribución, <span class="math">R\circ\pi</span> y <span class="math">R</span> también. Para una permutación fija <span class="math">r</span>,</p><div class="math-display">P(R=r)=P(R\circ\pi=r)=P(R=r\circ\pi^{-1}).</div><p>Cuando <span class="math">\pi</span> recorre todas las permutaciones, <span class="math">r\circ\pi^{-1}</span> también: todas las <span class="math">N!</span> permutaciones tienen la misma probabilidad. Por el <a class="ref" href="#inf11-sin-empates">Lema 11.2</a>, <span class="math">R</span> es una permutación con probabilidad 1, así que esas <span class="math">N!</span> probabilidades suman 1 y cada una vale <span class="math">1/N!</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La demostración solo usó que la distribución conjunta no cambia al permutar las variables, la <b>intercambiabilidad</b> (<i>exchangeability</i>). Ninguna cuenta depende de <span class="math">F</span>: por eso se dice que un estadístico que depende de los datos solo por <span class="math">R</span> es <b>libre de distribución</b> (<i>distribution-free</i>) bajo <span class="math">H_0</span>.</p></div><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="Tres muestras de tres duraciones, sacadas de una exponencial, una normal y una uniforme, con sus vectores de rangos (2,1,3), (2,3,1) y (3,1,2). Abajo, las seis permutaciones de 1, 2 y 3, cada una con probabilidad un sexto bajo la hipótesis nula, sea cual sea la población.">
+<defs><marker id="i11d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="40.0" y="20.0" width="200.0" height="62.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="140.0" y="39.0" class="t t-s t-b" text-anchor="middle">población exponencial</text>
+<text x="140.0" y="55.0" class="t t-s" text-anchor="middle">1173 · 22 · 1542</text>
+<text x="140.0" y="71.0" class="t t-s" text-anchor="middle">rangos (2, 1, 3)</text>
+<path d="M140.0 84.0 L321.0 196.0" style="stroke:var(--accent);stroke-width:1.4;fill:none" marker-end="url(#i11d1-accent)"/>
+<rect x="280.0" y="20.0" width="200.0" height="62.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="380.0" y="39.0" class="t t-s t-b" text-anchor="middle">población normal</text>
+<text x="380.0" y="55.0" class="t t-s" text-anchor="middle">11,9 · 12,5 · 10,1</text>
+<text x="380.0" y="71.0" class="t t-s" text-anchor="middle">rangos (2, 3, 1)</text>
+<path d="M380.0 84.0 L444.0 196.0" style="stroke:var(--accent);stroke-width:1.4;fill:none" marker-end="url(#i11d1-accent)"/>
+<rect x="520.0" y="20.0" width="200.0" height="62.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="620.0" y="39.0" class="t t-s t-b" text-anchor="middle">población uniforme</text>
+<text x="620.0" y="55.0" class="t t-s" text-anchor="middle">0,7 · 0,2 · 0,4</text>
+<text x="620.0" y="71.0" class="t t-s" text-anchor="middle">rangos (3, 1, 2)</text>
+<path d="M620.0 84.0 L567.0 196.0" style="stroke:var(--accent);stroke-width:1.4;fill:none" marker-end="url(#i11d1-accent)"/>
+<rect x="20.0" y="200.0" width="110.0" height="100.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="75.0" y="222.0" class="t t-b t-mono" text-anchor="middle">(1, 2, 3)</text>
+<path d="M45.0 280.0 L45.0 266.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M75.0 280.0 L75.0 252.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M105.0 280.0 L105.0 238.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<text x="75.0" y="296.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1/6</text>
+<rect x="143.0" y="200.0" width="110.0" height="100.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="198.0" y="222.0" class="t t-b t-mono" text-anchor="middle">(1, 3, 2)</text>
+<path d="M168.0 280.0 L168.0 266.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M198.0 280.0 L198.0 238.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M228.0 280.0 L228.0 252.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<text x="198.0" y="296.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1/6</text>
+<rect x="266.0" y="200.0" width="110.0" height="100.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="321.0" y="222.0" class="t t-b t-mono" text-anchor="middle">(2, 1, 3)</text>
+<path d="M291.0 280.0 L291.0 252.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M321.0 280.0 L321.0 266.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M351.0 280.0 L351.0 238.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<text x="321.0" y="296.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1/6</text>
+<rect x="389.0" y="200.0" width="110.0" height="100.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="444.0" y="222.0" class="t t-b t-mono" text-anchor="middle">(2, 3, 1)</text>
+<path d="M414.0 280.0 L414.0 252.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M444.0 280.0 L444.0 238.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M474.0 280.0 L474.0 266.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<text x="444.0" y="296.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1/6</text>
+<rect x="512.0" y="200.0" width="110.0" height="100.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="567.0" y="222.0" class="t t-b t-mono" text-anchor="middle">(3, 1, 2)</text>
+<path d="M537.0 280.0 L537.0 238.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M567.0 280.0 L567.0 266.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M597.0 280.0 L597.0 252.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<text x="567.0" y="296.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1/6</text>
+<rect x="635.0" y="200.0" width="110.0" height="100.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="690.0" y="222.0" class="t t-b t-mono" text-anchor="middle">(3, 2, 1)</text>
+<path d="M660.0 280.0 L660.0 238.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M690.0 280.0 L690.0 252.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M720.0 280.0 L720.0 266.0" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<text x="690.0" y="296.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">1/6</text>
+<text x="380.0" y="322.0" class="t t-s t-m" text-anchor="middle">Bajo H₀ (i.i.d. y continuas) los seis órdenes pesan lo mismo:</text>
+<text x="380.0" y="340.0" class="t t-s t-m" text-anchor="middle">la población no entra en la cuenta.</text>
+</svg></div><figcaption><b>Tres datos, seis órdenes igual de probables.</b> Arriba, tres muestras de tres duraciones sacadas de poblaciones muy distintas (exponencial, normal, uniforme). Abajo, las seis permutaciones de <span class="math">(1,2,3)</span>, cada una en una caja con probabilidad <span class="math">1/6</span>. Flechas de cada muestra a su vector de rangos. La distribución de la población cambia los valores, no la probabilidad de cada orden.</figcaption></figure><div class="enunciado enunciado-corolario" id="inf11-momentos"><p class="enunciado-t"><b>Corolario 11.4</b> <span class="nombre">(momentos de los puntajes de rango)</span></p><p>Sean <span class="math">a(1),\dots,a(N)</span> números fijos (<b>puntajes</b>, <i>scores</i>), <span class="math">\bar a=\frac1N\sum_k a(k)</span> y <span class="math">\sigma_a^2=\frac1N\sum_k(a(k)-\bar a)^2</span>. Bajo las hipótesis del <a class="ref" href="#inf11-uniforme">Teorema 11.3</a>, para <span class="math">i\ne j</span>,</p><div class="math-display" id="eq:inf11-momentos">E\,a(R_i)=\bar a,\qquad\operatorname{Var}a(R_i)=\sigma_a^2,\qquad\operatorname{Cov}\bigl(a(R_i),a(R_j)\bigr)=-\frac{\sigma_a^2}{N-1}.\tag{11.1}</div><p>Con <span class="math">a(k)=k</span>: <span class="math">E R_i=\frac{N+1}2</span>, <span class="math">\operatorname{Var}R_i=\frac{N^2-1}{12}</span> y <span class="math">\operatorname{Cov}(R_i,R_j)=-\frac{N+1}{12}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-momentos">Corolario 11.4</a></summary><p>Hay <span class="math">(N-1)!</span> permutaciones con <span class="math">r_i=k</span>, así que <span class="math">P(R_i=k)=1/N</span>: <span class="math">R_i</span> es uniforme en <span class="math">\{1,\dots,N\}</span>, y <span class="math">a(R_i)</span> toma cada valor <span class="math">a(k)</span> con probabilidad <span class="math">1/N</span>, lo que da la media y la varianza. Para la covarianza, <span class="math">\sum_i a(R_i)=\sum_k a(k)</span> es constante, luego tiene varianza cero:</p><div class="math-display">0=\operatorname{Var}\sum_i a(R_i)=N\sigma_a^2+N(N-1)\operatorname{Cov}\bigl(a(R_1),a(R_2)\bigr),</div><p>porque por simetría todas las covarianzas son iguales. Despejando sale la fórmula. Con <span class="math">a(k)=k</span>, <span class="math">\bar a=\frac{N+1}2</span> y <span class="math">\sigma_a^2=\frac{(N+1)(2N+1)}6-\frac{(N+1)^2}4=\frac{N^2-1}{12}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="inf11-fabrica"><p class="enunciado-t"><b>Observación 11.5</b> <span class="nombre">(La fábrica)</span></p><p>Las baterías de dos turnos se probaron en el banco de vida acelerada: 12 del turno de mañana y 10 del de noche, <span class="math">N=22</span>. Si el turno no importa (<span class="math">H_0</span>), las 22 duraciones son i.i.d. y los rangos de las 12 de la mañana forman un subconjunto de <span class="math">\{1,\dots,22\}</span> elegido al azar: cada uno de los <span class="math">\binom{22}{12}=646\,646</span> subconjuntos tiene la misma probabilidad. Esa es toda la distribución nula que necesitan las pruebas de este capítulo.</p></div></section>
+<section><h2>Una muestra: la prueba de los signos y la de rangos con signo de Wilcoxon</h2><div class="prose"><p>La pregunta más simple sobre la vida de las baterías es si su mediana es un valor dado <span class="math">m_0</span>. Si la media es 1200 h y la vida es exponencial, la mediana es <span class="math">1200\log2=831{,}8</span> h.</p></div><div class="enunciado enunciado-proposicion" id="inf11-signos"><p class="enunciado-t"><b>Proposición 11.6</b> <span class="nombre">(prueba de los signos)</span></p><p>Sean <span class="math">X_1,\dots,X_n</span> i.i.d. con distribución continua de mediana <span class="math">m</span>, y <span class="math">S=\#\{i:X_i&gt;m_0\}</span>. Si <span class="math">H_0:m=m_0</span> es cierta, <span class="math">S\sim\text{Bin}(n,\tfrac12)</span>, cualquiera que sea la distribución.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-signos">Proposición 11.6</a></summary><p>Los indicadores <span class="math">\mathbf 1\{X_i&gt;m_0\}</span> son independientes, y cada uno vale 1 con probabilidad <span class="math">1-F(m_0)=\tfrac12</span>, por ser <span class="math">m_0</span> la mediana de una <span class="math">F</span> continua. Su suma es binomial. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La <b>prueba de los signos</b> (<i>sign test</i>) rechaza <span class="math">H_0</span> cuando <span class="math">S</span> está lejos de <span class="math">n/2</span>. Es la prueba más antigua que se conoce: John Arbuthnot la usó en 1710 con los bautizos de Londres, donde nacieron más varones que mujeres en 82 años seguidos.</p></div><div class="enunciado enunciado-ejemplo" id="inf11-ej-signos"><p class="enunciado-t"><b>Ejemplo 11.7</b> <span class="nombre">(la mediana de las 40 baterías)</span></p><p>De las 40 baterías, 23 duraron más de <span class="math">831{,}8</span> h. Con <span class="math">S\sim\text{Bin}(40;\tfrac12)</span>, el valor p bilateral es <span class="math">0{,}430</span>: los datos no contradicen la mediana <span class="math">831{,}8</span>.</p></div><div class="prose"><p>La prueba de los signos y el intervalo libre de distribución para la mediana del <a href="10-estadisticos-de-orden-y-distribucion-empirica.html">cap. 10</a> son la misma cosa vista de dos lados.</p></div><div class="enunciado enunciado-proposicion" id="inf11-dualidad-signos"><p class="enunciado-t"><b>Proposición 11.8</b> <span class="nombre">(los signos y el intervalo de cuantiles)</span></p><p>La prueba bilateral de los signos que rechaza cuando <span class="math">S\le k-1</span> o <span class="math">S\ge n-k+1</span> no rechaza <span class="math">m_0</span> si y solo si <span class="math">X_{(k)}\le m_0&lt;X_{(n-k+1)}</span>. Su nivel es <span class="math">2P(\text{Bin}(n,\tfrac12)\le k-1)</span>, y el conjunto de valores no rechazados es el intervalo <span class="math">[X_{(k)},X_{(n-k+1)})</span>, con cobertura <span class="math">1-2P(\text{Bin}(n,\tfrac12)\le k-1)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-dualidad-signos">Proposición 11.8</a></summary><p><span class="math">S\ge k</span> si y solo si al menos <span class="math">k</span> observaciones superan a <span class="math">m_0</span>, es decir, si la <span class="math">k</span>-ésima más grande, <span class="math">X_{(n-k+1)}</span>, supera a <span class="math">m_0</span>. Del mismo modo, <span class="math">S\le n-k</span> si y solo si al menos <span class="math">k</span> observaciones son <span class="math">\le m_0</span>, es decir, <span class="math">X_{(k)}\le m_0</span>. No rechazar es <span class="math">k\le S\le n-k</span>, que equivale a las dos condiciones. El nivel es la probabilidad binomial de las dos colas, iguales por simetría, y la cobertura sale de la dualidad del <a href="07-neyman-pearson.html">cap. 7</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">n=40</span> y <span class="math">k=14</span>, la prueba rechaza si <span class="math">S\le13</span> o <span class="math">S\ge27</span>, con nivel <span class="math">2\cdot0{,}0192=0{,}0385</span>, y el intervalo es <span class="math">[659;\,1369)</span>, con cobertura <span class="math">0{,}9615</span>: el del cap. 10.</p></div><figure class="fig fig-esquema" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Las 40 duraciones ordenadas como puntos sobre una recta de 0 a 3800 horas, con una ventana sombreada de 659 a 1369, el intervalo de la mediana. Tres candidatos: 600 con S igual a 27 se rechaza, 831,8 con S igual a 23 no se rechaza y 1500 con S igual a 12 se rechaza. Debajo, la masa binomial de 40 y un medio con las colas S menor o igual que 13 y S mayor o igual que 27 en naranja.">
+<rect x="167.9" y="40.0" width="127.1" height="100.0" rx="2" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="231.5" y="34.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">[X₍₁₄₎, X₍₂₇₎) = [659; 1369)</text>
+<path d="M50.0 120.0 L730.0 120.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M50.0 120.0 L50.0 125.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="50.0" y="138.0" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M139.5 120.0 L139.5 125.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="139.5" y="138.0" class="t t-xs t-m" text-anchor="middle">500</text>
+<path d="M228.9 120.0 L228.9 125.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="228.9" y="138.0" class="t t-xs t-m" text-anchor="middle">1000</text>
+<path d="M318.4 120.0 L318.4 125.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="318.4" y="138.0" class="t t-xs t-m" text-anchor="middle">1500</text>
+<path d="M407.9 120.0 L407.9 125.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="407.9" y="138.0" class="t t-xs t-m" text-anchor="middle">2000</text>
+<path d="M497.4 120.0 L497.4 125.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="497.4" y="138.0" class="t t-xs t-m" text-anchor="middle">2500</text>
+<path d="M586.8 120.0 L586.8 125.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="586.8" y="138.0" class="t t-xs t-m" text-anchor="middle">3000</text>
+<path d="M676.3 120.0 L676.3 125.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="676.3" y="138.0" class="t t-xs t-m" text-anchor="middle">3500</text>
+<circle cx="53.9" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="62.0" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="82.0" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="84.5" cy="107.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="86.0" cy="100.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="94.0" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="109.6" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="126.8" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="128.0" cy="107.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="135.7" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="142.2" cy="107.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="146.3" cy="100.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="151.8" cy="93.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="167.9" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="175.4" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="186.2" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="197.5" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="223.8" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="239.3" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="245.8" cy="107.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="250.4" cy="100.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="250.4" cy="93.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="259.9" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="262.9" cy="107.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="275.7" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="279.4" cy="107.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="295.0" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="307.7" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="321.8" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="325.9" cy="107.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="326.1" cy="100.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="344.7" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="412.7" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="452.1" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="458.0" cy="107.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="557.7" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="610.3" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="622.8" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="647.3" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<circle cx="714.3" cy="114.0" r="3.2" style="fill:var(--accent)"/>
+<path d="M157.4 46.0 L157.4 148.0" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:5 3"/>
+<text x="153.4" y="160.0" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">m₀ = 600: S = 27</text>
+<path d="M198.8 46.0 L198.8 166.0" style="stroke:var(--good);stroke-width:1.8;fill:none;stroke-dasharray:5 3"/>
+<text x="202.8" y="178.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">m₀ = 831,8: S = 23</text>
+<path d="M318.4 46.0 L318.4 148.0" style="stroke:var(--warm);stroke-width:1.8;fill:none;stroke-dasharray:5 3"/>
+<text x="322.4" y="160.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">m₀ = 1500: S = 12</text>
+<text x="730.0" y="160.0" class="t t-xs t-m" text-anchor="end">horas de vida (las 40 baterías)</text>
+<rect x="90.0" y="399.9" width="20.0" height="0.1" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="100.0" y="416.0" class="t t-xs t-m" text-anchor="middle">8</text>
+<rect x="116.0" y="399.7" width="20.0" height="0.3" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="142.0" y="399.0" width="20.0" height="1.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="152.0" y="416.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<rect x="168.0" y="397.2" width="20.0" height="2.8" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="194.0" y="393.3" width="20.0" height="6.7" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="204.0" y="416.0" class="t t-xs t-m" text-anchor="middle">12</text>
+<rect x="220.0" y="385.6" width="20.0" height="14.4" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="246.0" y="372.2" width="20.0" height="27.8" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="256.0" y="416.0" class="t t-xs t-m" text-anchor="middle">14</text>
+<rect x="272.0" y="351.9" width="20.0" height="48.1" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="298.0" y="324.8" width="20.0" height="75.2" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="308.0" y="416.0" class="t t-xs t-m" text-anchor="middle">16</text>
+<rect x="324.0" y="293.8" width="20.0" height="106.2" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="350.0" y="264.3" width="20.0" height="135.7" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="360.0" y="416.0" class="t t-xs t-m" text-anchor="middle">18</text>
+<rect x="376.0" y="242.9" width="20.0" height="157.1" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="402.0" y="235.0" width="20.0" height="165.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="412.0" y="416.0" class="t t-xs t-m" text-anchor="middle">20</text>
+<rect x="428.0" y="242.9" width="20.0" height="157.1" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="454.0" y="264.3" width="20.0" height="135.7" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="464.0" y="416.0" class="t t-xs t-m" text-anchor="middle">22</text>
+<rect x="480.0" y="293.8" width="20.0" height="106.2" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="506.0" y="324.8" width="20.0" height="75.2" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="516.0" y="416.0" class="t t-xs t-m" text-anchor="middle">24</text>
+<rect x="532.0" y="351.9" width="20.0" height="48.1" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<rect x="558.0" y="372.2" width="20.0" height="27.8" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="568.0" y="416.0" class="t t-xs t-m" text-anchor="middle">26</text>
+<rect x="584.0" y="385.6" width="20.0" height="14.4" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="610.0" y="393.3" width="20.0" height="6.7" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="620.0" y="416.0" class="t t-xs t-m" text-anchor="middle">28</text>
+<rect x="636.0" y="397.2" width="20.0" height="2.8" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="662.0" y="399.0" width="20.0" height="1.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="672.0" y="416.0" class="t t-xs t-m" text-anchor="middle">30</text>
+<rect x="688.0" y="399.7" width="20.0" height="0.3" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<rect x="714.0" y="399.9" width="20.0" height="0.1" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="724.0" y="416.0" class="t t-xs t-m" text-anchor="middle">32</text>
+<path d="M90.0 400.0 L740.0 400.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="152.0" y="245.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">S ≤ 13: 0,0192</text>
+<text x="672.0" y="245.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">S ≥ 27: 0,0192</text>
+<text x="412.0" y="219.0" class="t t-s t-b" text-anchor="middle">Bin(40; ½): nivel 0,0385, cobertura 0,9615</text>
+</svg></div><figcaption><b>La prueba de los signos y el intervalo de la mediana.</b> Las 40 duraciones ordenadas como puntos sobre una recta de 0 a 3800 h. Una ventana sombreada va de <span class="math">X_{(14)}=659</span> a <span class="math">X_{(27)}=1369</span>. Tres candidatos a mediana: <span class="math">m_0=831{,}8</span>, dentro de la ventana, con <span class="math">S=23</span> puntos a su derecha (no se rechaza); <span class="math">m_0=600</span>, con <span class="math">S=27</span> (se rechaza), y <span class="math">m_0=1500</span>, con <span class="math">S=12</span> (se rechaza). Debajo, la masa <span class="math">\text{Bin}(40;\tfrac12)</span> con las colas <span class="math">S\le13</span> y <span class="math">S\ge27</span> en otro color.</figcaption></figure><div class="prose"><p>La prueba de los signos tira mucha información: solo mira de qué lado cae cada dato. Si además la distribución es <b>simétrica</b> alrededor de <span class="math">m_0</span>, también se puede usar qué tan lejos cae.</p></div><div class="enunciado enunciado-definicion" id="inf11-wilcoxon-signo"><p class="enunciado-t"><b>Definición 11.9</b> <span class="nombre">(estadístico de rangos con signo)</span></p><p>Sean <span class="math">D_i=X_i-m_0</span> y <span class="math">R_i^+</span> el rango de <span class="math">|D_i|</span> entre <span class="math">|D_1|,\dots,|D_n|</span>. El <b>estadístico de rangos con signo de Wilcoxon</b> (<i>Wilcoxon signed-rank statistic</i>) es <span class="math">W^+=\sum_i R_i^+\,\mathbf 1\{D_i&gt;0\}</span>, la suma de los rangos de las diferencias positivas.</p></div><div class="enunciado enunciado-teorema" id="inf11-wilcoxon-signo-dist"><p class="enunciado-t"><b>Teorema 11.10</b> <span class="nombre">(distribución nula de los rangos con signo)</span></p><p>Si <span class="math">X_1,\dots,X_n</span> son i.i.d. con distribución continua y simétrica alrededor de <span class="math">m_0</span>, entonces <span class="math">W^+</span> tiene la misma distribución que <span class="math">\sum_{k=1}^n k\,B_k</span>, con <span class="math">B_1,\dots,B_n</span> i.i.d. Bernoulli$(\tfrac12)$. En consecuencia,</p><div class="math-display" id="eq:inf11-wilcoxon-signo">E\,W^+=\frac{n(n+1)}4,\qquad\operatorname{Var}W^+=\frac{n(n+1)(2n+1)}{24},\qquad P(W^+=w)=\frac{c_n(w)}{2^n},\tag{11.2}</div><p>donde <span class="math">c_n(w)</span> es el número de subconjuntos de <span class="math">\{1,\dots,n\}</span> que suman <span class="math">w</span>, el coeficiente de <span class="math">t^w</span> en <span class="math">\prod_{k=1}^n(1+t^k)</span>.</p></div><div class="prose"><p>La idea: por la simetría, el signo de cada diferencia es una moneda equilibrada independiente de su tamaño; el rango <span class="math">k</span> entra en la suma si su moneda sale cara.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-wilcoxon-signo-dist">Teorema 11.10</a></summary><p>Sea <span class="math">\varepsilon_i=\mathbf 1\{D_i&gt;0\}</span>. Por la simetría y la continuidad, para <span class="math">t&gt;0</span>, <span class="math">P(D_i&gt;0,\,|D_i|\le t)=P(0&lt;D_i\le t)=\tfrac12P(|D_i|\le t)</span>, así que <span class="math">\varepsilon_i</span> es Bernoulli$(\tfrac12)$ e independiente de <span class="math">|D_i|</span>. Como los pares <span class="math">(\varepsilon_i,|D_i|)</span> son independientes entre sí, el vector <span class="math">(\varepsilon_1,\dots,\varepsilon_n)</span> es independiente de <span class="math">(|D_1|,\dots,|D_n|)</span>. Sea <span class="math">i_k</span> el índice de la diferencia con rango <span class="math">k</span>, una función de los <span class="math">|D_i|</span>, y <span class="math">B_k=\varepsilon_{i_k}</span>. Condicionando a los <span class="math">|D_i|</span>, <span class="math">(B_1,\dots,B_n)</span> es una reordenación fija de <span class="math">n</span> variables Bernoulli$(\tfrac12)$ i.i.d., luego es i.i.d. Bernoulli$(\tfrac12)$, y esa distribución no depende de la condición. Como <span class="math">W^+=\sum_k k\,B_k</span>, salen la media <span class="math">\sum_k k/2</span> y la varianza <span class="math">\sum_k k^2/4</span>, con <span class="math">\sum k=\frac{n(n+1)}2</span> y <span class="math">\sum k^2=\frac{n(n+1)(2n+1)}6</span>. Cada patrón <span class="math">(B_1,\dots,B_n)</span> tiene probabilidad <span class="math">2^{-n}</span>, y <span class="math">W^+=w</span> cuando el conjunto <span class="math">\{k:B_k=1\}</span> suma <span class="math">w</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Frank Wilcoxon, un químico industrial que estudiaba insecticidas y fungicidas, publicó esta prueba y la de dos muestras en una nota de cuatro páginas en 1945.</p></div><div class="lab" id="11-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La distribución exacta de Wilcoxon construida: con n pequeño, enumera los 2ⁿ patrones de signos y mira cómo se arma el histograma de la suma de rangos</h3></div><p class="hint">Elige <span class="math">n</span> entre 3 y 16. Pulsa «Agregar patrones» para recorrer los <span class="math">2^n</span> patrones de signos en orden: cada uno muestra qué rangos llevan signo positivo y suma su <span class="math">W^+</span> al histograma, que al final es la distribución exacta <span class="math">c_n(w)/2^n</span>. La normal con media <span class="math">n(n+1)/4</span> y varianza <span class="math">n(n+1)(2n+1)/24</span> va encima. Mueve el valor observado <span class="math">w</span>: la lectura da <span class="math">P(W^+\le w)</span> exacta y la aproximación normal con corrección por continuidad.</p><style>
+[id="11-lab-4"] canvas{max-width:700px;margin:0 auto}
+[id="11-lab-4"] .i11d-pat{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:.4rem 0;font:12px var(--f-mono)}
+[id="11-lab-4"] .i11d-pat span{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;border:1.5px solid var(--muted);color:var(--muted)}
+[id="11-lab-4"] .i11d-pat span.i11d-on{border-color:var(--good);background:var(--good-soft);color:var(--ink);font-weight:600}
+</style>
+<div class="ctls">
+  <label class="ctl">Tamaño n = <output id="i11d-n-o"></output>
+    <input id="i11d-n" type="range" min="3" max="16" step="1" value="8"></label>
+  <label class="ctl">Valor observado w = <output id="i11d-w-o"></output>
+    <input id="i11d-w" type="range" min="0" max="36" step="1" value="5"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="i11d-uno">Agregar un patrón</button>
+  <button type="button" id="i11d-todos">Agregar patrones hasta el final</button>
+  <button type="button" id="i11d-reset">Empezar de nuevo</button>
+</div>
+<div class="i11d-pat" id="i11d-pat" aria-live="polite"></div>
+<canvas id="i11d-cv" role="img" aria-label="Histograma de la suma de rangos positivos W más, que se arma agregando uno a uno los 2 a la n patrones de signos, con la densidad normal de media n(n+1)/4 encima y las barras menores o iguales que el valor observado en otro color."></canvas>
+<p class="hint">Cada patrón dice qué rangos llevan signo positivo (en verde). Bajo H₀ los 2ⁿ patrones son igual de probables, así que el histograma completo es la distribución exacta de W⁺.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>patrones contados ÷ 2ⁿ</span><span><i style="background:var(--good)"></i>W⁺ ≤ w</span><span><i style="background:var(--warm)"></i>normal con la misma media y varianza</span></div>
+<div class="readout texto" id="i11d-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="inf11-ej-autonomia"><p class="enunciado-t"><b>Ejemplo 11.11</b> <span class="nombre">(la autonomía de una carga)</span></p><p>Las 20 baterías del ciclo de autonomía tienen media <span class="math">11{,}645</span> h y la nominal es <span class="math">12</span>. Las diferencias <span class="math">x_i-12</span> tienen solo 5 positivas, con rangos <span class="math">3{,}5</span>, <span class="math">18</span>, <span class="math">3{,}5</span>, <span class="math">11</span> y <span class="math">15</span> (hay un empate en <span class="math">|0{,}10|</span>), así que <span class="math">W^+=51</span>. Con <span class="math">E\,W^+=105</span> y <span class="math">\operatorname{Var}W^+=717{,}5</span>, <span class="math">z=(51-105)/26{,}79=-2{,}02</span> y el valor p bilateral es <span class="math">0{,}044</span>. La prueba de los signos (<span class="math">S=5</span> de 20) da <span class="math">0{,}041</span> y la <span class="math">t</span> del <a href="08-razon-de-verosimilitudes.html">cap. 8</a>, <span class="math">0{,}037</span>: con datos normales, las tres coinciden.</p></div><figure class="fig fig-esquema" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 250" role="img" aria-label="Las 20 diferencias entre la autonomía y 12 horas como puntos sobre una recta de menos 2 a 1,2, con el cero marcado. Encima de cada punto, el rango de su valor absoluto. Los 5 puntos positivos, en verde, tienen rangos 3,5, 3,5, 11, 15 y 18 y suman W más igual a 51; los 15 negativos, en naranja, suman 159. La media nula es 105.">
+<path d="M40.0 190.0 L600.0 190.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M56.5 190.0 L56.5 195.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="56.5" y="208.0" class="t t-xs t-m" text-anchor="middle">−2,0</text>
+<path d="M138.8 190.0 L138.8 195.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="138.8" y="208.0" class="t t-xs t-m" text-anchor="middle">−1,5</text>
+<path d="M221.2 190.0 L221.2 195.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="221.2" y="208.0" class="t t-xs t-m" text-anchor="middle">−1,0</text>
+<path d="M303.5 190.0 L303.5 195.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="303.5" y="208.0" class="t t-xs t-m" text-anchor="middle">−0,5</text>
+<path d="M385.9 190.0 L385.9 195.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="385.9" y="208.0" class="t t-xs t-m" text-anchor="middle">0,0</text>
+<path d="M468.2 190.0 L468.2 195.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="468.2" y="208.0" class="t t-xs t-m" text-anchor="middle">0,5</text>
+<path d="M550.6 190.0 L550.6 195.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="550.6" y="208.0" class="t t-xs t-m" text-anchor="middle">1,0</text>
+<path d="M385.9 40.0 L385.9 190.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;stroke-dasharray:4 3"/>
+<text x="389.9" y="36.0" class="t t-s t-b" text-anchor="start">m₀ = 12</text>
+<circle cx="66.4" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M66.4 179.0 L66.4 164.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="66.4" y="160.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">20</text>
+<circle cx="173.4" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M173.4 179.0 L173.4 138.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="173.4" y="134.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">19</text>
+<circle cx="231.1" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M231.1 179.0 L231.1 112.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="231.1" y="108.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">17</text>
+<circle cx="237.6" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M237.6 179.0 L237.6 86.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="237.6" y="82.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">16</text>
+<circle cx="252.5" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M252.5 179.0 L252.5 164.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="252.5" y="160.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">14</text>
+<circle cx="255.8" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M255.8 179.0 L255.8 138.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="255.8" y="134.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">13</text>
+<circle cx="267.3" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M267.3 179.0 L267.3 112.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="267.3" y="108.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">12</text>
+<circle cx="300.2" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M300.2 179.0 L300.2 86.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="300.2" y="82.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">10</text>
+<circle cx="306.8" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M306.8 179.0 L306.8 164.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="306.8" y="160.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">9</text>
+<circle cx="315.1" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M315.1 179.0 L315.1 138.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="315.1" y="134.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">8</text>
+<circle cx="324.9" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M324.9 179.0 L324.9 112.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="324.9" y="108.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">7</text>
+<circle cx="348.0" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M348.0 179.0 L348.0 86.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="348.0" y="82.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">6</text>
+<circle cx="356.2" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M356.2 179.0 L356.2 164.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="356.2" y="160.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">5</text>
+<circle cx="372.7" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M372.7 179.0 L372.7 138.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="372.7" y="134.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<circle cx="374.4" cy="184.0" r="4" style="fill:var(--warm)"/>
+<path d="M374.4 179.0 L374.4 112.0" style="stroke:var(--warm);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="374.4" y="108.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<circle cx="402.4" cy="184.0" r="4" style="fill:var(--good)"/>
+<path d="M402.4 179.0 L402.4 86.0" style="stroke:var(--good);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="402.4" y="82.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">3,5</text>
+<circle cx="402.4" cy="184.0" r="4" style="fill:var(--good)"/>
+<path d="M402.4 179.0 L402.4 164.0" style="stroke:var(--good);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="402.4" y="160.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">3,5</text>
+<circle cx="474.8" cy="184.0" r="4" style="fill:var(--good)"/>
+<path d="M474.8 179.0 L474.8 138.0" style="stroke:var(--good);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="474.8" y="134.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">11</text>
+<circle cx="520.9" cy="184.0" r="4" style="fill:var(--good)"/>
+<path d="M520.9 179.0 L520.9 112.0" style="stroke:var(--good);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="520.9" y="108.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">15</text>
+<circle cx="565.4" cy="184.0" r="4" style="fill:var(--good)"/>
+<path d="M565.4 179.0 L565.4 86.0" style="stroke:var(--good);stroke-width:0.8;fill:none;stroke-opacity:0.5"/>
+<text x="565.4" y="82.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">18</text>
+<text x="221.2" y="230.0" class="t t-xs t-m" text-anchor="middle">x − 12 (horas)</text>
+<rect x="625.0" y="60.0" width="125.0" height="120.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="687.5" y="84.0" class="t t-s t-b" text-anchor="middle">W⁺ = 51</text>
+<text x="687.5" y="104.0" class="t t-s" text-anchor="middle">W⁻ = 159</text>
+<text x="687.5" y="124.0" class="t t-s" text-anchor="middle">media nula 105</text>
+<text x="687.5" y="144.0" class="t t-s" text-anchor="middle">z = −2,02</text>
+<text x="687.5" y="164.0" class="t t-s" text-anchor="middle">p = 0,044</text>
+</svg></div><figcaption><b>Los rangos con signo de la autonomía.</b> Las 20 diferencias <span class="math">x_i-12</span> como puntos sobre una recta de <span class="math">-2</span> a <span class="math">1{,}2</span>, con el cero marcado. Encima de cada punto, el rango de su valor absoluto: los 5 puntos a la derecha del cero, en verde, llevan los rangos <span class="math">3{,}5</span>, <span class="math">3{,}5</span>, <span class="math">11</span>, <span class="math">15</span> y <span class="math">18</span>; los 15 de la izquierda, en rojo, el resto. Al costado, <span class="math">W^+=51</span> frente a la media nula 105.</figcaption></figure></section>
+<section><h2>Dos muestras: Wilcoxon-Mann-Whitney para corrimientos y pruebas para cambios en la dispersión</h2><div class="prose"><p>Sean <span class="math">X_1,\dots,X_m</span> i.i.d. con distribución <span class="math">F</span> e <span class="math">Y_1,\dots,Y_n</span> i.i.d. con <span class="math">G</span>, independientes, y <span class="math">N=m+n</span>. La hipótesis nula es <span class="math">F=G</span>; la alternativa típica es un <b>corrimiento</b> (<i>shift</i>), <span class="math">G(x)=F(x-\Delta)</span> con <span class="math">\Delta\ne0</span>.</p></div><div class="enunciado enunciado-definicion" id="inf11-wmw"><p class="enunciado-t"><b>Definición 11.12</b> <span class="nombre">(Wilcoxon-Mann-Whitney)</span></p><p>El <b>estadístico de suma de rangos de Wilcoxon</b> (<i>rank-sum</i>) es <span class="math">W=\sum_{i=1}^mR_i</span>, la suma de los rangos de las <span class="math">X</span> en la muestra conjunta. El <b>estadístico de Mann-Whitney</b> es <span class="math">U=\#\{(i,j):X_i&gt;Y_j\}</span>, el número de pares en que la <span class="math">X</span> le gana a la <span class="math">Y</span>.</p></div><div class="enunciado enunciado-proposicion" id="inf11-w-u"><p class="enunciado-t"><b>Proposición 11.13</b> <span class="nombre">(W y U son la misma prueba)</span></p><p>Sin empates, <span class="math">W=U+\frac{m(m+1)}2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-w-u">Proposición 11.13</a></summary><p>La <span class="math">i</span>-ésima <span class="math">X</span> más chica, <span class="math">X_{(i)}</span>, tiene en la muestra conjunta el rango <span class="math">i+\#\{j:Y_j&lt;X_{(i)}\}</span>: la superan en orden <span class="math">i-1</span> equis y las <span class="math">Y</span> más chicas que ella. Sumando sobre <span class="math">i</span>, <span class="math">W=\sum_{i=1}^mi+\sum_i\#\{j:Y_j&lt;X_{(i)}\}=\frac{m(m+1)}2+U</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Henry Mann y Donald Whitney propusieron <span class="math">U</span> en 1947 y calcularon su distribución; Wilcoxon había propuesto <span class="math">W</span> en 1945. Por eso el nombre doble, Wilcoxon-Mann-Whitney, que se abrevia <b>WMW</b> (<i>Wilcoxon-Mann-Whitney test</i>).</p></div><div class="enunciado enunciado-teorema" id="inf11-wmw-momentos"><p class="enunciado-t"><b>Teorema 11.14</b> <span class="nombre">(media y varianza de Wilcoxon y de Mann-Whitney)</span></p><p>Si <span class="math">F=G</span> es continua, cada uno de los <span class="math">\binom Nm</span> conjuntos de rangos de las <span class="math">X</span> tiene probabilidad <span class="math">1/\binom Nm</span>, y</p><div class="math-display" id="eq:inf11-wmw">E\,W=\frac{m(N+1)}2,\qquad\operatorname{Var}W=\frac{mn(N+1)}{12},\qquad E\,U=\frac{mn}2,\qquad\operatorname{Var}U=\frac{mn(N+1)}{12}.\tag{11.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-wmw-momentos">Teorema 11.14</a></summary><p>Bajo <span class="math">H_0</span> las <span class="math">N</span> variables son i.i.d. continuas, y por el <a class="ref" href="#inf11-uniforme">Teorema 11.3</a> el vector de rangos es uniforme sobre las permutaciones; el conjunto <span class="math">\{R_1,\dots,R_m\}</span> es un subconjunto de tamaño <span class="math">m</span>, y cada uno sale en el mismo número <span class="math">m!\,n!</span> de permutaciones. Por <a class="ref" href="#eq:inf11-momentos">(11.1)</a> con <span class="math">a(k)=k</span>,</p><div class="math-display">E\,W=m\,\frac{N+1}2,\qquad\operatorname{Var}W=m\,\frac{N^2-1}{12}-m(m-1)\frac{N+1}{12}=\frac{m(N+1)}{12}\bigl(N-1-(m-1)\bigr)=\frac{mn(N+1)}{12}.</div><p>Como <span class="math">U=W-\frac{m(m+1)}2</span> difiere en una constante, <span class="math">\operatorname{Var}U=\operatorname{Var}W</span> y <span class="math">E\,U=\frac{m(N+1)}2-\frac{m(m+1)}2=\frac{mn}2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 270" role="img" aria-label="Las 22 duraciones de los dos turnos en una escala logarítmica de 5 a 6000 horas. Arriba las 12 de la mañana en azul, abajo las 10 de la noche en naranja, cada punto con su rango en la muestra conjunta. Los rangos de la mañana suman W igual a 165. Desde la batería de la mañana de 527 horas, de rango 13, salen siete líneas a las baterías de la noche que duraron menos: son pares que cuenta U, que en total vale 87 de 120.">
+<path d="M106.5 50.0 L106.5 220.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="106.5" y="252.0" class="t t-xs t-m" text-anchor="middle">10 h</text>
+<path d="M327.3 50.0 L327.3 220.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="327.3" y="252.0" class="t t-xs t-m" text-anchor="middle">100 h</text>
+<path d="M548.2 50.0 L548.2 220.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<text x="548.2" y="252.0" class="t t-xs t-m" text-anchor="middle">1000 h</text>
+<text x="40.0" y="60.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">mañana (12)</text>
+<text x="40.0" y="162.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">noche (10)</text>
+<path d="M486.7 90.0 L450.7 190.0" style="stroke:var(--muted);stroke-width:0.9;fill:none;stroke-opacity:0.7"/>
+<path d="M486.7 90.0 L72.3 190.0" style="stroke:var(--muted);stroke-width:0.9;fill:none;stroke-opacity:0.7"/>
+<path d="M486.7 90.0 L85.1 190.0" style="stroke:var(--muted);stroke-width:0.9;fill:none;stroke-opacity:0.7"/>
+<path d="M486.7 90.0 L443.8 190.0" style="stroke:var(--muted);stroke-width:0.9;fill:none;stroke-opacity:0.7"/>
+<path d="M486.7 90.0 L412.9 190.0" style="stroke:var(--muted);stroke-width:0.9;fill:none;stroke-opacity:0.7"/>
+<path d="M486.7 90.0 L293.1 190.0" style="stroke:var(--muted);stroke-width:0.9;fill:none;stroke-opacity:0.7"/>
+<path d="M486.7 90.0 L403.8 190.0" style="stroke:var(--muted);stroke-width:0.9;fill:none;stroke-opacity:0.7"/>
+<circle cx="669.4" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="669.4" y="78.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">21</text>
+<circle cx="368.1" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="368.1" y="78.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">4</text>
+<circle cx="571.9" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="571.9" y="78.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">18</text>
+<circle cx="547.8" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="547.8" y="78.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">14</text>
+<circle cx="710.0" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="710.0" y="78.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">22</text>
+<circle cx="430.1" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="430.1" y="65.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">9</text>
+<circle cx="421.9" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="421.9" y="78.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">8</text>
+<circle cx="486.7" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="486.7" y="78.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">13</text>
+<circle cx="632.8" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="632.8" y="78.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">19</text>
+<circle cx="650.6" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="650.6" y="65.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">20</text>
+<circle cx="398.9" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="398.9" y="78.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">5</text>
+<circle cx="459.8" cy="90.0" r="5" style="fill:var(--accent)"/>
+<text x="459.8" y="78.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">12</text>
+<circle cx="450.7" cy="190.0" r="5" style="fill:var(--warm)"/>
+<text x="450.7" y="221.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">11</text>
+<circle cx="72.3" cy="190.0" r="5" style="fill:var(--warm)"/>
+<text x="72.3" y="208.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">1</text>
+<circle cx="85.1" cy="190.0" r="5" style="fill:var(--warm)"/>
+<text x="85.1" y="208.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">2</text>
+<circle cx="443.8" cy="190.0" r="5" style="fill:var(--warm)"/>
+<text x="443.8" y="208.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">10</text>
+<circle cx="551.4" cy="190.0" r="5" style="fill:var(--warm)"/>
+<text x="551.4" y="221.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">16</text>
+<circle cx="564.9" cy="190.0" r="5" style="fill:var(--warm)"/>
+<text x="564.9" y="234.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">17</text>
+<circle cx="551.0" cy="190.0" r="5" style="fill:var(--warm)"/>
+<text x="551.0" y="208.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">15</text>
+<circle cx="412.9" cy="190.0" r="5" style="fill:var(--warm)"/>
+<text x="412.9" y="221.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">7</text>
+<circle cx="293.1" cy="190.0" r="5" style="fill:var(--warm)"/>
+<text x="293.1" y="208.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<circle cx="403.8" cy="190.0" r="5" style="fill:var(--warm)"/>
+<text x="403.8" y="208.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">6</text>
+<text x="496.7" y="120.0" class="t t-xs" text-anchor="start">527 h (rango 13) gana 7 pares</text>
+<text x="740.0" y="30.0" class="t t-s t-b" text-anchor="end">W = 165 · U = 165 − 78 = 87 de 120</text>
+</svg></div><figcaption><b>Dos turnos en una recta.</b> Las 22 duraciones en una escala logarítmica de 5 a 6000 h: arriba las 12 de la mañana (azules), abajo las 10 de la noche (naranjas), cada punto con su rango en la muestra conjunta. Los rangos de la mañana suman <span class="math">W=165</span>; para un punto de la mañana, líneas finas hacia los puntos de la noche que quedan a su izquierda, los pares que cuenta <span class="math">U=87</span> de 120.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="inf11-ej-turnos"><p class="enunciado-t"><b>Ejemplo 11.15</b> <span class="nombre">(mañana contra noche)</span></p><p>Los rangos de la mañana suman <span class="math">W=165</span>, luego <span class="math">U=165-78=87</span> de <span class="math">mn=120</span> pares. Bajo <span class="math">H_0</span>, <span class="math">E\,U=60</span> y <span class="math">\operatorname{Var}U=12\cdot10\cdot23/12=230</span>. Con la corrección por continuidad, <span class="math">z=(87-60-0{,}5)/15{,}17=1{,}75</span> y el valor p bilateral es <span class="math">0{,}081</span>; el exacto, enumerando los <span class="math">646\,646</span> subconjuntos, es <span class="math">0{,}080</span>. La prueba de Welch del <a href="08-razon-de-verosimilitudes.html">cap. 8</a> daba <span class="math">0{,}052</span>. El cociente <span class="math">U/(mn)=0{,}725</span> estima <span class="math">P(X&gt;Y)</span>, la probabilidad de que una batería de la mañana dure más que una de la noche, y la mediana de las 120 diferencias <span class="math">x_i-y_j</span>, el <b>estimador de Hodges-Lehmann</b> del corrimiento, vale <span class="math">316{,}5</span> h.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mann-Whitney visual: dos filas de puntos que arrastras; mira cómo cambian los rangos, el estadístico U y el valor p</h3></div><p class="hint">Empiezan las dos filas de los turnos de la fábrica (12 de mañana arriba, 10 de noche abajo), en escala logarítmica. Arrastra cualquier punto a la izquierda o a la derecha, o mueve el deslizador que corre toda la fila de la noche. Los rangos se recalculan en vivo, las líneas cuentan los pares que gana la mañana, y la lectura da <span class="math">W</span>, <span class="math">U</span>, su media y su desviación nulas y el valor p bilateral normal con corrección por continuidad.</p><style>
+[id="11-lab-1"] canvas{max-width:720px;margin:0 auto;touch-action:none;cursor:grab}
+</style>
+<div class="ctls">
+  <label class="ctl">Correr toda la noche: multiplicar por <output id="i11a-f-o"></output>
+    <input id="i11a-f" type="range" min="-1" max="1" step="0.05" value="0"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary" id="i11a-reset">Volver a los datos de la fábrica</button>
+  <button type="button" id="i11a-lineas" aria-pressed="true">Mostrar los pares que gana la mañana</button>
+</div>
+<canvas id="i11a-cv" role="img" aria-label="Dos filas de puntos en escala logarítmica de horas: arriba las 12 baterías del turno de mañana, abajo las 10 de la noche, cada una con su rango en la muestra conjunta. Líneas finas unen cada batería de la mañana con las de la noche que duraron menos. Los puntos se pueden arrastrar."></canvas>
+<p class="hint">Arrastra un punto a la izquierda o a la derecha (con el ratón o el dedo). El deslizador multiplica todas las duraciones de la noche: un corrimiento en escala logarítmica.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>mañana (m = 12)</span><span><i style="background:var(--warm)"></i>noche (n = 10)</span><span><i style="background:var(--muted)"></i>pares en que gana la mañana</span></div>
+<div class="readout texto" id="i11a-out" aria-live="polite"></div></div><div class="prose"><p>¿Cuánta potencia se pierde por usar solo los rangos? Menos de lo que se cree. La <b>eficiencia relativa asintótica</b> (<i>asymptotic relative efficiency</i>, ARE) de WMW frente a la <span class="math">t</span> es el cociente de los tamaños de muestra que necesitan las dos para la misma potencia: vale <span class="math">3/\pi\approx0{,}955</span> con datos normales, nunca baja de <span class="math">0{,}864</span> para corrimientos de una densidad simétrica (Hodges y Lehmann, 1956) y puede ser infinita con colas pesadas.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La potencia de la prueba t y la de Mann-Whitney</h3></div><p>Vas a simular 4000 pares de muestras de 20 para cada corrimiento del segundo grupo, con datos normales y con datos <span class="math">t</span> de 2 grados de libertad, y a contar cuántas veces rechaza cada prueba al <span class="math">5\,\%</span>. Trabaja en la carpeta <code>inferencia</code> del <a href="01-describir-datos.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\inferencia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/inferencia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>potencia_rangos.py</code> dentro de <code>inferencia</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Potencia de la prueba t y de Mann-Whitney con datos normales y con colas pesadas (t con 2 gl).</span>
+<span class="ln"></span>
+<span class="ln">Uso: python potencia_rangos.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">from scipy import stats</span>
+<span class="ln"></span>
+<span class="ln">rng = np.random.default_rng(2026)</span>
+<span class="ln">n, repeticiones, alfa = 20, 4000, 0.05             # 20 baterías por grupo</span>
+<span class="ln">corrimientos = np.linspace(0, 1.5, 7)              # cuánto se corre el segundo grupo</span>
+<span class="ln"></span>
+<span class="ln">def potencia(generar, delta):</span>
+<span class="ln">    x = generar((repeticiones, n))</span>
+<span class="ln">    y = generar((repeticiones, n)) + delta</span>
+<span class="ln">    p_t = stats.ttest_ind(x, y, axis=1).pvalue</span>
+<span class="ln">    p_mw = stats.mannwhitneyu(x, y, axis=1, alternative="two-sided").pvalue</span>
+<span class="ln">    return np.mean(p_t &lt; alfa), np.mean(p_mw &lt; alfa)</span>
+<span class="ln"></span>
+<span class="ln">poblaciones = {</span>
+<span class="ln">    "normal": lambda forma: rng.standard_normal(forma),</span>
+<span class="ln">    "t con 2 gl": lambda forma: rng.standard_t(2, forma),</span>
+<span class="ln">}</span>
+<span class="ln">fig, ejes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)</span>
+<span class="ln">for eje, (nombre, generar) in zip(ejes, poblaciones.items()):</span>
+<span class="ln">    print(f"\nPoblación {nombre}: n = {n} por grupo, {repeticiones} repeticiones")</span>
+<span class="ln">    print(" corrimiento   potencia t   potencia Mann-Whitney")</span>
+<span class="ln">    pt, pmw = [], []</span>
+<span class="ln">    for d in corrimientos:</span>
+<span class="ln">        a, b = potencia(generar, d)</span>
+<span class="ln">        pt.append(a); pmw.append(b)</span>
+<span class="ln">        print(f"   {d:5.2f}       {a:7.3f}        {b:7.3f}")</span>
+<span class="ln">    eje.plot(corrimientos, pt, "o-", label="prueba t")</span>
+<span class="ln">    eje.plot(corrimientos, pmw, "s-", label="Mann-Whitney")</span>
+<span class="ln">    eje.axhline(alfa, ls=":", color="gray")</span>
+<span class="ln">    eje.set_title(nombre)</span>
+<span class="ln">    eje.set_xlabel("corrimiento del segundo grupo")</span>
+<span class="ln">ejes[0].set_ylabel("potencia (proporción de rechazos)")</span>
+<span class="ln">ejes[0].legend()</span>
+<span class="ln">plt.tight_layout()</span>
+<span class="ln">plt.savefig("potencia_rangos.png", dpi=120)</span>
+<span class="ln">plt.show()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 42 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Ejecútalo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python potencia_rangos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira las dos tablas y la figura <code>potencia_rangos.png</code>.</span></li></ol><p><b>Qué observar:</b> con datos normales la <span class="math">t</span> gana por poco en cada corrimiento (con <span class="math">\Delta=0{,}75</span>, <span class="math">0{,}641</span> contra <span class="math">0{,}618</span>), como predice la eficiencia <span class="math">3/\pi</span>. Con la <span class="math">t</span> de 2 grados de libertad, que tiene varianza infinita, Mann-Whitney gana por mucho: con <span class="math">\Delta=1</span> rechaza el <span class="math">56{,}3\,\%</span> de las veces y la <span class="math">t</span> solo el <span class="math">32{,}7\,\%</span>. En <span class="math">\Delta=0</span> las dos quedan cerca del <span class="math">5\,\%</span>, pero la <span class="math">t</span> se vuelve conservadora con colas pesadas (<span class="math">0{,}039</span>).</p></div><div class="prose"><p>Si las dos poblaciones tienen la misma mediana y difieren en la <b>dispersión</b>, WMW no ve nada: los rangos de la muestra más dispersa caen en los dos extremos y su suma queda en el medio. Las pruebas de escala cambian los puntajes para premiar los extremos. La de <b>Siegel-Tukey</b> (1960) asigna el puntaje 1 al menor, 2 y 3 a los dos mayores, 4 y 5 a los dos menores siguientes, y así alternando hacia el centro, y aplica la suma de rangos de Wilcoxon a esos puntajes. La de <b>Ansari-Bradley</b> (1960) usa <span class="math">a(k)=\min(k,\,N+1-k)</span>, la distancia al extremo más cercano. Las dos suponen medianas iguales o conocidas: si las medianas difieren, confunden posición con escala.</p></div><figure class="fig fig-comparacion" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Diez posiciones ordenadas y tres filas de puntajes con barras: los rangos de Wilcoxon de 1 a 10, una rampa; los de Siegel-Tukey 1, 4, 5, 8, 9, 10, 7, 6, 3, 2, bajos en los extremos y altos en el centro; y los de Ansari-Bradley 1, 2, 3, 4, 5, 5, 4, 3, 2, 1, otra tienda.">
+<text x="380.0" y="22.0" class="t t-s t-m" text-anchor="middle">posición en la muestra conjunta ordenada: de la menor a la mayor →</text>
+<text x="20.0" y="80.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">Wilcoxon</text>
+<rect x="170.0" y="105.0" width="34.0" height="5.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="187.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="226.0" y="100.0" width="34.0" height="10.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="243.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="282.0" y="95.0" width="34.0" height="15.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="299.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="338.0" y="90.0" width="34.0" height="20.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="355.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<rect x="394.0" y="85.0" width="34.0" height="25.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="411.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="450.0" y="80.0" width="34.0" height="30.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="467.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">6</text>
+<rect x="506.0" y="75.0" width="34.0" height="35.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="523.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">7</text>
+<rect x="562.0" y="70.0" width="34.0" height="40.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="579.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">8</text>
+<rect x="618.0" y="65.0" width="34.0" height="45.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="635.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">9</text>
+<rect x="674.0" y="60.0" width="34.0" height="50.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="691.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">10</text>
+<text x="20.0" y="168.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">Siegel-Tukey</text>
+<rect x="170.0" y="193.0" width="34.0" height="5.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="187.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="226.0" y="178.0" width="34.0" height="20.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="243.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<rect x="282.0" y="173.0" width="34.0" height="25.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="299.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="338.0" y="158.0" width="34.0" height="40.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="355.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">8</text>
+<rect x="394.0" y="153.0" width="34.0" height="45.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="411.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">9</text>
+<rect x="450.0" y="148.0" width="34.0" height="50.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="467.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">10</text>
+<rect x="506.0" y="163.0" width="34.0" height="35.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="523.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">7</text>
+<rect x="562.0" y="168.0" width="34.0" height="30.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="579.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">6</text>
+<rect x="618.0" y="183.0" width="34.0" height="15.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="635.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="674.0" y="188.0" width="34.0" height="10.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="691.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<text x="20.0" y="256.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">Ansari-Bradley</text>
+<rect x="170.0" y="276.0" width="34.0" height="10.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="187.0" y="302.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<rect x="226.0" y="266.0" width="34.0" height="20.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="243.0" y="302.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="282.0" y="256.0" width="34.0" height="30.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="299.0" y="302.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="338.0" y="246.0" width="34.0" height="40.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="355.0" y="302.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<rect x="394.0" y="236.0" width="34.0" height="50.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="411.0" y="302.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="450.0" y="236.0" width="34.0" height="50.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="467.0" y="302.0" class="t t-xs t-b t-mono" text-anchor="middle">5</text>
+<rect x="506.0" y="246.0" width="34.0" height="40.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="523.0" y="302.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<rect x="562.0" y="256.0" width="34.0" height="30.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="579.0" y="302.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<rect x="618.0" y="266.0" width="34.0" height="20.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="635.0" y="302.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<rect x="674.0" y="276.0" width="34.0" height="10.0" rx="1" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="691.0" y="302.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+</svg></div><figcaption><b>Puntajes para la dispersión.</b> Diez posiciones ordenadas de izquierda a derecha y, debajo, tres filas de puntajes: los rangos de Wilcoxon <span class="math">1,2,\dots,10</span>; los de Siegel-Tukey <span class="math">1,4,5,8,9,10,7,6,3,2</span>, que crecen hacia el centro, y los de Ansari-Bradley <span class="math">1,2,3,4,5,5,4,3,2,1</span>. Barras de altura proporcional al puntaje muestran la forma: una rampa, una tienda y otra tienda.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="inf11-ej-ansari"><p class="enunciado-t"><b>Ejemplo 11.16</b> <span class="nombre">(la dispersión de dos proveedores)</span></p><p>Los proveedores A y C de celdas tienen medianas de autonomía casi iguales, <span class="math">11{,}7</span> y <span class="math">11{,}9</span> h. La prueba de Ansari-Bradley (<code>scipy.stats.ansari</code>) da el estadístico 35 y un valor p de <span class="math">0{,}846</span>: nada indica que uno sea más irregular que el otro. Con los dos turnos no tendría sentido usarla, porque sus medianas son muy distintas.</p></div></section>
+<section><h2>Estadísticos lineales de rangos y su distribución asintótica</h2><div class="prose"><p>Casi todas las pruebas de dos muestras del capítulo tienen la misma forma: una suma de puntajes de los rangos de una muestra.</p></div><div class="enunciado enunciado-definicion" id="inf11-lineal"><p class="enunciado-t"><b>Definición 11.17</b> <span class="nombre">(estadístico lineal de rangos)</span></p><p>Dados coeficientes <span class="math">c_1,\dots,c_N</span> y puntajes <span class="math">a(1),\dots,a(N)</span>, el <b>estadístico lineal de rangos</b> (<i>linear rank statistic</i>) es <span class="math">T=\sum_{i=1}^Nc_i\,a(R_i)</span>.</p></div><div class="prose"><p>Con <span class="math">c_i=1</span> para las <span class="math">X</span> y <span class="math">c_i=0</span> para las <span class="math">Y</span> y <span class="math">a(k)=k</span>, <span class="math">T</span> es la <span class="math">W</span> de Wilcoxon; con <span class="math">a(k)=\min(k,N+1-k)</span>, la de Ansari-Bradley. Un contraejemplo: el estadístico de rachas de la última sección no es lineal, porque depende de qué rangos son vecinos.</p></div><div class="enunciado enunciado-teorema" id="inf11-lineal-momentos"><p class="enunciado-t"><b>Teorema 11.18</b> <span class="nombre">(media y varianza de un estadístico lineal de rangos)</span></p><p>Si el vector de rangos es uniforme sobre las permutaciones, con <span class="math">\bar c=\frac1N\sum c_i</span>,</p><div class="math-display" id="eq:inf11-lineal">E\,T=N\,\bar c\,\bar a,\qquad\operatorname{Var}T=\frac1{N-1}\sum_{i=1}^N(c_i-\bar c)^2\sum_{k=1}^N\bigl(a(k)-\bar a\bigr)^2.\tag{11.4}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-lineal-momentos">Teorema 11.18</a></summary><p>La media sale de <span class="math">E\,a(R_i)=\bar a</span>. Para la varianza, con <a class="ref" href="#eq:inf11-momentos">(11.1)</a>,</p><div class="math-display">\operatorname{Var}T=\sigma_a^2\sum_ic_i^2-\frac{\sigma_a^2}{N-1}\sum_{i\ne j}c_ic_j=\sigma_a^2\Bigl(\sum_ic_i^2-\frac{(\sum_ic_i)^2-\sum_ic_i^2}{N-1}\Bigr)=\frac{N\sigma_a^2}{N-1}\Bigl(\sum_ic_i^2-N\bar c^2\Bigr).</div><p>Como <span class="math">\sum_ic_i^2-N\bar c^2=\sum_i(c_i-\bar c)^2</span> y <span class="math">N\sigma_a^2=\sum_k(a(k)-\bar a)^2</span>, queda <a class="ref" href="#eq:inf11-lineal">(11.4)</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Esquema: de la uniformidad de los rangos bajo la hipótesis nula salen los momentos de los puntajes, de ahí la media y la varianza del estadístico lineal de rangos, y de ahí cuatro pruebas: Wilcoxon-Mann-Whitney, Ansari-Bradley, Spearman y Kruskal-Wallis. Al costado, el teorema de Hájek da la normalidad asintótica con la condición de Noether.">
+<defs><marker id="i11d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="i11d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="i11d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="180.0" y="16.0" width="400.0" height="46.0" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="380.0" y="43.0" class="t t-s t-b" text-anchor="middle">Rangos uniformes sobre las N! permutaciones (H₀)</text>
+<path d="M380.0 62.0 L380.0 92.0" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#i11d6-accent)"/>
+<rect x="160.0" y="96.0" width="440.0" height="52.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="126.0" class="t t-s" text-anchor="middle">Puntajes: E a(Rᵢ) = ā, Var = σₐ², Cov = −σₐ²/(N − 1)</text>
+<path d="M380.0 148.0 L380.0 178.0" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#i11d6-accent)"/>
+<rect x="160.0" y="182.0" width="440.0" height="56.0" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="380.0" y="206.0" class="t t-s" text-anchor="middle">T = Σ cᵢ a(Rᵢ):  E T = N c̄ ā</text>
+<text x="380.0" y="222.0" class="t t-s" text-anchor="middle">Var T = Σ(cᵢ − c̄)² Σ(a − ā)² / (N − 1)</text>
+<path d="M380.0 238.0 L98.0 288.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i11d6-good)"/>
+<rect x="10.0" y="292.0" width="176.0" height="60.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="98.0" y="318.0" class="t t-s t-b" text-anchor="middle">Mann-Whitney</text>
+<text x="98.0" y="334.0" class="t t-s" text-anchor="middle">a(k) = k</text>
+<path d="M380.0 238.0 L286.0 288.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i11d6-good)"/>
+<rect x="198.0" y="292.0" width="176.0" height="60.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="286.0" y="318.0" class="t t-s t-b" text-anchor="middle">Ansari-Bradley</text>
+<text x="286.0" y="334.0" class="t t-s" text-anchor="middle">a = min(k, N+1−k)</text>
+<path d="M380.0 238.0 L474.0 288.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i11d6-good)"/>
+<rect x="386.0" y="292.0" width="176.0" height="60.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="474.0" y="318.0" class="t t-s t-b" text-anchor="middle">Spearman</text>
+<text x="474.0" y="334.0" class="t t-s" text-anchor="middle">cᵢ = i, a(k) = k</text>
+<path d="M380.0 238.0 L662.0 288.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i11d6-good)"/>
+<rect x="574.0" y="292.0" width="176.0" height="60.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="662.0" y="318.0" class="t t-s t-b" text-anchor="middle">Kruskal-Wallis</text>
+<text x="662.0" y="334.0" class="t t-s" text-anchor="middle">c por grupo</text>
+<rect x="612.0" y="92.0" width="142.0" height="136.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="683.0" y="122.0" class="t t-s t-b" text-anchor="middle">Hájek (1961)</text>
+<text x="683.0" y="143.0" class="t t-s" text-anchor="middle">condición de</text>
+<text x="683.0" y="164.0" class="t t-s" text-anchor="middle">Noether ⇒</text>
+<text x="683.0" y="185.0" class="t t-s" text-anchor="middle">(T − ET)/√Var T</text>
+<text x="683.0" y="206.0" class="t t-s" text-anchor="middle">→ N(0, 1)</text>
+<path d="M600.0 210.0 L612.0 190.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i11d6-warm)"/>
+</svg></div><figcaption><b>Un solo teorema detrás de todas las pruebas de rangos.</b> Arriba, la caja «rangos uniformes sobre las permutaciones bajo <span class="math">H_0</span>». De ella baja «momentos de los puntajes: media <span class="math">\bar a</span>, varianza <span class="math">\sigma_a^2</span>, covarianza <span class="math">-\sigma_a^2/(N-1)</span>», y de ahí «media y varianza de <span class="math">T=\sum c_ia(R_i)</span>». Abajo, cuatro hojas con sus <span class="math">c</span> y sus <span class="math">a</span>: Wilcoxon-Mann-Whitney (indicador de muestra, <span class="math">k</span>), Ansari-Bradley (indicador, distancia al extremo), Spearman (<span class="math">c_i=i</span>, <span class="math">k</span>) y Kruskal-Wallis (un indicador por grupo, <span class="math">k</span>). Al costado, Hájek: con la condición de Noether, <span class="math">T</span> estandarizado es asintóticamente normal.</figcaption></figure><div class="prose"><p>La distribución exacta de <span class="math">T</span> se obtiene enumerando permutaciones, o con recurrencias como la de Mann y Whitney. Para muestras grandes se usa la normal.</p></div><div class="enunciado enunciado-teorema" id="inf11-hajek"><p class="enunciado-t"><b>Teorema 11.19</b> <span class="nombre">(normalidad asintótica de los estadísticos lineales de rangos)</span></p><p>Si los puntajes son <span class="math">a_N(k)=\varphi\bigl(k/(N+1)\bigr)</span> con <span class="math">\varphi</span> no constante y de cuadrado integrable en <span class="math">(0,1)</span>, y los coeficientes cumplen la <b>condición de Noether</b> <span class="math">\max_i(c_i-\bar c)^2\big/\sum_i(c_i-\bar c)^2\to0</span>, entonces bajo <span class="math">H_0</span></p><div class="math-display">\frac{T-E\,T}{\sqrt{\operatorname{Var}T}}\xrightarrow{d}N(0,1).</div></div><div class="prose"><p>Es el teorema de Jaroslav Hájek (1961), que culminó trabajos de Wald y Wolfowitz (1944) y de Noether (1949); está en el libro de Hájek y Šidák (1967). No se demuestra aquí: la demostración aproxima <span class="math">T</span> por una suma de variables independientes, <span class="math">\sum c_i\varphi(U_i)</span> con <span class="math">U_i=F(X_i)</span>, y aplica el teorema central del límite (TCL, <i>central limit theorem</i>) de Lindeberg de <a href="https://aaramirez.github.io/mate-probabilidades-avanzadas/08-teorema-central-del-limite.html" target="_blank" rel="noopener">Probabilidades avanzadas cap. 8</a>. Para WMW, la condición de Noether vale si <span class="math">m/N</span> se mantiene lejos de 0 y de 1.</p><p>¿Qué puntajes elegir? Para un corrimiento de una densidad <span class="math">f</span>, la prueba de rangos localmente más potente usa <span class="math">\varphi(u)=-f'(F^{-1}(u))/f(F^{-1}(u))</span>: con la logística sale Wilcoxon; con la normal, los puntajes de <b>van der Waerden</b> <span class="math">\Phi^{-1}\bigl(k/(N+1)\bigr)</span>. Para un cambio de escala en la exponencial, el caso de la vida de las baterías, salen los puntajes de <b>Savage</b>, <span class="math">a(k)=\sum_{j=N-k+1}^N1/j</span>, que son las esperanzas de los estadísticos de orden de una <span class="math">\text{Exp}(1)</span>. Con los dos turnos, la prueba de Savage da <span class="math">z=1{,}85</span> y <span class="math">p=0{,}065</span> (normal), algo mejor que WMW: usa la forma de la familia sin dejar de ser exacta bajo <span class="math">H_0</span>. En análisis de supervivencia, esa misma prueba con censura es la <b>prueba del logaritmo del rango</b> (<i>log-rank test</i>).</p><p>Con empates se usan rangos medios; la media no cambia, pero la varianza baja. Para WMW se multiplica por <span class="math">1-\sum_g(t_g^3-t_g)/(N^3-N)</span>, donde <span class="math">t_g</span> es el tamaño de cada grupo de empatados.</p></div></section>
+<section><h2>Varias muestras: Kruskal-Wallis</h2><div class="prose"><p>Con <span class="math">k</span> grupos de tamaños <span class="math">n_1,\dots,n_k</span> y <span class="math">N=\sum n_j</span>, sea <span class="math">\bar R_j</span> el rango medio del grupo <span class="math">j</span> en la muestra conjunta. Si todos vienen de la misma distribución continua, cada <span class="math">\bar R_j</span> debería quedar cerca de <span class="math">(N+1)/2</span>.</p></div><div class="enunciado enunciado-definicion" id="inf11-kw"><p class="enunciado-t"><b>Definición 11.20</b> <span class="nombre">(Kruskal-Wallis)</span></p><p>El <b>estadístico de Kruskal-Wallis</b> es</p><div class="math-display" id="eq:inf11-kw">H=\frac{12}{N(N+1)}\sum_{j=1}^kn_j\Bigl(\bar R_j-\frac{N+1}2\Bigr)^2.\tag{11.5}</div></div><div class="prose"><p>Es el análisis de varianza (ANOVA, <i>analysis of variance</i>) del <a href="08-razon-de-verosimilitudes.html">cap. 8</a> hecho con los rangos en lugar de los datos: la suma de cuadrados entre grupos dividida por la varianza total de los rangos, <span class="math">N(N+1)/12</span>. William Kruskal y W. Allen Wallis lo publicaron en 1952.</p></div><div class="enunciado enunciado-proposicion" id="inf11-kw-media"><p class="enunciado-t"><b>Proposición 11.21</b> <span class="nombre">(la media de Kruskal-Wallis)</span></p><p>Bajo <span class="math">H_0</span>, <span class="math">E\,H=k-1</span>, exactamente, para cualquier tamaño de los grupos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-kw-media">Proposición 11.21</a></summary><p><span class="math">n_j\bar R_j</span> es la suma de rangos del grupo <span class="math">j</span>, un estadístico de Wilcoxon con <span class="math">m=n_j</span>. Por el <a class="ref" href="#inf11-wmw-momentos">Teorema 11.14</a>, <span class="math">E\bar R_j=\frac{N+1}2</span> y <span class="math">\operatorname{Var}\bar R_j=\frac{n_j(N-n_j)(N+1)}{12\,n_j^2}=\frac{(N-n_j)(N+1)}{12\,n_j}</span>. Luego</p><div class="math-display">E\,H=\frac{12}{N(N+1)}\sum_jn_j\frac{(N-n_j)(N+1)}{12\,n_j}=\frac1N\sum_j(N-n_j)=\frac{kN-N}N=k-1.\ \blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La media es la de una <span class="math">\chi^2_{k-1}</span>, y eso no es casualidad: el vector de los <span class="math">\sqrt{n_j}(\bar R_j-\frac{N+1}2)</span>, estandarizado, es asintóticamente normal con matriz de covarianza de proyección de rango <span class="math">k-1</span>, y <span class="math">H</span> es su norma al cuadrado. Por la forma cuadrática de <a href="https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html" target="_blank" rel="noopener">Probabilidad cap. 16</a>, <span class="math">H\xrightarrow{d}\chi^2_{k-1}</span> cuando todos los <span class="math">n_j\to\infty</span> en proporción fija. Con <span class="math">k=2</span>, <span class="math">H</span> es el cuadrado del <span class="math">z</span> de WMW sin corrección.</p></div><div class="enunciado enunciado-ejemplo" id="inf11-ej-kw"><p class="enunciado-t"><b>Ejemplo 11.22</b> <span class="nombre">(tres proveedores de celdas)</span></p><p>Con 8 celdas por proveedor y <span class="math">N=24</span>, los rangos medios son <span class="math">12{,}375</span> (A), <span class="math">15{,}0625</span> (B) y <span class="math">10{,}0625</span> (C), frente a <span class="math">12{,}5</span> esperado. La fórmula da <span class="math">H=0{,}16\,(0{,}0156+6{,}566+5{,}941)=2{,}004</span>; con la corrección por los tres empates dobles, <span class="math">2{,}006</span>, y con la <span class="math">\chi^2_2</span> el valor p es <span class="math">0{,}367</span>. El ANOVA daba <span class="math">F=1{,}540</span> y <span class="math">p=0{,}238</span>. Ninguna de las dos ve diferencias entre los proveedores.</p></div><figure class="fig fig-esquema" id="11-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Tres franjas, proveedores A, B y C, con las 24 autonomías como puntos sobre una escala de 9,5 a 15 horas, cada punto con su rango en la muestra conjunta. Una marca vertical en cada franja indica el rango medio: 12,4 en A, 15,1 en B y 10,1 en C, frente a una línea punteada en 12,5, el rango medio esperado. H vale 2,006 y el valor p 0,367.">
+<rect x="50.0" y="34.0" width="480.0" height="70.0" rx="4" style="fill:var(--accent-soft)"/>
+<text x="42.0" y="84.0" class="t t-b" text-anchor="end" style="fill:var(--accent)">A</text>
+<circle cx="252.4" cy="80.0" r="4" style="fill:var(--accent)"/>
+<text x="252.4" y="46.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">10,5</text>
+<circle cx="319.3" cy="80.0" r="4" style="fill:var(--accent)"/>
+<text x="319.3" y="70.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">16</text>
+<circle cx="168.7" cy="80.0" r="4" style="fill:var(--accent)"/>
+<text x="168.7" y="70.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">3</text>
+<circle cx="461.5" cy="80.0" r="4" style="fill:var(--accent)"/>
+<text x="461.5" y="70.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">23</text>
+<circle cx="235.6" cy="80.0" r="4" style="fill:var(--accent)"/>
+<text x="235.6" y="58.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">9</text>
+<circle cx="227.3" cy="80.0" r="4" style="fill:var(--accent)"/>
+<text x="227.3" y="70.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">7,5</text>
+<circle cx="478.2" cy="80.0" r="4" style="fill:var(--accent)"/>
+<text x="478.2" y="58.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">24</text>
+<circle cx="202.2" cy="80.0" r="4" style="fill:var(--accent)"/>
+<text x="202.2" y="70.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">6</text>
+<rect x="50.0" y="119.0" width="480.0" height="70.0" rx="4" style="fill:var(--warm-soft)"/>
+<text x="42.0" y="169.0" class="t t-b" text-anchor="end" style="fill:var(--warm)">B</text>
+<circle cx="411.3" cy="165.0" r="4" style="fill:var(--warm)"/>
+<text x="411.3" y="155.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">20</text>
+<circle cx="193.8" cy="165.0" r="4" style="fill:var(--warm)"/>
+<text x="193.8" y="143.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">5</text>
+<circle cx="419.6" cy="165.0" r="4" style="fill:var(--warm)"/>
+<text x="419.6" y="143.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">21</text>
+<circle cx="453.1" cy="165.0" r="4" style="fill:var(--warm)"/>
+<text x="453.1" y="155.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">22</text>
+<circle cx="269.1" cy="165.0" r="4" style="fill:var(--warm)"/>
+<text x="269.1" y="155.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">12,5</text>
+<circle cx="386.2" cy="165.0" r="4" style="fill:var(--warm)"/>
+<text x="386.2" y="155.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">19</text>
+<circle cx="185.5" cy="165.0" r="4" style="fill:var(--warm)"/>
+<text x="185.5" y="155.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<circle cx="344.4" cy="165.0" r="4" style="fill:var(--warm)"/>
+<text x="344.4" y="155.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">17</text>
+<rect x="50.0" y="204.0" width="480.0" height="70.0" rx="4" style="fill:var(--good-soft)"/>
+<text x="42.0" y="254.0" class="t t-b" text-anchor="end" style="fill:var(--good)">C</text>
+<circle cx="252.4" cy="250.0" r="4" style="fill:var(--good)"/>
+<text x="252.4" y="228.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">10,5</text>
+<circle cx="93.5" cy="250.0" r="4" style="fill:var(--good)"/>
+<text x="93.5" y="240.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">1</text>
+<circle cx="160.4" cy="250.0" r="4" style="fill:var(--good)"/>
+<text x="160.4" y="240.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">2</text>
+<circle cx="361.1" cy="250.0" r="4" style="fill:var(--good)"/>
+<text x="361.1" y="240.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">18</text>
+<circle cx="302.5" cy="250.0" r="4" style="fill:var(--good)"/>
+<text x="302.5" y="240.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">15</text>
+<circle cx="277.5" cy="250.0" r="4" style="fill:var(--good)"/>
+<text x="277.5" y="216.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">14</text>
+<circle cx="269.1" cy="250.0" r="4" style="fill:var(--good)"/>
+<text x="269.1" y="240.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">12,5</text>
+<circle cx="227.3" cy="250.0" r="4" style="fill:var(--good)"/>
+<text x="227.3" y="240.0" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">7,5</text>
+<path d="M60.0 300.0 L520.0 300.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M101.8 300.0 L101.8 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="101.8" y="318.0" class="t t-xs t-m" text-anchor="middle">10 h</text>
+<path d="M185.5 300.0 L185.5 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="185.5" y="318.0" class="t t-xs t-m" text-anchor="middle">11 h</text>
+<path d="M269.1 300.0 L269.1 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="269.1" y="318.0" class="t t-xs t-m" text-anchor="middle">12 h</text>
+<path d="M352.7 300.0 L352.7 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="352.7" y="318.0" class="t t-xs t-m" text-anchor="middle">13 h</text>
+<path d="M436.4 300.0 L436.4 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="436.4" y="318.0" class="t t-xs t-m" text-anchor="middle">14 h</text>
+<path d="M520.0 300.0 L520.0 305.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<text x="520.0" y="318.0" class="t t-xs t-m" text-anchor="middle">15 h</text>
+<text x="650.0" y="22.0" class="t t-s t-b" text-anchor="middle">rango medio</text>
+<path d="M650.0 36.0 L650.0 260.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;stroke-dasharray:4 3"/>
+<text x="650.0" y="276.0" class="t t-xs" text-anchor="middle">12,5 esperado</text>
+<path d="M650.0 80.0 L647.5 80.0" style="stroke:var(--accent);stroke-width:4;fill:none"/>
+<path d="M647.5 66.0 L647.5 94.0" style="stroke:var(--accent);stroke-width:2.5;fill:none"/>
+<text x="641.5" y="62.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--accent)">12,38</text>
+<path d="M650.0 165.0 L701.2 165.0" style="stroke:var(--warm);stroke-width:4;fill:none"/>
+<path d="M701.2 151.0 L701.2 179.0" style="stroke:var(--warm);stroke-width:2.5;fill:none"/>
+<text x="707.2" y="147.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">15,06</text>
+<path d="M650.0 250.0 L601.2 250.0" style="stroke:var(--good);stroke-width:4;fill:none"/>
+<path d="M601.2 236.0 L601.2 264.0" style="stroke:var(--good);stroke-width:2.5;fill:none"/>
+<text x="595.2" y="232.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">10,06</text>
+<text x="650.0" y="300.0" class="t t-s t-b" text-anchor="middle">H = 2,006 · p = 0,367</text>
+</svg></div><figcaption><b>Kruskal-Wallis con tres proveedores.</b> Tres franjas horizontales, A, B y C, con las 24 autonomías como puntos sobre una escala común de 9,5 a 15 h; cada punto lleva su rango en la muestra conjunta. Una marca vertical en cada franja señala el rango medio (12,4; 15,1; 10,1) y una línea punteada común, el 12,5 esperado. Las distancias de las marcas a la línea son lo que suma <span class="math">H</span>.</figcaption></figure></section>
+<section><h2>Correlación por rangos: Spearman y Kendall, con y sin empates</h2><div class="prose"><p>Con pares <span class="math">(X_i,Y_i)</span>, <span class="math">i=1,\dots,n</span>, la pregunta es si las dos variables están asociadas. La correlación de Pearson mide asociación lineal y la mueve un solo punto. Las de rangos miden asociación <b>monótona</b>.</p></div><div class="enunciado enunciado-definicion" id="inf11-spearman"><p class="enunciado-t"><b>Definición 11.23</b> <span class="nombre">(correlación de Spearman)</span></p><p>Sean <span class="math">R_i</span> el rango de <span class="math">X_i</span> entre las <span class="math">X</span> y <span class="math">S_i</span> el de <span class="math">Y_i</span> entre las <span class="math">Y</span>. El <b>coeficiente de Spearman</b> <span class="math">r_s</span> es la correlación de Pearson de los pares <span class="math">(R_i,S_i)</span>.</p></div><div class="enunciado enunciado-proposicion" id="inf11-spearman-d"><p class="enunciado-t"><b>Proposición 11.24</b> <span class="nombre">(la fórmula con las diferencias de rangos)</span></p><p>Sin empates, con <span class="math">d_i=R_i-S_i</span>, <span class="math">\displaystyle r_s=1-\frac{6\sum_id_i^2}{n(n^2-1)}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-spearman-d">Proposición 11.24</a></summary><p>Los dos vectores de rangos son permutaciones de <span class="math">\{1,\dots,n\}</span>, así que tienen la misma media <span class="math">\frac{n+1}2</span> y la misma suma de cuadrados centrada <span class="math">Q=\sum_k(k-\frac{n+1}2)^2=\frac{n(n^2-1)}{12}</span>. Con <span class="math">\tilde R_i=R_i-\frac{n+1}2</span> y <span class="math">\tilde S_i</span> igual, <span class="math">\sum d_i^2=\sum(\tilde R_i-\tilde S_i)^2=2Q-2\sum\tilde R_i\tilde S_i</span>, y entonces <span class="math">r_s=\frac{\sum\tilde R_i\tilde S_i}{Q}=1-\frac{\sum d_i^2}{2Q}=1-\frac{6\sum d_i^2}{n(n^2-1)}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="inf11-spearman-nula"><p class="enunciado-t"><b>Proposición 11.25</b> <span class="nombre">(Spearman bajo independencia)</span></p><p>Si las <span class="math">X</span> son independientes de las <span class="math">Y</span> y las dos son continuas, <span class="math">E\,r_s=0</span> y <span class="math">\operatorname{Var}r_s=\frac1{n-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-spearman-nula">Proposición 11.25</a></summary><p>Reordena los pares por las <span class="math">X</span>, de modo que <span class="math">R_i=i</span>. Por la independencia, los rangos <span class="math">S_i</span> de las <span class="math">Y</span> en ese orden siguen siendo uniformes sobre las permutaciones. Entonces <span class="math">Q\,r_s=\sum_i\tilde i\,\tilde S_i</span> es un estadístico lineal de rangos con <span class="math">c_i=i-\frac{n+1}2</span> y <span class="math">a(k)=k-\frac{n+1}2</span>, con <span class="math">\bar c=\bar a=0</span>. Por el <a class="ref" href="#inf11-lineal-momentos">Teorema 11.18</a>, su media es 0 y su varianza <span class="math">\frac1{n-1}Q\cdot Q</span>, así que <span class="math">\operatorname{Var}r_s=\frac{Q^2}{(n-1)Q^2}=\frac1{n-1}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-definicion" id="inf11-kendall"><p class="enunciado-t"><b>Definición 11.26</b> <span class="nombre">(tau de Kendall)</span></p><p>Un par de observaciones <span class="math">i&lt;j</span> es <b>concordante</b> si <span class="math">(X_i-X_j)(Y_i-Y_j)&gt;0</span> y <b>discordante</b> si es <span class="math">&lt;0</span>. Con <span class="math">C</span> concordantes y <span class="math">D</span> discordantes, <span class="math">\tau=\frac{C-D}{\binom n2}</span>.</p></div><div class="prose"><p>Bajo independencia, <span class="math">E\tau=0</span> y <span class="math">\operatorname{Var}\tau=\frac{2(2n+5)}{9n(n-1)}</span> (Kendall, 1938); la cuenta usa que <span class="math">D</span> es el número de inversiones de una permutación al azar. Con empates se usan rangos medios en Spearman y, en Kendall, la versión <span class="math">\tau_b</span>, que divide <span class="math">C-D</span> por <span class="math">\sqrt{(\binom n2-T_x)(\binom n2-T_y)}</span>, con <span class="math">T_x</span> y <span class="math">T_y</span> los pares empatados en cada variable; es la que da <code>scipy.stats.kendalltau</code> por omisión.</p></div><div class="enunciado enunciado-ejemplo" id="inf11-ej-temperatura"><p class="enunciado-t"><b>Ejemplo 11.27</b> <span class="nombre">(temperatura del banco y vida)</span></p><p>En los 15 pares de temperatura y vida, Pearson da <span class="math">r=-0{,}395</span> (<span class="math">p=0{,}145</span>), Spearman <span class="math">r_s=-0{,}229</span> (<span class="math">p=0{,}412</span>) y Kendall, con 43 pares concordantes, 61 discordantes y uno empatado en la temperatura, <span class="math">\tau_b=-0{,}172</span> (<span class="math">p=0{,}372</span>). La aproximación normal de Spearman, <span class="math">z=r_s\sqrt{n-1}=-0{,}86</span>, da <span class="math">p=0{,}39</span>. Casi todo el Pearson viene de un punto: la batería probada a $21{,}2\,^\circ$C, la más fría, duró 2518 h, la que más. Sin ella, Pearson baja a <span class="math">-0{,}001</span>; Spearman, a <span class="math">-0{,}051</span>.</p></div><figure class="fig fig-comparacion" id="11-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 366" role="img" aria-label="Dos paneles. A la izquierda, la vida contra la temperatura de 15 baterías con la recta de mínimos cuadrados, inclinada hacia abajo por el punto de 21,2 grados y 2518 horas, marcado aparte: Pearson menos 0,395. A la derecha, los rangos de los mismos pares en una cuadrícula de 15 por 15, donde ese punto es la esquina 1, 15 y la nube no tiene dirección: Spearman menos 0,229.">
+<text x="210.0" y="24.0" class="t t-s t-b" text-anchor="middle">valores: r de Pearson = −0,395</text>
+<rect x="60.0" y="40.0" width="300.0" height="280.0" rx="0" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+<text x="60.0" y="336.0" class="t t-xs t-m" text-anchor="middle">20 °C</text>
+<text x="117.7" y="336.0" class="t t-xs t-m" text-anchor="middle">25 °C</text>
+<text x="175.4" y="336.0" class="t t-xs t-m" text-anchor="middle">30 °C</text>
+<text x="233.1" y="336.0" class="t t-xs t-m" text-anchor="middle">35 °C</text>
+<text x="290.8" y="336.0" class="t t-xs t-m" text-anchor="middle">40 °C</text>
+<text x="348.5" y="336.0" class="t t-xs t-m" text-anchor="middle">45 °C</text>
+<text x="54.0" y="311.8" class="t t-xs t-m" text-anchor="end">500</text>
+<text x="54.0" y="251.0" class="t t-xs t-m" text-anchor="end">1000</text>
+<text x="54.0" y="190.1" class="t t-xs t-m" text-anchor="end">1500</text>
+<text x="54.0" y="129.2" class="t t-xs t-m" text-anchor="end">2000</text>
+<text x="54.0" y="68.3" class="t t-xs t-m" text-anchor="end">2500</text>
+<path d="M60.0 180.0 L360.0 264.7" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<circle cx="170.8" cy="275.8" r="4" style="fill:var(--accent)"/>
+<circle cx="212.3" cy="173.1" r="4" style="fill:var(--accent)"/>
+<circle cx="327.7" cy="241.2" r="4" style="fill:var(--accent)"/>
+<circle cx="246.9" cy="223.5" r="4" style="fill:var(--accent)"/>
+<circle cx="204.2" cy="206.2" r="4" style="fill:var(--accent)"/>
+<circle cx="282.7" cy="206.9" r="4" style="fill:var(--accent)"/>
+<circle cx="310.4" cy="306.5" r="4" style="fill:var(--accent)"/>
+<circle cx="259.6" cy="280.8" r="4" style="fill:var(--accent)"/>
+<circle cx="160.4" cy="252.2" r="4" style="fill:var(--accent)"/>
+<circle cx="131.5" cy="265.6" r="4" style="fill:var(--accent)"/>
+<circle cx="290.8" cy="186.8" r="4" style="fill:var(--accent)"/>
+<circle cx="259.6" cy="273.1" r="4" style="fill:var(--accent)"/>
+<circle cx="111.9" cy="220.5" r="4" style="fill:var(--accent)"/>
+<circle cx="346.2" cy="228.3" r="4" style="fill:var(--accent)"/>
+<circle cx="73.8" cy="62.2" r="6" style="fill:var(--warm)"/>
+<text x="83.8" y="66.2" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">21,2 °C; 2518 h</text>
+<text x="210.0" y="352.0" class="t t-xs t-m" text-anchor="middle">sin ese punto, r = −0,001</text>
+<text x="580.0" y="24.0" class="t t-s t-b" text-anchor="middle">rangos: rₛ de Spearman = −0,229</text>
+<path d="M440.0 40.0 L440.0 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 40.0 L720.0 40.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M458.7 40.0 L458.7 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 58.7 L720.0 58.7" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M477.3 40.0 L477.3 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 77.3 L720.0 77.3" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M496.0 40.0 L496.0 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 96.0 L720.0 96.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M514.7 40.0 L514.7 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 114.7 L720.0 114.7" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M533.3 40.0 L533.3 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 133.3 L720.0 133.3" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M552.0 40.0 L552.0 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 152.0 L720.0 152.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M570.7 40.0 L570.7 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 170.7 L720.0 170.7" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M589.3 40.0 L589.3 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 189.3 L720.0 189.3" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M608.0 40.0 L608.0 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 208.0 L720.0 208.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M626.7 40.0 L626.7 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 226.7 L720.0 226.7" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M645.3 40.0 L645.3 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 245.3 L720.0 245.3" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M664.0 40.0 L664.0 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 264.0 L720.0 264.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M682.7 40.0 L682.7 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 282.7 L720.0 282.7" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M701.3 40.0 L701.3 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 301.3 L720.0 301.3" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M720.0 40.0 L720.0 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<path d="M440.0 320.0 L720.0 320.0" style="stroke:var(--grid);stroke-width:1;fill:none"/>
+<circle cx="524.0" cy="273.3" r="4" style="fill:var(--accent)"/>
+<circle cx="561.3" cy="68.0" r="4" style="fill:var(--accent)"/>
+<circle cx="692.0" cy="198.7" r="4" style="fill:var(--accent)"/>
+<circle cx="580.0" cy="161.3" r="4" style="fill:var(--accent)"/>
+<circle cx="542.7" cy="105.3" r="4" style="fill:var(--accent)"/>
+<circle cx="636.0" cy="124.0" r="4" style="fill:var(--accent)"/>
+<circle cx="673.3" cy="310.7" r="4" style="fill:var(--accent)"/>
+<circle cx="608.0" cy="292.0" r="4" style="fill:var(--accent)"/>
+<circle cx="505.3" cy="217.3" r="4" style="fill:var(--accent)"/>
+<circle cx="486.7" cy="236.0" r="4" style="fill:var(--accent)"/>
+<circle cx="654.7" cy="86.7" r="4" style="fill:var(--accent)"/>
+<circle cx="608.0" cy="254.7" r="4" style="fill:var(--accent)"/>
+<circle cx="468.0" cy="142.7" r="4" style="fill:var(--accent)"/>
+<circle cx="710.7" cy="180.0" r="4" style="fill:var(--accent)"/>
+<circle cx="449.3" cy="49.3" r="6" style="fill:var(--warm)"/>
+<text x="449.3" y="336.0" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="434.0" y="314.7" class="t t-xs t-m" text-anchor="end">1</text>
+<text x="524.0" y="336.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<text x="434.0" y="240.0" class="t t-xs t-m" text-anchor="end">5</text>
+<text x="617.3" y="336.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<text x="434.0" y="146.7" class="t t-xs t-m" text-anchor="end">10</text>
+<text x="710.7" y="336.0" class="t t-xs t-m" text-anchor="middle">15</text>
+<text x="434.0" y="53.3" class="t t-xs t-m" text-anchor="end">15</text>
+<text x="580.0" y="352.0" class="t t-xs t-m" text-anchor="middle">rango de la temperatura →   ·   ↑ rango de la vida</text>
+</svg></div><figcaption><b>La misma nube, en valores y en rangos.</b> Dos paneles lado a lado. A la izquierda, la vida contra la temperatura de los 15 pares, con el punto (21,2; 2518) marcado aparte y la recta de mínimos cuadrados que ese punto inclina: <span class="math">r=-0{,}395</span>. A la derecha, los rangos <span class="math">(R_i,S_i)</span> en una cuadrícula de 15 por 15, donde el mismo punto es solo la esquina (1; 15) y la nube no tiene dirección: <span class="math">r_s=-0{,}229</span>.</figcaption></figure><div class="lab" id="11-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Spearman contra Pearson: arrastra un punto atípico en la nube de duración contra temperatura y mira cuál de las dos correlaciones se rompe</h3></div><p class="hint">Empiezan los 15 pares de la fábrica. Arrastra el punto marcado (o cualquier otro) hacia arriba, abajo o a los lados. La gráfica de la izquierda muestra los valores con la recta de mínimos cuadrados y la de la derecha, los rangos. La lectura da <span class="math">r</span> de Pearson, <span class="math">r_s</span> de Spearman y <span class="math">\tau</span> de Kendall con sus valores p y cuánto cambió cada una desde el inicio.</p><style>
+[id="11-lab-3"] .i11c-g{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+[id="11-lab-3"] canvas{width:100%;touch-action:none}
+[id="11-lab-3"] #i11c-cv{cursor:grab}
+@media (max-width:560px){[id="11-lab-3"] .i11c-g{grid-template-columns:1fr}}
+</style>
+<div class="btns">
+  <button type="button" class="primary" id="i11c-reset">Volver a los 15 pares de la fábrica</button>
+  <button type="button" id="i11c-quitar">Llevar el punto marcado al centro de la nube</button>
+</div>
+<div class="i11c-g">
+  <canvas id="i11c-cv" role="img" aria-label="Nube de puntos de vida en horas contra temperatura en grados, con la recta de mínimos cuadrados. El punto de 21,2 grados y 2518 horas está marcado en naranja. Los puntos se pueden arrastrar."></canvas>
+  <canvas id="i11c-rk" role="img" aria-label="Los mismos pares convertidos en rangos, en una cuadrícula de 15 por 15: rango de la temperatura en el eje horizontal y rango de la vida en el vertical."></canvas>
+</div>
+<p class="hint">Izquierda: los valores, con la recta de mínimos cuadrados. Derecha: los rangos. Arrastra el punto naranja hacia arriba hasta 6000 h: en valores se vuelve gigante; en rangos nunca pasa de 15.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>pares</span><span><i style="background:var(--warm)"></i>el que arrastras</span></div>
+<div class="readout texto" id="i11c-out" aria-live="polite"></div></div></section>
+<section><h2>Rachas: la prueba de aleatoriedad y la de Wald-Wolfowitz para dos muestras</h2><div class="prose"><p>En la línea de producción se anota cada batería que sale como buena (B) o mala (M). Si las malas aparecen al azar, deberían estar desparramadas; si una falla de la máquina produce varias seguidas, se amontonan. La <b>racha</b> (<i>run</i>) es un bloque máximo de símbolos iguales: <code>BBBBBBBMMMMBBBBBBBMM</code> tiene 4.</p></div><div class="enunciado enunciado-teorema" id="inf11-rachas"><p class="enunciado-t"><b>Teorema 11.28</b> <span class="nombre">(distribución exacta del número de rachas)</span></p><p>Sea una sucesión de <span class="math">n_1</span> símbolos A y <span class="math">n_2</span> símbolos B, <span class="math">N=n_1+n_2</span>, con los <span class="math">\binom N{n_1}</span> órdenes igual de probables, y <span class="math">R</span> su número de rachas. Para <span class="math">k\ge1</span>,</p><div class="math-display" id="eq:inf11-rachas">P(R=2k)=\frac{2\binom{n_1-1}{k-1}\binom{n_2-1}{k-1}}{\binom N{n_1}},\qquad P(R=2k+1)=\frac{\binom{n_1-1}{k}\binom{n_2-1}{k-1}+\binom{n_1-1}{k-1}\binom{n_2-1}{k}}{\binom N{n_1}}.\tag{11.6}</div><p>Además, <span class="math">E\,R=1+\dfrac{2n_1n_2}N</span> y <span class="math">\operatorname{Var}R=\dfrac{2n_1n_2(2n_1n_2-N)}{N^2(N-1)}</span>.</p></div><div class="prose"><p>La idea: un orden con <span class="math">r_1</span> rachas de A y <span class="math">r_2</span> de B queda determinado por el símbolo con que empieza y por cómo se reparten los A en <span class="math">r_1</span> bloques no vacíos y los B en <span class="math">r_2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#inf11-rachas">Teorema 11.28</a></summary><p>Repartir <span class="math">n</span> objetos iguales en <span class="math">r</span> bloques ordenados no vacíos es elegir <span class="math">r-1</span> de los <span class="math">n-1</span> huecos entre ellos: hay <span class="math">\binom{n-1}{r-1}</span> maneras. Las rachas alternan, así que <span class="math">|r_1-r_2|\le1</span>. Si <span class="math">R=2k</span>, hay <span class="math">k</span> rachas de cada símbolo, y la sucesión puede empezar con A o con B: <span class="math">2\binom{n_1-1}{k-1}\binom{n_2-1}{k-1}</span> órdenes. Si <span class="math">R=2k+1</span>, o hay <span class="math">k+1</span> rachas de A y <span class="math">k</span> de B (empieza y termina en A) o al revés, lo que da el numerador de la segunda fórmula. Cada orden corresponde a una sola de esas elecciones, y todos tienen probabilidad <span class="math">1/\binom N{n_1}</span>.</p><p>Para la media, <span class="math">R=1+\sum_{i=1}^{N-1}I_i</span>, donde <span class="math">I_i=1</span> si los lugares <span class="math">i</span> e <span class="math">i+1</span> tienen símbolos distintos. Por la simetría, <span class="math">P(I_i=1)=2\frac{n_1}N\frac{n_2}{N-1}</span>, y sumando los <span class="math">N-1</span> términos, <span class="math">E\,R=1+\frac{2n_1n_2}N</span>. La varianza sale con los mismos indicadores (<a class="ref" href="#inf11-ejr-rachas-var">Ejercicio 11.7</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Abraham Wald y Jacob Wolfowitz usaron las rachas en 1940 para comparar dos muestras, y probaron que <span class="math">R</span> estandarizado es asintóticamente normal cuando <span class="math">n_1/N</span> tiene un límite en <span class="math">(0,1)</span>.</p></div><div class="enunciado enunciado-ejemplo" id="inf11-ej-racha"><p class="enunciado-t"><b>Ejemplo 11.29</b> <span class="nombre">(las malas vienen juntas)</span></p><p>La sucesión <code>BBBBBBBMMMMBBBBBBBMM</code> tiene <span class="math">n_1=14</span> buenas, <span class="math">n_2=6</span> malas y <span class="math">R=4</span> rachas, cuando se esperan <span class="math">E\,R=1+168/20=9{,}4</span>. Con <a class="ref" href="#eq:inf11-rachas">(11.6)</a>, <span class="math">P(R\le4)=0{,}0039</span>: muy pocas rachas para ser azar, las malas se amontonan. En cambio, las 40 baterías del banco, marcadas en el orden de prueba con <span class="math">+</span> o <span class="math">-</span> según superen o no su mediana, tienen 23 rachas frente a 21 esperadas y desviación <span class="math">3{,}12</span>: nada sospechoso en el orden.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La racha sospechosa: escribe una sucesión de baterías buenas y malas y mira si la prueba de rachas cree que es al azar</h3></div><p class="hint">Toca cada casilla para cambiarla de buena a mala, escribe la sucesión en el campo de texto o usa los botones de ejemplo (amontonada, alternada, al azar con semilla 2026). Las rachas se pintan como bloques, y la gráfica muestra la distribución exacta del número de rachas para tus <span class="math">n_1</span> y <span class="math">n_2</span>, con tu <span class="math">R</span> marcado. La lectura da <span class="math">E\,R</span>, <span class="math">\operatorname{Var}R</span> y los valores p exactos de pocas y de demasiadas rachas: también una sucesión demasiado alternada es sospechosa.</p><style>
+[id="11-lab-2"] canvas{max-width:700px;margin:0 auto}
+[id="11-lab-2"] .i11b-fila{display:flex;flex-wrap:wrap;gap:3px;margin:.5rem 0}
+[id="11-lab-2"] .i11b-c{width:26px;height:30px;padding:0;border-radius:4px;border:1.5px solid var(--good);background:var(--good-soft);color:var(--ink);font:600 12px var(--f-mono);cursor:pointer}
+[id="11-lab-2"] .i11b-c[aria-pressed="true"]{border-color:var(--warm);background:var(--warm-soft)}
+[id="11-lab-2"] .i11b-c.i11b-ini{margin-left:6px}
+[id="11-lab-2"] input[type=text]{width:100%;max-width:520px;font:13px var(--f-mono);padding:.3rem}
+</style>
+<div class="opciones">
+  <label>Sucesión (B buena, M mala; hasta 60)
+    <input type="text" id="i11b-txt" value="BBBBBBBMMMMBBBBBBBMM" maxlength="60" spellcheck="false" autocomplete="off"></label>
+</div>
+<div class="btns">
+  <button type="button" id="i11b-amon">Amontonada</button>
+  <button type="button" id="i11b-alt">Alternada</button>
+  <button type="button" class="primary" id="i11b-azar">Al azar (semilla)</button>
+  <button type="button" id="i11b-sem">Otra semilla</button>
+</div>
+<div class="i11b-fila" id="i11b-fila" aria-label="Casillas de la sucesión: toca una para cambiarla de buena a mala"></div>
+<canvas id="i11b-cv" role="img" aria-label="Distribución exacta del número de rachas para la cantidad de buenas y de malas de la sucesión, en barras, con el número de rachas observado marcado y las dos colas sombreadas."></canvas>
+<p class="hint">Cada racha empieza donde cambia el símbolo (se ve con un espacio entre casillas). Pocas rachas: las malas se amontonan. Demasiadas: se alternan con una regularidad que el azar tampoco da.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>P(R = r) exacta</span><span><i style="background:var(--warm)"></i>colas tan extremas como la observada</span></div>
+<div class="readout texto" id="i11b-out" aria-live="polite"></div></div><div class="prose"><p>La <b>prueba de Wald-Wolfowitz</b> para dos muestras junta las dos, las ordena y marca cada dato con su muestra; pocas rachas indican que las distribuciones difieren. Con los turnos, la sucesión ordenada es <code>NNNMMNNMMNNMMMNNNMMMMM</code> (N noche, M mañana): <span class="math">R=8</span> frente a <span class="math">E\,R=11{,}9</span>, con <span class="math">P(R\le8)=0{,}067</span>. Detecta cualquier diferencia entre <span class="math">F</span> y <span class="math">G</span>, pero tiene poca potencia para un corrimiento: WMW es mejor para eso.</p></div><figure class="fig fig-esquema" id="11-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Arriba, las 22 duraciones de los dos turnos ordenadas como casillas, azules las de la mañana y naranjas las de la noche, con las 8 rachas encerradas en marcos. Abajo, la distribución exacta del número de rachas con 12 y 10 símbolos, en barras de 2 a 21, con las barras de 8 o menos en naranja, que suman 0,067, y la media 11,9 marcada.">
+<rect x="47.0" y="30.0" width="96.0" height="46.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="137.0" y="30.0" width="66.0" height="46.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="197.0" y="30.0" width="66.0" height="46.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="257.0" y="30.0" width="66.0" height="46.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="317.0" y="30.0" width="66.0" height="46.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="377.0" y="30.0" width="96.0" height="46.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="467.0" y="30.0" width="96.0" height="46.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="557.0" y="30.0" width="156.0" height="46.0" rx="6" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<rect x="52.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="65.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">N</text>
+<rect x="82.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="95.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">N</text>
+<rect x="112.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="125.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">N</text>
+<rect x="142.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="155.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="172.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="185.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="202.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="215.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">N</text>
+<rect x="232.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="245.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">N</text>
+<rect x="262.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="275.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="292.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="305.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="322.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="335.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">N</text>
+<rect x="352.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="365.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">N</text>
+<rect x="382.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="395.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="412.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="425.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="442.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="455.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="472.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="485.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">N</text>
+<rect x="502.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="515.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">N</text>
+<rect x="532.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="545.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">N</text>
+<rect x="562.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="575.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="592.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="605.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="622.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="635.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="652.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="665.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<rect x="682.0" y="36.0" width="26.0" height="34.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="695.0" y="58.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">M</text>
+<text x="380.0" y="98.0" class="t t-s t-b" text-anchor="middle">M mañana · N noche · R = 8 rachas</text>
+<rect x="58.0" y="360.0" width="24.0" height="0.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="70.0" y="376.0" class="t t-xs t-m" text-anchor="middle">2</text>
+<rect x="91.0" y="360.0" width="24.0" height="0.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="103.0" y="376.0" class="t t-xs t-m" text-anchor="middle">3</text>
+<rect x="124.0" y="359.6" width="24.0" height="0.4" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="136.0" y="376.0" class="t t-xs t-m" text-anchor="middle">4</text>
+<rect x="157.0" y="358.4" width="24.0" height="1.6" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="169.0" y="376.0" class="t t-xs t-m" text-anchor="middle">5</text>
+<rect x="190.0" y="352.9" width="24.0" height="7.1" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="202.0" y="376.0" class="t t-xs t-m" text-anchor="middle">6</text>
+<rect x="223.0" y="341.0" width="24.0" height="19.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="235.0" y="376.0" class="t t-xs t-m" text-anchor="middle">7</text>
+<rect x="256.0" y="310.0" width="24.0" height="50.0" rx="1" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="268.0" y="376.0" class="t t-xs t-m" text-anchor="middle">8</text>
+<rect x="289.0" y="272.5" width="24.0" height="87.5" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="301.0" y="376.0" class="t t-xs t-m" text-anchor="middle">9</text>
+<rect x="322.0" y="210.0" width="24.0" height="150.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="334.0" y="376.0" class="t t-xs t-m" text-anchor="middle">10</text>
+<rect x="355.0" y="180.0" width="24.0" height="180.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="367.0" y="376.0" class="t t-xs t-m" text-anchor="middle">11</text>
+<rect x="388.0" y="150.0" width="24.0" height="210.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="400.0" y="376.0" class="t t-xs t-m" text-anchor="middle">12</text>
+<rect x="421.0" y="185.0" width="24.0" height="175.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="433.0" y="376.0" class="t t-xs t-m" text-anchor="middle">13</text>
+<rect x="454.0" y="220.0" width="24.0" height="140.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="466.0" y="376.0" class="t t-xs t-m" text-anchor="middle">14</text>
+<rect x="487.0" y="280.0" width="24.0" height="80.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="499.0" y="376.0" class="t t-xs t-m" text-anchor="middle">15</text>
+<rect x="520.0" y="317.1" width="24.0" height="42.9" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="532.0" y="376.0" class="t t-xs t-m" text-anchor="middle">16</text>
+<rect x="553.0" y="343.9" width="24.0" height="16.1" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="565.0" y="376.0" class="t t-xs t-m" text-anchor="middle">17</text>
+<rect x="586.0" y="354.6" width="24.0" height="5.4" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="598.0" y="376.0" class="t t-xs t-m" text-anchor="middle">18</text>
+<rect x="619.0" y="358.8" width="24.0" height="1.2" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="631.0" y="376.0" class="t t-xs t-m" text-anchor="middle">19</text>
+<rect x="652.0" y="359.8" width="24.0" height="0.2" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="664.0" y="376.0" class="t t-xs t-m" text-anchor="middle">20</text>
+<rect x="685.0" y="360.0" width="24.0" height="0.0" rx="1" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>
+<text x="697.0" y="376.0" class="t t-xs t-m" text-anchor="middle">21</text>
+<path d="M50.0 360.0 L720.0 360.0" style="stroke:var(--muted);stroke-width:1.2;fill:none"/>
+<path d="M397.0 130.0 L397.0 360.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;stroke-dasharray:4 3"/>
+<text x="403.0" y="138.0" class="t t-xs t-b" text-anchor="start">E R = 11,9</text>
+<text x="136.0" y="170.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">P(R ≤ 8) = 0,067</text>
+<text x="380.0" y="392.0" class="t t-xs t-m" text-anchor="middle">número de rachas R con n₁ = 12, n₂ = 10</text>
+</svg></div><figcaption><b>Las rachas de los dos turnos.</b> Arriba, las 22 duraciones ordenadas como casillas, azules las de la mañana y naranjas las de la noche, con las 8 rachas encerradas en marcos. Abajo, la distribución exacta de <span class="math">R</span> con <span class="math">n_1=12</span> y <span class="math">n_2=10</span>, en barras de 2 a 21, con las barras <span class="math">R\le8</span> sombreadas (suman <span class="math">0{,}067</span>) y la media <span class="math">11{,}9</span> marcada.</figcaption></figure><figure class="fig fig-flujo" id="11-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 540" role="img" aria-label="Diagrama de decisión para comparar posiciones. Con una muestra o con pares: si es normal, la prueba t; si es simétrica, Wilcoxon de rangos con signo; si no, la de los signos. Con dos muestras independientes: normales con varianzas iguales, Student; normales con varianzas distintas, Welch; si no, Mann-Whitney o Savage. Con tres o más: ANOVA si son normales con la misma varianza; si no, Kruskal-Wallis. Abajo: para la dispersión, Ansari-Bradley o Siegel-Tukey con medianas iguales; para el orden en el tiempo, rachas.">
+<defs><marker id="i11d10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="i11d10-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="i11d10-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M380 10 L530 38 L380 66 L230 38 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="380.0" y="42.0" class="t t-s t-b" text-anchor="middle">¿Cuántas muestras?</text>
+<path d="M300.0 52.0 L120.0 114.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i11d10-muted)"/>
+<text x="200.0" y="74.0" class="t t-xs t-b" text-anchor="end">una (o pares)</text>
+<path d="M380.0 66.0 L390.0 114.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i11d10-muted)"/>
+<text x="392.0" y="92.0" class="t t-xs t-b" text-anchor="start">dos independientes</text>
+<path d="M460.0 52.0 L650.0 114.0" style="stroke:var(--muted);stroke-width:1.4;fill:none" marker-end="url(#i11d10-muted)"/>
+<text x="580.0" y="74.0" class="t t-xs t-b" text-anchor="start">tres o más</text>
+<path d="M120 116 L205 150 L120 184 L35 150 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="120.0" y="154.0" class="t t-s t-b" text-anchor="middle">¿normal?</text>
+<path d="M80.0 172.0 L55.0 212.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i11d10-good)"/>
+<text x="56.0" y="196.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">sí</text>
+<rect x="15.0" y="214.0" width="70.0" height="36.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="50.0" y="236.0" class="t t-s t-b" text-anchor="middle">t</text>
+<path d="M150.0 174.0 L168.0 230.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i11d10-warm)"/>
+<text x="166.0" y="200.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<path d="M175 232 L260 264 L175 296 L90 264 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="175.0" y="268.0" class="t t-s t-b" text-anchor="middle">¿simétrica?</text>
+<path d="M150.0 286.0 L120.0 326.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i11d10-good)"/>
+<text x="128.0" y="306.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">sí</text>
+<path d="M200.0 286.0 L225.0 326.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i11d10-warm)"/>
+<text x="220.0" y="306.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="40.0" y="330.0" width="150.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="115.0" y="349.0" class="t t-s" text-anchor="middle">rangos con signo</text>
+<text x="115.0" y="365.0" class="t t-s" text-anchor="middle">de Wilcoxon</text>
+<rect x="200.0" y="330.0" width="80.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="240.0" y="357.0" class="t t-s t-b" text-anchor="middle">signos</text>
+<path d="M390 116 L475 150 L390 184 L305 150 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="390.0" y="154.0" class="t t-s t-b" text-anchor="middle">¿normales?</text>
+<path d="M390.0 184.0 L390.0 226.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i11d10-good)"/>
+<text x="396.0" y="210.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">sí</text>
+<path d="M390 228 L490 262 L390 296 L290 262 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="390.0" y="258.5" class="t t-s t-b" text-anchor="middle">¿varianzas</text>
+<text x="390.0" y="273.5" class="t t-s t-b" text-anchor="middle">iguales?</text>
+<path d="M360.0 286.0 L340.0 326.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i11d10-good)"/>
+<text x="344.0" y="306.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">sí</text>
+<path d="M420.0 286.0 L440.0 326.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i11d10-warm)"/>
+<text x="436.0" y="306.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="295.0" y="330.0" width="90.0" height="36.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="340.0" y="352.0" class="t t-s t-b" text-anchor="middle">Student</text>
+<rect x="400.0" y="330.0" width="80.0" height="36.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="440.0" y="352.0" class="t t-s t-b" text-anchor="middle">Welch</text>
+<path d="M450.0 170.0 L490.0 206.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i11d10-warm)"/>
+<text x="476.0" y="182.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="470.0" y="210.0" width="120.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="530.0" y="229.0" class="t t-s" text-anchor="middle">Mann-Whitney</text>
+<text x="530.0" y="245.0" class="t t-s" text-anchor="middle">o Savage</text>
+<path d="M660 114 L755 150 L660 186 L565 150 Z" style="stroke:var(--muted);stroke-width:1.4;fill:var(--card)"/>
+<text x="660.0" y="146.5" class="t t-s t-b" text-anchor="middle">¿normales,</text>
+<text x="660.0" y="161.5" class="t t-s t-b" text-anchor="middle">σ² iguales?</text>
+<path d="M630.0 178.0 L625.0 272.0" style="stroke:var(--good);stroke-width:1.4;fill:none" marker-end="url(#i11d10-good)"/>
+<text x="622.0" y="230.0" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">sí</text>
+<path d="M690.0 178.0 L700.0 272.0" style="stroke:var(--warm);stroke-width:1.4;fill:none" marker-end="url(#i11d10-warm)"/>
+<text x="702.0" y="230.0" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="595.0" y="276.0" width="70.0" height="36.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="630.0" y="298.0" class="t t-s t-b" text-anchor="middle">ANOVA</text>
+<rect x="672.0" y="276.0" width="84.0" height="46.0" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="714.0" y="295.0" class="t t-s" text-anchor="middle">Kruskal-</text>
+<text x="714.0" y="311.0" class="t t-s" text-anchor="middle">Wallis</text>
+<rect x="20.0" y="410.0" width="350.0" height="76.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="195.0" y="432.0" class="t t-s t-b" text-anchor="middle">¿La pregunta es la dispersión?</text>
+<text x="195.0" y="452.0" class="t t-s" text-anchor="middle">Ansari-Bradley o Siegel-Tukey,</text>
+<text x="195.0" y="472.0" class="t t-s" text-anchor="middle">con medianas iguales</text>
+<rect x="390.0" y="410.0" width="350.0" height="76.0" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<text x="565.0" y="432.0" class="t t-s t-b" text-anchor="middle">¿Es el orden en el tiempo?</text>
+<text x="565.0" y="452.0" class="t t-s" text-anchor="middle">rachas: aleatoriedad</text>
+<text x="565.0" y="472.0" class="t t-s" text-anchor="middle">o Wald-Wolfowitz</text>
+<text x="380.0" y="520.0" class="t t-s t-m" text-anchor="middle">Las de rangos tienen nivel exacto bajo H₀ con cualquier distribución continua.</text>
+</svg></div><figcaption><b>¿Qué prueba usar para comparar posiciones?</b> Un diagrama de decisión. ¿Una muestra, dos o más? Con una (o pares, sobre las diferencias): si es normal, <span class="math">t</span>; si es simétrica, Wilcoxon de rangos con signo; si no, signos. Con dos independientes: si son normales y de varianzas iguales, Student; normales con varianzas distintas, Welch; si no, Wilcoxon-Mann-Whitney (o Savage para escalas exponenciales). Con tres o más: ANOVA si son normales con la misma varianza; si no, Kruskal-Wallis. A un costado, ¿la pregunta es la dispersión? Ansari-Bradley o Siegel-Tukey, con medianas iguales. ¿Es el orden en el tiempo? Rachas.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Rangos en el software y en las pruebas A/B.</b> En Python, <code>scipy.stats</code> tiene <code>binomtest</code> (signos), <code>wilcoxon</code>, <code>mannwhitneyu</code> (exacta para muestras chicas sin empates), <code>ansari</code>, <code>kruskal</code>, <code>spearmanr</code>, <code>kendalltau</code> y <code>false_discovery_control</code> para muchas pruebas a la vez; en R, <code>wilcox.test</code>, <code>kruskal.test</code>, <code>ansari.test</code> y <code>cor.test(method = "spearman")</code>. En las pruebas A/B de productos digitales, métricas como el ingreso por usuario tienen colas largas y muchos ceros, y Mann-Whitney es una alternativa común a la <span class="math">t</span>; plataformas de código abierto como GrowthBook dejan elegir el método. En ensayos clínicos, la prueba del logaritmo del rango compara supervivencias, y en el control de procesos, las rachas alrededor de la línea central de un gráfico de control son una de las reglas para detectar que el proceso se salió de control (<a href="https://aaramirez.github.io/mate-muestreo/temario.html" target="_blank" rel="noopener">Muestreo y control de calidad</a>).</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="inf11-ejr-signos"><p class="enunciado-t"><b>Ejercicio 11.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con las 40 baterías, haz la prueba de los signos de <span class="math">H_0</span>: mediana <span class="math">=1200</span> h. ¿Cuántas superan 1200 y qué dice el intervalo <span class="math">[659;\,1369)</span>?</p></div><details class="pista"><summary>Pista</summary><p>Cuenta en la lista ordenada del <a href="10-estadisticos-de-orden-y-distribucion-empirica.html">cap. 10</a>: 1190 es la vigésima cuarta.</p></details><details class="solucion"><summary>Solución</summary><p>Superan 1200 las 16 últimas, <span class="math">S=16</span>. Como <span class="math">14\le16\le26</span>, no se rechaza al nivel <span class="math">0{,}0385</span>; equivalentemente, <span class="math">1200\in[659;\,1369)</span>. El valor p bilateral exacto es <span class="math">2P(S\le16)=0{,}268</span>.</p></details><div class="ejercicio" id="inf11-ejr-w-chico"><p class="enunciado-t"><b>Ejercicio 11.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <span class="math">n=4</span>, escribe la distribución exacta de <span class="math">W^+</span> y calcula <span class="math">P(W^+\le1)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Desarrolla <span class="math">(1+t)(1+t^2)(1+t^3)(1+t^4)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El producto es <span class="math">1+t+t^2+2t^3+2t^4+2t^5+2t^6+2t^7+t^8+t^9+t^{10}</span>: <span class="math">W^+</span> toma los valores <span class="math">0</span> a <span class="math">10</span> con masas <span class="math">(1,1,1,2,2,2,2,2,1,1,1)/16</span>. <span class="math">P(W^+\le1)=2/16=0{,}125</span>: con <span class="math">n=4</span> ninguna prueba bilateral al <span class="math">5\,\%</span> puede rechazar.</p></details><div class="ejercicio" id="inf11-ejr-u-turnos"><p class="enunciado-t"><b>Ejercicio 11.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con los turnos de la fábrica, calcula <span class="math">U</span> para la noche (pares en que la noche le gana a la mañana) y comprueba que <span class="math">U_{\text{mañana}}+U_{\text{noche}}=mn</span>.</p></div><details class="pista"><summary>Pista</summary><p>La suma de rangos de la noche es <span class="math">253-165</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">W_{\text{noche}}=88</span> y <span class="math">U_{\text{noche}}=88-55=33</span>. <span class="math">87+33=120=12\cdot10</span>: cada par lo gana uno de los dos, porque no hay empates.</p></details><div class="ejercicio" id="inf11-ejr-arbuthnot"><p class="enunciado-t"><b>Ejercicio 11.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Arbuthnot vio 82 años seguidos con más bautizos de varones. Si cada año fuera una moneda equilibrada, ¿cuál es el valor p unilateral de la prueba de los signos?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">S=82</span> de <span class="math">n=82</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P(S=82)=2^{-82}\approx2{,}07\cdot10^{-25}</span>. Arbuthnot concluyó que no era azar; hoy se sabe que nacen unos 105 varones por cada 100 mujeres.</p></details><div class="ejercicio" id="inf11-ejr-kw-dos"><p class="enunciado-t"><b>Ejercicio 11.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que con <span class="math">k=2</span> grupos, <span class="math">H=\dfrac{(W-E\,W)^2}{\operatorname{Var}W}</span>, donde <span class="math">W</span> es la suma de rangos del primer grupo.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">n_1(\bar R_1-\frac{N+1}2)+n_2(\bar R_2-\frac{N+1}2)=0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">D=n_1(\bar R_1-\frac{N+1}2)=W-E\,W</span>; entonces <span class="math">n_2(\bar R_2-\frac{N+1}2)=-D</span> y <span class="math">\sum_jn_j(\bar R_j-\frac{N+1}2)^2=D^2(\frac1{n_1}+\frac1{n_2})=D^2\frac N{n_1n_2}</span>. Así <span class="math">H=\frac{12}{N(N+1)}\cdot\frac{N D^2}{n_1n_2}=\frac{D^2}{n_1n_2(N+1)/12}=\frac{(W-E\,W)^2}{\operatorname{Var}W}</span>.</p></details><div class="ejercicio" id="inf11-ejr-u-prob"><p class="enunciado-t"><b>Ejercicio 11.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">E\,U=mn\,P(X&gt;Y)</span> aunque <span class="math">F\ne G</span>, y que bajo <span class="math">H_0</span> continua <span class="math">P(X&gt;Y)=\tfrac12</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">U</span> es una suma de <span class="math">mn</span> indicadores con la misma distribución.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">U=\sum_{i,j}\mathbf 1\{X_i&gt;Y_j\}</span> y cada indicador tiene esperanza <span class="math">P(X&gt;Y)</span>. Si <span class="math">F=G</span> continua, <span class="math">P(X&gt;Y)=P(Y&gt;X)</span> por simetría y <span class="math">P(X=Y)=0</span> por el <a class="ref" href="#inf11-sin-empates">Lema 11.2</a>, así que cada una vale <span class="math">\tfrac12</span>. Por eso <span class="math">U/(mn)</span> estima <span class="math">P(X&gt;Y)</span>, y la prueba WMW es, en el fondo, una prueba de <span class="math">P(X&gt;Y)=\tfrac12</span>.</p></details><div class="ejercicio" id="inf11-ejr-rachas-var"><p class="enunciado-t"><b>Ejercicio 11.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra la fórmula de <span class="math">\operatorname{Var}R</span> del <a class="ref" href="#inf11-rachas">Teorema 11.28</a> con los indicadores <span class="math">I_i</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">P(I_i=I_{i+1}=1)</span> (los lugares <span class="math">i,i+1,i+2</span> alternan) y, para <span class="math">|i-j|\ge2</span>, <span class="math">P(I_i=I_j=1)</span> (dos pares disjuntos, cada uno mixto).</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">p=\frac{2n_1n_2}{N(N-1)}</span>. Para vecinos, <span class="math">P(I_iI_{i+1}=1)=\frac{n_1n_2(n_1-1)+n_2n_1(n_2-1)}{N(N-1)(N-2)}=\frac{n_1n_2}{N(N-1)}</span>; hay <span class="math">N-2</span> pares vecinos. Para <span class="math">|i-j|\ge2</span>, <span class="math">P(I_iI_j=1)=\frac{4n_1n_2(n_1-1)(n_2-1)}{N(N-1)(N-2)(N-3)}</span>; hay <span class="math">(N-2)(N-3)</span> pares ordenados así. Entonces <span class="math">\operatorname{Var}R=(N-1)p(1-p)+2(N-2)\bigl(\frac{n_1n_2}{N(N-1)}-p^2\bigr)+(N-2)(N-3)\bigl(\frac{4n_1n_2(n_1-1)(n_2-1)}{N(N-1)(N-2)(N-3)}-p^2\bigr)</span>, y al simplificar queda <span class="math">\frac{2n_1n_2(2n_1n_2-N)}{N^2(N-1)}</span>. Con <span class="math">n_1=n_2=20</span> da <span class="math">9{,}74</span>.</p></details><div class="ejercicio" id="inf11-ejr-savage"><p class="enunciado-t"><b>Ejercicio 11.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que los puntajes de Savage <span class="math">a(k)=\sum_{j=N-k+1}^N1/j</span> suman <span class="math">N</span> y que <span class="math">a(k)=E\,E_{(k)}</span> para <span class="math">E_1,\dots,E_N</span> i.i.d. <span class="math">\text{Exp}(1)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la esperanza, usa los espaciamientos de la exponencial del <a href="10-estadisticos-de-orden-y-distribucion-empirica.html">cap. 10</a>: <span class="math">E_{(k)}-E_{(k-1)}\sim\text{Exp}</span> de tasa <span class="math">N-k+1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por la falta de memoria, <span class="math">E_{(k)}=\sum_{i=1}^k\frac{Z_i}{N-i+1}</span> con <span class="math">Z_i</span> i.i.d. <span class="math">\text{Exp}(1)</span>, así que <span class="math">E\,E_{(k)}=\sum_{i=1}^k\frac1{N-i+1}=\sum_{j=N-k+1}^N\frac1j=a(k)</span>. Luego <span class="math">\sum_ka(k)=E\sum_kE_{(k)}=E\sum_iE_i=N</span>, y <span class="math">\bar a=1</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Qué prueba de rangos va aquí?</h3></div><div class="code-copia"><pre><code>Dame seis situaciones de una fábrica (una muestra, pares antes y después, dos lotes, tres proveedores, dos variables medidas en las mismas piezas, una sucesión en el tiempo) sin decirme la prueba. Para cada una diré qué prueba de rangos usaría, qué supuesto necesita (continuidad, simetría, medianas iguales) y cuál sería su alternativa paramétrica. Corrígeme con un ejemplo numérico cuando me equivoque.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración</h3></div><div class="code-copia"><pre><code>Te paso mi demostración de que la varianza de la suma de rangos de Wilcoxon es $mn(N+1)/12$. Revisa que use la uniformidad de los rangos bajo $H_0$, que la covarianza entre dos rangos sea negativa y esté bien calculada y que no suponga independencia entre los rangos. Señala el primer paso equivocado sin darme la demostración completa.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Bajo la hipótesis nula de que todas las observaciones vienen de la misma distribución continua, el vector de rangos es uniforme sobre las permutaciones, y eso basta para calcular la distribución exacta de cualquier estadístico que dependa solo de los rangos: signos, rangos con signo, Wilcoxon-Mann-Whitney, Kruskal-Wallis, Spearman, Kendall y rachas. Sus medias y varianzas salen de un solo resultado sobre estadísticos lineales de rangos, y para muestras grandes la normal o la <span class="math">\chi^2</span> dan los valores p. Se pierde poca potencia frente a la <span class="math">t</span> con datos normales y se gana mucha con colas pesadas. <b>Si solo se usa el orden de los datos, la distribución del estadístico no depende de la población.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué distribución tiene el vector de rangos bajo <span class="math">H_0</span> y qué se necesita para eso?</summary><p>Uniforme sobre las <span class="math">N!</span> permutaciones; basta que las variables sean intercambiables (por ejemplo, i.i.d.) y continuas, para que no haya empates.</p></details><details><summary>¿Cómo se relacionan la prueba de los signos y el intervalo <span class="math">(X_{(k)},X_{(n-k+1)})</span> del cap. 10?</summary><p>Son duales: el intervalo es el conjunto de medianas <span class="math">m_0</span> que la prueba de los signos no rechaza.</p></details><details><summary>¿Qué supuesto agrega Wilcoxon de rangos con signo a la prueba de los signos?</summary><p>La simetría de la distribución alrededor de <span class="math">m_0</span>.</p></details><details><summary>¿Cuánto vale la varianza de <span class="math">U</span> con 12 y 10 datos?</summary><p><span class="math">12\cdot10\cdot23/12=230</span>.</p></details><details><summary>¿Qué estima <span class="math">U/(mn)</span>?</summary><p>La probabilidad de que una observación de la primera muestra supere a una de la segunda, <span class="math">P(X&gt;Y)</span>.</p></details><details><summary>¿Por qué Pearson y Spearman difieren tanto en la temperatura y la vida?</summary><p>Porque un solo punto (la batería más fría, que duró 2518 h) arrastra a Pearson; en rangos ese punto pesa como cualquier otro.</p></details><details><summary>¿Qué indican muy pocas rachas en una sucesión de buenas y malas?</summary><p>Que los símbolos se amontonan, como cuando una falla produce varias malas seguidas.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son las pruebas de Mood y de Fligner-Killeen para la escala, y en qué se diferencian de Ansari-Bradley?<small>Pista: busca «Fligner-Killeen test of homogeneity of variances».</small></li><li>¿Cómo se calcula de forma eficiente la distribución exacta de Mann-Whitney para muestras medianas?<small>Pista: busca «Mann-Whitney exact distribution recursion» o el algoritmo de Streitberg y Röhmel.</small></li><li>¿Qué es la prueba de Friedman y cuándo reemplaza a Kruskal-Wallis?<small>Pista: busca «Friedman test randomized block design ranks».</small></li><li>¿Qué es el estimador de Hodges-Lehmann y cómo se construye su intervalo de confianza a partir de la prueba de Wilcoxon?<small>Pista: busca «Hodges-Lehmann estimator confidence interval Walsh averages».</small></li><li>¿Qué son la prueba de Jonckheere-Terpstra y la de Page para alternativas ordenadas?<small>Pista: busca «Jonckheere-Terpstra test ordered alternatives».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Mann%E2%80%93Whitney_U_test" target="_blank" rel="noopener">Mann–Whitney U test <small>definición, relación con <span class="math">P(X&gt;Y)</span>, distribución y eficiencia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Wilcoxon_signed-rank_test" target="_blank" rel="noopener">Wilcoxon signed-rank test <small>la prueba de una muestra, con empates y ceros, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Wald%E2%80%93Wolfowitz_runs_test" target="_blank" rel="noopener">Wald–Wolfowitz runs test <small>la distribución de las rachas y sus usos, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html" target="_blank" rel="noopener">scipy.stats.mannwhitneyu <small>documentación de SciPy, con los métodos exacto y asintótico, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Kruskal%E2%80%93Wallis_test" target="_blank" rel="noopener">Kruskal–Wallis test <small>el estadístico, la corrección por empates y la aproximación χ², en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  const coma=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const Phi=x=>{const t=1/(1+0.2316419*Math.abs(x)),y=t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));const q=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*y;return x>=0?1-q:q;};
+  let n=8,hechos=0,cuenta=[],exacta=[],ultimo=-1,anim=0;
+  const total=()=>Math.pow(2,n),M=()=>n*(n+1)/2;
+  function exactaDP(){let c=[1];for(let k=1;k<=n;k++){const nc=new Array(c.length+k).fill(0);c.forEach((v,i)=>{nc[i]+=v;nc[i+k]+=v;});c=nc;}return c;}
+  const wDe=mask=>{let s=0;for(let k=1;k<=n;k++)if(mask>>(k-1)&1)s+=k;return s;};
+  function reiniciar(){cancelAnimationFrame(anim);anim=0;n=+$('#i11d-n').value;hechos=0;ultimo=-1;cuenta=new Array(M()+1).fill(0);exacta=exactaDP();
+    const w=$('#i11d-w');w.max=M();if(+w.value>M())w.value=Math.floor(M()/4);leer();}
+  function agregar(k){for(let i=0;i<k&&hechos<total();i++){const w=wDe(hechos);cuenta[w]++;ultimo=hechos;hechos++;}}
+  const dibujar=canvasWidget($('#i11d-cv'),w=>w<520?0.7:0.45,(ctx,W,H)=>{
+    const tot=total(),mu=n*(n+1)/4,sd=Math.sqrt(n*(n+1)*(2*n+1)/24),wo=+$('#i11d-w').value;
+    let ym=0;exacta.forEach(v=>ym=Math.max(ym,v/tot));ym*=1.2;
+    const F=frame(ctx,W,H,{x0:-0.8,x1:M()+0.8,y0:0,y1:ym,sx:M()>60?20:(M()>24?5:2),etiqueta:v=>v>0&&v<1?(v*100).toFixed(ym>0.08?0:1).replace('.',',')+'%':String(Math.round(v))});
+    F.clip();const bw=Math.max(1.5,(F.X(1)-F.X(0))*0.8);
+    for(let k=0;k<=M();k++){
+      ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.strokeRect(F.X(k)-bw/2,F.Y(exacta[k]/tot),bw,F.Y(0)-F.Y(exacta[k]/tot));
+      if(!cuenta[k])continue;ctx.fillStyle=k<=wo?tok('--good'):tok('--accent');ctx.globalAlpha=0.65;
+      ctx.fillRect(F.X(k)-bw/2,F.Y(cuenta[k]/tot),bw,F.Y(0)-F.Y(cuenta[k]/tot));ctx.globalAlpha=1;}
+    ctx.restore();
+    window.Lab.curve(ctx,F,x=>Math.exp(-0.5*((x-mu)/sd)*((x-mu)/sd))/(sd*Math.sqrt(2*Math.PI)),tok('--warm'),2);
+    if(ultimo>=0){const w=wDe(ultimo);ctx.fillStyle=tok('--ink');ctx.beginPath();ctx.arc(F.X(w),F.Y(cuenta[w]/tot)-7,4,0,7);ctx.fill();}
+  });
+  function leer(){
+    $('#i11d-n-o').textContent=n;$('#i11d-w-o').textContent=$('#i11d-w').value;
+    const pat=$('#i11d-pat');pat.innerHTML='';
+    if(ultimo>=0){for(let k=1;k<=n;k++){const s=document.createElement('span');s.textContent=k;if(ultimo>>(k-1)&1)s.className='i11d-on';pat.appendChild(s);}
+      const t=document.createElement('b');t.textContent=' → W⁺ = '+wDe(ultimo);pat.appendChild(t);}
+    else pat.textContent='Pulsa «Agregar un patrón»: el primero es el de todos los signos negativos, W⁺ = 0.';
+    const tot=total(),wo=+$('#i11d-w').value,mu=n*(n+1)/4,v=n*(n+1)*(2*n+1)/24;
+    let ex=0;for(let k=0;k<=wo;k++)ex+=exacta[k];ex/=tot;const ap=Phi((wo+0.5-mu)/Math.sqrt(v));
+    let h='<span class="big">'+hechos.toLocaleString('es')+' de '+tot.toLocaleString('es')+' patrones · n = '+n+'</span>';
+    h+='<span>E W⁺ = n(n+1)/4 = '+coma(mu,2)+' · Var W⁺ = n(n+1)(2n+1)/24 = '+coma(v,2)+'</span>';
+    h+='<span>P(W⁺ ≤ '+wo+'): exacta '+coma(ex,4)+' · normal con corrección '+coma(ap,4)+' · error '+coma(ap-ex,4)+'</span>';
+    if(hechos===tot)h+='<span class="ok">Están los 2ⁿ patrones: las barras son la distribución exacta c(w)/2ⁿ, simétrica alrededor de '+coma(mu,1)+'.</span>';
+    else h+='<span>Los marcos grises muestran adónde llegará cada barra cuando estén todos los patrones.</span>';
+    $('#i11d-out').innerHTML=h;dibujar();
+  }
+  function paso(){const tot=total(),lote=Math.max(1,Math.ceil(tot/120));agregar(lote);leer();if(hechos<tot)anim=requestAnimationFrame(paso);else anim=0;}
+  $('#i11d-n').addEventListener('input',reiniciar);
+  $('#i11d-w').addEventListener('input',leer);
+  $('#i11d-uno').addEventListener('click',()=>{agregar(1);leer();});
+  $('#i11d-todos').addEventListener('click',()=>{if(!anim)anim=requestAnimationFrame(paso);});
+  $('#i11d-reset').addEventListener('click',reiniciar);
+  reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const coma=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const Phi=x=>{const t=1/(1+0.2316419*Math.abs(x)),y=t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));const q=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*y;return x>=0?1-q:q;};
+  const MAN0=[3540,153,1281,996,5405,292,268,527,2418,2909,211,398],NOC0=[362,7,8,337,1034,1191,1030,244,70,222];
+  let man=MAN0.slice(),noc=NOC0.slice(),lineas=true,arrastre=null,geo=null;
+  const LO=Math.log10(3),HI=Math.log10(12000);
+  const fac=()=>Math.pow(10,+$('#i11a-f').value);
+  const nocV=()=>noc.map(v=>Math.min(12000,Math.max(3,v*fac())));
+  function rangos(){
+    const all=man.map((v,i)=>({v,g:0,i})).concat(nocV().map((v,i)=>({v,g:1,i})));
+    const s=all.slice().sort((a,b)=>a.v-b.v);const N=s.length;
+    let k=0;while(k<N){let j=k;while(j+1<N&&s[j+1].v===s[k].v)j++;const r=(k+j)/2+1;for(let t=k;t<=j;t++)s[t].r=r;k=j+1;}
+    const ties=[];k=0;while(k<N){let j=k;while(j+1<N&&s[j+1].v===s[k].v)j++;if(j>k)ties.push(j-k+1);k=j+1;}
+    return {all,ties};
+  }
+  const dibujar=canvasWidget($('#i11a-cv'),w=>w<520?0.75:0.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const L=20,R=w-14,ym=h*0.30,yn=h*0.70;
+    const X=v=>L+(Math.log10(v)-LO)/(HI-LO)*(R-L);
+    geo={X,IX:px=>Math.pow(10,LO+(px-L)/(R-L)*(HI-LO)),ym,yn,L,R};
+    ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    [10,100,1000,10000].forEach(t=>{ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(t),h*0.12);ctx.lineTo(X(t),h*0.86);ctx.stroke();ctx.fillStyle=tok('--muted');ctx.fillText(t+' h',X(t),h*0.88);});
+    const {all}=rangos(),nv=nocV();
+    if(lineas){ctx.strokeStyle=tok('--muted');ctx.globalAlpha=0.35;ctx.lineWidth=0.8;
+      man.forEach(a=>nv.forEach(b=>{if(a>b){ctx.beginPath();ctx.moveTo(X(a),ym);ctx.lineTo(X(b),yn);ctx.stroke();}}));ctx.globalAlpha=1;}
+    ctx.font='600 11px '+tok('--f-mono');
+    const pinta=(lista,g,y,col,arriba)=>{
+      const pts=all.filter(o=>o.g===g).map(o=>({x:X(o.v),r:o.r})).sort((a,b)=>a.x-b.x);
+      let ult=[-1e9,-1e9,-1e9];
+      pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,y,6,0,7);ctx.fillStyle=col;ctx.fill();
+        const t=(p.r%1?coma(p.r,1):String(p.r)),tw=ctx.measureText(t).width+4;let lv=0;while(lv<2&&p.x-tw/2<ult[lv])lv++;ult[lv]=p.x+tw/2;
+        ctx.fillStyle=col;ctx.textBaseline=arriba?'bottom':'top';ctx.fillText(t,p.x,arriba?y-9-lv*12:y+9+lv*12);});
+    };
+    pinta(man,0,ym,tok('--accent'),true);pinta(noc,1,yn,tok('--warm'),false);
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='600 12px '+tok('--f-body');
+    ctx.fillStyle=tok('--accent');ctx.fillText('mañana',L,h*0.08);ctx.fillStyle=tok('--warm');ctx.fillText('noche',L,h*0.98);
+  });
+  function leer(){
+    $('#i11a-f-o').textContent=coma(fac(),2);
+    const {all,ties}=rangos(),m=12,n=10,N=22,nv=nocV();
+    const W=all.filter(o=>o.g===0).reduce((s,o)=>s+o.r,0);
+    let U=0;man.forEach(a=>nv.forEach(b=>{U+=a>b?1:(a===b?0.5:0);}));
+    const corr=1-ties.reduce((s,t)=>s+t*t*t-t,0)/(N*N*N-N),EU=m*n/2,sd=Math.sqrt(m*n*(N+1)/12*corr);
+    const d=Math.abs(U-EU),z=d>0.5?(d-0.5)/sd:0,p=Math.min(1,2*(1-Phi(z)));
+    let h='<span class="big">W = '+(W%1?coma(W,1):W)+' · U = '+(U%1?coma(U,1):U)+' de 120 · valor p = '+coma(p,4)+'</span>';
+    h+='<span>Bajo H₀: E U = 60, desviación '+coma(sd,2)+(ties.length?' (corregida por empates)':'')+'. z con corrección por continuidad = '+coma(Math.sign(U-EU)*z,3)+'.</span>';
+    h+='<span>U/(mn) = '+coma(U/120,3)+' estima P(mañana &gt; noche). Con los datos de la fábrica: U = 87, p = 0,0806.</span>';
+    h+=p<0.05?'<span class="ok">Con este reparto Mann-Whitney rechaza al 5 %: los rangos de la mañana se juntaron arriba.</span>':'<span class="warn">No se rechaza al 5 %. Corre la noche hacia la izquierda o arrastra puntos de la mañana a la derecha: mira cuántos pares cambian.</span>';
+    $('#i11a-out').innerHTML=h;dibujar();
+  }
+  const cv=$('#i11a-cv');
+  function pos(e){const b=cv.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};}
+  cv.addEventListener('pointerdown',e=>{if(!geo)return;const p=pos(e),nv=nocV();let best=null,bd=18;
+    man.forEach((v,i)=>{const dd=Math.hypot(geo.X(v)-p.x,geo.ym-p.y);if(dd<bd){bd=dd;best={g:0,i};}});
+    nv.forEach((v,i)=>{const dd=Math.hypot(geo.X(v)-p.x,geo.yn-p.y);if(dd<bd){bd=dd;best={g:1,i};}});
+    if(best){arrastre=best;cv.setPointerCapture(e.pointerId);e.preventDefault();}});
+  cv.addEventListener('pointermove',e=>{if(!arrastre)return;const p=pos(e);let v=Math.round(Math.min(12000,Math.max(3,geo.IX(p.x))));
+    if(arrastre.g===0)man[arrastre.i]=v;else noc[arrastre.i]=v/fac();leer();});
+  const fin=()=>{arrastre=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  $('#i11a-f').addEventListener('input',leer);
+  $('#i11a-reset').addEventListener('click',()=>{man=MAN0.slice();noc=NOC0.slice();$('#i11a-f').value=0;leer();});
+  $('#i11a-lineas').addEventListener('click',e=>{lineas=!lineas;e.currentTarget.setAttribute('aria-pressed',String(lineas));leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  const coma=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const Phi=x=>{const t=1/(1+0.2316419*Math.abs(x)),y=t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));const q=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*y;return x>=0?1-q:q;};
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;
+    for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break;}return h;}
+  function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+  const pT=(r,n)=>{if(Math.abs(r)>=1)return 0;const df=n-2,t=r*Math.sqrt(df/(1-r*r));return ibeta(df/2,0.5,df/(df+t*t));};
+  const T0=[29.6,33.2,43.2,36.2,32.5,39.3,41.7,37.3,28.7,26.2,40.0,37.3,24.5,44.8,21.2],V0=[763,1607,1047,1193,1335,1329,511,722,957,847,1494,785,1217,1153,2518];
+  let T=T0.slice(),V=V0.slice(),sel=14,arr=false,F1=null;
+  const n=15;
+  function rank(a){const idx=a.map((v,i)=>i).sort((i,j)=>a[i]-a[j]),r=new Array(a.length);let k=0;while(k<a.length){let j=k;while(j+1<a.length&&a[idx[j+1]]===a[idx[k]])j++;for(let t=k;t<=j;t++)r[idx[t]]=(k+j)/2+1;k=j+1;}return r;}
+  function pear(x,y){const mx=x.reduce((s,v)=>s+v,0)/x.length,my=y.reduce((s,v)=>s+v,0)/y.length;let sxy=0,sx=0,sy=0;x.forEach((v,i)=>{sxy+=(v-mx)*(y[i]-my);sx+=(v-mx)**2;sy+=(y[i]-my)**2;});return {r:sxy/Math.sqrt(sx*sy),b:sxy/sx,a:my-sxy/sx*mx};}
+  function grupos(a){const m={};a.forEach(v=>m[v]=(m[v]||0)+1);return Object.values(m).filter(t=>t>1);}
+  function kendall(x,y){let Cc=0,D=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const s=Math.sign(x[i]-x[j])*Math.sign(y[i]-y[j]);if(s>0)Cc++;else if(s<0)D++;}
+    const n0=n*(n-1)/2,tx=grupos(x),ty=grupos(y),n1=tx.reduce((s,t)=>s+t*(t-1)/2,0),n2=ty.reduce((s,t)=>s+t*(t-1)/2,0);
+    const tau=(Cc-D)/Math.sqrt((n0-n1)*(n0-n2));const m=n*(n-1);
+    const xt=tx.reduce((s,t)=>s+t*(t-1),0),yt=ty.reduce((s,t)=>s+t*(t-1),0),x0=tx.reduce((s,t)=>s+t*(t-1)*(t-2),0),y0=ty.reduce((s,t)=>s+t*(t-1)*(t-2),0),x1=tx.reduce((s,t)=>s+t*(t-1)*(2*t+5),0),y1=ty.reduce((s,t)=>s+t*(t-1)*(2*t+5),0);
+    const v=(m*(2*n+5)-x1-y1)/18+2*xt*yt/m+x0*y0/(9*m*(n-2));const z=(Cc-D)/Math.sqrt(v);return {tau,p:2*(1-Phi(Math.abs(z))),Cc,D};}
+  const XT0=18,XT1=48,YV0=0,YV1=6200;
+  const dib1=canvasWidget($('#i11c-cv'),w=>w<380?0.95:0.85,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:XT0,x1:XT1,y0:YV0,y1:YV1,sx:5,sy:1000,etiqueta:v=>v>=1000?(v/1000)+'k':String(Math.round(v))});F1=F;
+    const P=pear(T,V);F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(F.X(XT0),F.Y(P.a+P.b*XT0));ctx.lineTo(F.X(XT1),F.Y(P.a+P.b*XT1));ctx.stroke();ctx.restore();
+    T.forEach((t,i)=>{ctx.beginPath();ctx.arc(F.X(t),F.Y(V[i]),i===sel?7:5,0,7);ctx.fillStyle=i===sel?tok('--warm'):tok('--accent');ctx.fill();});
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-body');ctx.textAlign='right';ctx.fillText('°C →',w-12,h-26);ctx.textAlign='left';ctx.fillText('horas',38,16);
+  });
+  const dib2=canvasWidget($('#i11c-rk'),w=>w<380?0.95:0.85,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:0,x1:16,y0:0,y1:16,sx:5,sy:5});const rx=rank(T),ry=rank(V);
+    rx.forEach((a,i)=>{ctx.beginPath();ctx.arc(F.X(a),F.Y(ry[i]),i===sel?7:5,0,7);ctx.fillStyle=i===sel?tok('--warm'):tok('--accent');ctx.fill();});
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-body');ctx.textAlign='right';ctx.fillText('rango temp. →',w-12,h-26);ctx.textAlign='left';ctx.fillText('rango vida',38,16);
+  });
+  const base=(()=>{const P=pear(T0,V0),S=pear(rank(T0),rank(V0)),K=kendall(T0,V0);return {r:P.r,rs:S.r,tau:K.tau};})();
+  function leer(){
+    const P=pear(T,V),S=pear(rank(T),rank(V)),K=kendall(T,V);
+    let h='<span class="big">Pearson r = '+coma(P.r,3)+' · Spearman rₛ = '+coma(S.r,3)+' · Kendall τ = '+coma(K.tau,3)+'</span>';
+    h+='<span>Valores p: Pearson '+coma(pT(P.r,n),3)+' · Spearman '+coma(pT(S.r,n),3)+' · Kendall '+coma(K.p,3)+' ('+K.Cc+' pares concordantes, '+K.D+' discordantes).</span>';
+    h+='<span>Cambio desde los datos de la fábrica: Pearson '+coma(P.r-base.r,3)+' · Spearman '+coma(S.r-base.rs,3)+' · Kendall '+coma(K.tau-base.tau,3)+'.</span>';
+    const dp=Math.abs(P.r-base.r),ds=Math.abs(S.r-base.rs);
+    if(dp>0.25&&dp>2*ds)h+='<span class="warn">Pearson se movió mucho más que las de rangos: un solo punto domina la suma de productos.</span>';
+    else if(ds>0.25)h+='<span>Las de rangos también cambian cuando el punto cruza a muchos otros: el orden sí cambió.</span>';
+    else h+='<span>Mueve el punto naranja hacia arriba o hacia abajo, lejos de la nube, y compara cuánto cambia cada coeficiente.</span>';
+    $('#i11c-out').innerHTML=h;dib1();dib2();
+  }
+  const cv=$('#i11c-cv');
+  const pos=e=>{const b=cv.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};};
+  cv.addEventListener('pointerdown',e=>{if(!F1)return;const p=pos(e);let best=-1,bd=20;T.forEach((t,i)=>{const d=Math.hypot(F1.X(t)-p.x,F1.Y(V[i])-p.y);if(d<bd){bd=d;best=i;}});
+    if(best>=0){sel=best;arr=true;cv.setPointerCapture(e.pointerId);e.preventDefault();leer();}});
+  cv.addEventListener('pointermove',e=>{if(!arr)return;const p=pos(e);T[sel]=Math.round(Math.min(XT1-0.5,Math.max(XT0+0.5,F1.IX(p.x)))*10)/10;V[sel]=Math.round(Math.min(YV1-50,Math.max(50,F1.IY(p.y))));leer();});
+  const fin=()=>{arr=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  $('#i11c-reset').addEventListener('click',()=>{T=T0.slice();V=V0.slice();sel=14;leer();});
+  $('#i11c-quitar').addEventListener('click',()=>{T[sel]=34.6;V[sel]=1080;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame}=window.Lab;
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const coma=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  function lgam(z){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgam(1-z);z-=1;let x=c[0];for(let i=1;i<9;i++)x+=c[i]/(z+i);const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(x);}
+  const C=(n,k)=>k<0||k>n?0:Math.exp(lgam(n+1)-lgam(k+1)-lgam(n-k+1));
+  let seq='BBBBBBBMMMMBBBBBBBMM'.split(''),semilla=2026,deAzar=false;
+  function dist(n1,n2){const N=n1+n2,tot=C(N,n1),P=[];for(let r=0;r<=N;r++)P.push(0);
+    if(n1===0||n2===0){P[1]=1;return P;}
+    for(let r=2;r<=N;r++){const k=Math.floor(r/2);P[r]=r%2===0?2*C(n1-1,k-1)*C(n2-1,k-1)/tot:(C(n1-1,k)*C(n2-1,k-1)+C(n1-1,k-1)*C(n2-1,k))/tot;}
+    return P;}
+  const rachas=s=>s.length?1+s.slice(1).reduce((a,c,i)=>a+(c!==s[i]?1:0),0):0;
+  let estado=null;
+  const dibujar=canvasWidget($('#i11b-cv'),w=>w<520?0.7:0.42,(ctx,w,h)=>{
+    if(!estado)return;const {P,r,N}=estado;let ym=0;P.forEach(v=>ym=Math.max(ym,v));ym*=1.15;if(!ym)ym=1;
+    const F=frame(ctx,w,h,{x0:0.3,x1:N+0.7,y0:0,y1:ym,sx:N>30?5:(N>14?2:1),sy:ym>0.5?0.2:(ym>0.2?0.05:0.02),etiqueta:v=>v>0&&v<1?coma(v,2):String(Math.round(v))});
+    F.clip();
+    for(let k=1;k<=N;k++){if(!P[k])continue;const cola=estado.lado(k);
+      ctx.fillStyle=cola?tok('--warm'):tok('--accent');ctx.globalAlpha=cola?0.75:0.5;
+      const bw=Math.max(2,(F.X(1)-F.X(0))*0.7);ctx.fillRect(F.X(k)-bw/2,F.Y(P[k]),bw,F.Y(0)-F.Y(P[k]));}
+    ctx.globalAlpha=1;ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(F.X(r),F.Y(0));ctx.lineTo(F.X(r),F.Y(ym));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-body');ctx.textAlign=r>N/2?'right':'left';ctx.fillText('R = '+r,F.X(r)+(r>N/2?-6:6),F.Y(ym)+14);
+    ctx.restore();
+  });
+  function fila(){
+    const f=$('#i11b-fila');f.innerHTML='';
+    seq.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='i11b-c'+(i>0&&c!==seq[i-1]?' i11b-ini':'');
+      b.textContent=c;b.setAttribute('aria-pressed',String(c==='M'));b.setAttribute('aria-label','Batería '+(i+1)+': '+(c==='M'?'mala':'buena'));
+      b.addEventListener('click',()=>{deAzar=false;seq[i]=seq[i]==='M'?'B':'M';$('#i11b-txt').value=seq.join('');leer();});f.appendChild(b);});
+  }
+  function leer(){
+    fila();
+    const n1=seq.filter(c=>c==='B').length,n2=seq.length-n1,N=seq.length,r=rachas(seq);
+    if(N<2||n1===0||n2===0){estado=null;$('#i11b-out').innerHTML='<span class="warn">Hace falta al menos una buena y una mala para hablar de rachas.</span>';dibujar();return;}
+    const P=dist(n1,n2);let lo=0,hi=0;for(let k=0;k<=N;k++){if(k<=r)lo+=P[k];if(k>=r)hi+=P[k];}
+    const ER=1+2*n1*n2/N,VR=2*n1*n2*(2*n1*n2-N)/(N*N*(N-1)),p2=Math.min(1,2*Math.min(lo,hi));
+    estado={P,r,N,lado:k=>(lo<=hi?k<=r:k>=r)};
+    let h='<span class="big">'+n1+' buenas, '+n2+' malas · R = '+r+' rachas · esperadas '+coma(ER,2)+'</span>';
+    h+='<span>Var R = '+coma(VR,3)+' (desviación '+coma(Math.sqrt(VR),2)+'). P(R ≤ '+r+') = '+coma(lo,4)+' · P(R ≥ '+r+') = '+coma(hi,4)+' · bilateral '+coma(p2,4)+'.</span>';
+    if(lo<0.05)h+='<span class="warn">Muy pocas rachas: las malas (o las buenas) vienen amontonadas. No parece azar.</span>';
+    else if(hi<0.05)h+='<span class="warn">Demasiadas rachas: la sucesión alterna con una regularidad que el azar rara vez produce.</span>';
+    else h+='<span class="ok">El número de rachas es compatible con una sucesión al azar.</span>';
+    if(deAzar)h+='<span>Sucesión al azar con semilla '+semilla+': 20 baterías, cada una mala con probabilidad 0,3.</span>';
+    $('#i11b-out').innerHTML=h;dibujar();
+  }
+  const desdeTexto=()=>{deAzar=false;const t=$('#i11b-txt').value.toUpperCase().replace(/[^BM]/g,'').slice(0,60);seq=t.split('');leer();};
+  $('#i11b-txt').addEventListener('input',desdeTexto);
+  const poner=(s,az)=>{deAzar=!!az;seq=s.split('');$('#i11b-txt').value=s;leer();};
+  $('#i11b-amon').addEventListener('click',()=>poner('BBBBBBBMMMMBBBBBBBMM'));
+  $('#i11b-alt').addEventListener('click',()=>poner('BMBBMBBMBBMBBMBBMBBB'));
+  function azar(){const rng=mulberry32(semilla);let s='';for(let i=0;i<20;i++)s+=rng()<0.3?'M':'B';poner(s,true);}
+  $('#i11b-azar').addEventListener('click',azar);
+  $('#i11b-sem').addEventListener('click',()=>{semilla=(Math.imul(semilla,1103515245)+12345>>>0)%100000;azar();});
+  leer();
+})();
+</script>
+</body>
+</html>
