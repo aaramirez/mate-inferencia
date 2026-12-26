@@ -57,7 +57,7 @@ Otro defecto: no mira el soporte. En la uniforme $U(0,\theta)$ la media es $\the
 
 La idea: cada momento muestral es un promedio, y la ley de los grandes números lo lleva a su media; una función continua respeta ese límite.
 
-**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-momentos-consistente).** Para cada $k\le p$, las variables $X_i^k$ son i.i.d. con media $\mu_k(\theta)$ finita, porque $E|X|^k\le1+E|X|^p$. La ley débil de Khinchin ([Probabilidades avanzadas, cap. 7](https://aaramirez.github.io/mate-probabilidades-avanzadas/07-leyes-de-los-grandes-numeros.html)) da $m_k\xrightarrow{P}\mu_k(\theta)$, y la convergencia en probabilidad de cada coordenada implica la del vector $(m_1,\dots,m_p)$. Por el teorema de la aplicación continua ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $h(m_1,\dots,m_p)\xrightarrow{P}h(\mu_1(\theta),\dots,\mu_p(\theta))=\theta$, donde la última igualdad es la definición [(3.1)](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#eq:inf03-momentos) evaluada en los momentos verdaderos. $\blacksquare$
+**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-momentos-consistente).** Para cada $k\le p$, las variables $X_i^k$ son i.i.d. con media $\mu_k(\theta)$ finita, porque $E|X|^k\le1+E|X|^p$. La ley débil de Khinchin ([Probabilidades avanzadas, cap. 7](https://aaramirez.github.io/mate-probabilidades-avanzadas/07-leyes-de-los-grandes-numeros.html)) da $m_k\xrightarrow{P}\mu_k(\theta)$, y la convergencia en probabilidad de cada coordenada implica la del vector $(m_1,\dots,m_p)$. Por el teorema de la aplicación continua ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $h(m_1,\dots,m_p)\xrightarrow{P}h(\mu_1(\theta),\dots,\mu_p(\theta))=\theta$, donde la última igualdad es la definición [(3.1)](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#eq:inf03-momentos) evaluada en los momentos verdaderos.
 
 ∎
 
@@ -165,7 +165,7 @@ Si $\eta=g(\theta)$ y $g$ es biyectiva, la verosimilitud en $\eta$ es $L(g^{-1}(
 
 La idea: el mejor $\theta$ de todos también es el mejor dentro del grupo de los que comparten su valor de $g$.
 
-**Demostración · [Teorema 3.13](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-invarianza).** Sea $\hat\eta=g(\hat\theta)$. Por un lado, $\hat\theta$ está en el conjunto $\{\theta:g(\theta)=\hat\eta\}$, luego $L^*(\hat\eta)\ge L(\hat\theta)$. Por otro, todo supremo de $L$ sobre un subconjunto de $\Theta$ es a lo sumo el supremo sobre $\Theta$, que es $L(\hat\theta)$; así $L^*(\eta)\le L(\hat\theta)$ para todo $\eta\in\mathcal H$. Juntando, $L^*(\eta)\le L(\hat\theta)\le L^*(\hat\eta)$ para todo $\eta$, y $\hat\eta$ maximiza $L^*$. $\blacksquare$
+**Demostración · [Teorema 3.13](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-invarianza).** Sea $\hat\eta=g(\hat\theta)$. Por un lado, $\hat\theta$ está en el conjunto $\{\theta:g(\theta)=\hat\eta\}$, luego $L^*(\hat\eta)\ge L(\hat\theta)$. Por otro, todo supremo de $L$ sobre un subconjunto de $\Theta$ es a lo sumo el supremo sobre $\Theta$, que es $L(\hat\theta)$; así $L^*(\eta)\le L(\hat\theta)$ para todo $\eta\in\mathcal H$. Juntando, $L^*(\eta)\le L(\hat\theta)\le L^*(\hat\eta)$ para todo $\eta$, y $\hat\eta$ maximiza $L^*$.
 
 ∎
 
@@ -227,7 +227,7 @@ $$
 0=\int\frac{\partial u}{\partial\theta}\,f\,dx+\int u\,\frac{\partial f}{\partial\theta}\,dx=E_\theta\Bigl[\frac{\partial^2\log f}{\partial\theta^2}\Bigr]+\int u^2f\,dx=E_\theta\Bigl[\frac{\partial^2\log f}{\partial\theta^2}\Bigr]+I(\theta),
 $$
 
-que es la segunda expresión. $\blacksquare$
+que es la segunda expresión.
 
 ∎
 
@@ -255,7 +255,7 @@ $$
 E_{\theta_0}Y=\int\frac{f(x;\theta)}{f(x;\theta_0)}\,f(x;\theta_0)\,dx=\int f(x;\theta)\,dx=1,
 $$
 
-luego $E_{\theta_0}\log Y\le0$. Si fuera igual a $0$, $Y$ sería constante, y como integra 1 contra $f(\cdot\,;\theta_0)$ la constante es 1: $f(\cdot\,;\theta)=f(\cdot\,;\theta_0)$ casi en todas partes, contra (R1). Por tanto $E_{\theta_0}\log Y<0$, que es la desigualdad buscada. $\blacksquare$
+luego $E_{\theta_0}\log Y\le0$. Si fuera igual a $0$, $Y$ sería constante, y como integra 1 contra $f(\cdot\,;\theta_0)$ la constante es 1: $f(\cdot\,;\theta)=f(\cdot\,;\theta_0)$ casi en todas partes, contra (R1). Por tanto $E_{\theta_0}\log Y<0$, que es la desigualdad buscada.
 
 ∎
 
@@ -269,7 +269,7 @@ $$
 \frac1n\bigl(\ell(\theta)-\ell(\theta_0)\bigr)=\frac1n\sum_{i=1}^n\log\frac{f(X_i;\theta)}{f(X_i;\theta_0)}\xrightarrow{P}-c_\theta,
 $$
 
-así que $P\bigl(\ell(\theta)\ge\ell(\theta_0)\bigr)\le P\bigl(\bigl|\frac1n(\ell(\theta)-\ell(\theta_0))+c_\theta\bigr|\ge c_\theta\bigr)\to0$. Como $\Theta$ es finito, la probabilidad de que falle para algún $\theta\ne\theta_0$ es a lo sumo la suma de un número fijo de probabilidades que tienden a cero. Fuera de ese suceso, $\theta_0$ es el único maximizador, es decir, $\hat\theta_{\text{MV}}=\theta_0$; luego $P(\hat\theta_{\text{MV}}=\theta_0)\to1$, que implica la convergencia en probabilidad. $\blacksquare$
+así que $P\bigl(\ell(\theta)\ge\ell(\theta_0)\bigr)\le P\bigl(\bigl|\frac1n(\ell(\theta)-\ell(\theta_0))+c_\theta\bigr|\ge c_\theta\bigr)\to0$. Como $\Theta$ es finito, la probabilidad de que falle para algún $\theta\ne\theta_0$ es a lo sumo la suma de un número fijo de probabilidades que tienden a cero. Fuera de ese suceso, $\theta_0$ es el único maximizador, es decir, $\hat\theta_{\text{MV}}=\theta_0$; luego $P(\hat\theta_{\text{MV}}=\theta_0)\to1$, que implica la convergencia en probabilidad.
 
 ∎
 
@@ -277,7 +277,7 @@ Abraham Wald lo extendió en 1949 a espacios compactos, con una condición de co
 
 **Teorema 3.20** (existe una raíz consistente de la ecuación de verosimilitud). Bajo (R1) a (R4) y con $E_{\theta_0}|\log f(X;\theta)|<\infty$, con probabilidad que tiende a 1 la ecuación $U(\theta)=0$ tiene una raíz $\hat\theta_n$ tal que $\hat\theta_n\xrightarrow{P}\theta_0$. Si además $\ell$ es estrictamente cóncava para toda muestra, esa raíz es el EMV, y el EMV es consistente.
 
-**Demostración · [Teorema 3.20](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-cramer).** Sea $a>0$ con $[\theta_0-a,\theta_0+a]\subset\Theta$. El [Teorema 3.19](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-wald), aplicado al conjunto finito $\{\theta_0-a,\theta_0,\theta_0+a\}$, da que el suceso $S_n=\{\ell(\theta_0)>\ell(\theta_0-a)\text{ y }\ell(\theta_0)>\ell(\theta_0+a)\}$ tiene $P(S_n)\to1$. En $S_n$, la función continua $\ell$ alcanza su máximo sobre $[\theta_0-a,\theta_0+a]$ en un punto interior, donde $U=0$. Así, con probabilidad que tiende a 1 hay una raíz en $(\theta_0-a,\theta_0+a)$; sea $\hat\theta_n$ la más cercana a $\theta_0$ (las raíces forman un conjunto cerrado, porque $U$ es continua). Entonces $P(|\hat\theta_n-\theta_0|<a)\ge P(S_n)\to1$ para cada $a$ chico, que es la consistencia. Si $\ell$ es estrictamente cóncava, tiene a lo sumo una raíz y esa raíz es su máximo global: es el EMV. $\blacksquare$
+**Demostración · [Teorema 3.20](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-cramer).** Sea $a>0$ con $[\theta_0-a,\theta_0+a]\subset\Theta$. El [Teorema 3.19](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-wald), aplicado al conjunto finito $\{\theta_0-a,\theta_0,\theta_0+a\}$, da que el suceso $S_n=\{\ell(\theta_0)>\ell(\theta_0-a)\text{ y }\ell(\theta_0)>\ell(\theta_0+a)\}$ tiene $P(S_n)\to1$. En $S_n$, la función continua $\ell$ alcanza su máximo sobre $[\theta_0-a,\theta_0+a]$ en un punto interior, donde $U=0$. Así, con probabilidad que tiende a 1 hay una raíz en $(\theta_0-a,\theta_0+a)$; sea $\hat\theta_n$ la más cercana a $\theta_0$ (las raíces forman un conjunto cerrado, porque $U$ es continua). Entonces $P(|\hat\theta_n-\theta_0|<a)\ge P(S_n)\to1$ para cada $a$ chico, que es la consistencia. Si $\ell$ es estrictamente cóncava, tiene a lo sumo una raíz y esa raíz es su máximo global: es el EMV.
 
 ∎
 
@@ -313,7 +313,7 @@ $$
 
 **Paso 4: el resto.** Si $\hat\theta_n$ está cerca de $\theta_0$, también $\theta_n^*$, y por (R5) $\bigl|\frac1nU''(\theta_n^*)\bigr|\le\frac1n\sum_iM(X_i)$, que converge en probabilidad a $E_{\theta_0}M(X)<\infty$; en particular está acotado en probabilidad. Como $\hat\theta_n-\theta_0\xrightarrow{P}0$, el producto $\frac12(\hat\theta_n-\theta_0)\frac1nU''(\theta_n^*)\xrightarrow{P}0$.
 
-**Paso 5: Slutsky.** El denominador converge en probabilidad a $I(\theta_0)>0$ y el numerador en distribución a $N(0,I(\theta_0))$. Por el teorema de Slutsky ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), el cociente converge en distribución a $N(0,I(\theta_0))/I(\theta_0)$, que es $N\bigl(0,I(\theta_0)/I(\theta_0)^2\bigr)=N\bigl(0,1/I(\theta_0)\bigr)$. $\blacksquare$
+**Paso 5: Slutsky.** El denominador converge en probabilidad a $I(\theta_0)>0$ y el numerador en distribución a $N(0,I(\theta_0))$. Por el teorema de Slutsky ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), el cociente converge en distribución a $N(0,I(\theta_0))/I(\theta_0)$, que es $N\bigl(0,I(\theta_0)/I(\theta_0)^2\bigr)=N\bigl(0,1/I(\theta_0)\bigr)$.
 
 ∎
 

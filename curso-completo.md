@@ -411,7 +411,7 @@ $$
 
 La idea: $\hat F_n$ promedia $n$ escalones $\mathbf 1\{x_i\le t\}$, cada uno la función de distribución de una masa en $x_i$.
 
-**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-fde-prop).** Cada sumando $\mathbf 1\{x_i\le t\}$ vale $0$ si $t<x_i$ y $1$ si $t\ge x_i$: es no decreciente, continuo por la derecha y salta 1 en $x_i$. El promedio conserva esas propiedades, y su salto en $v$ es la suma de los saltos de los sumandos con $x_i=v$ dividida entre $n$: $k/n$. Si $t<x_{(1)}$ todos los sumandos son $0$ y si $t\ge x_{(n)}$ todos son $1$. Una variable $Y$ con $P(Y=v)=k_v/n$ para cada valor $v$ que aparece $k_v$ veces cumple $P(Y\le t)=\sum_{v\le t}k_v/n=\hat F_n(t)$. Su esperanza es $\sum_v v\,k_v/n=\frac1n\sum_ix_i=\bar x$ y su varianza es $E(Y-\bar x)^2=\frac1n\sum_i(x_i-\bar x)^2$. $\blacksquare$
+**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-fde-prop).** Cada sumando $\mathbf 1\{x_i\le t\}$ vale $0$ si $t<x_i$ y $1$ si $t\ge x_i$: es no decreciente, continuo por la derecha y salta 1 en $x_i$. El promedio conserva esas propiedades, y su salto en $v$ es la suma de los saltos de los sumandos con $x_i=v$ dividida entre $n$: $k/n$. Si $t<x_{(1)}$ todos los sumandos son $0$ y si $t\ge x_{(n)}$ todos son $1$. Una variable $Y$ con $P(Y=v)=k_v/n$ para cada valor $v$ que aparece $k_v$ veces cumple $P(Y\le t)=\sum_{v\le t}k_v/n=\hat F_n(t)$. Su esperanza es $\sum_v v\,k_v/n=\frac1n\sum_ix_i=\bar x$ y su varianza es $E(Y-\bar x)^2=\frac1n\sum_i(x_i-\bar x)^2$.
 
 ∎
 
@@ -442,7 +442,7 @@ $$
 
 El término del medio es cero, porque $\sum(x_i-\bar x)=\sum x_i-n\bar x=0$. Lo que queda es una constante más $n(\bar x-c)^2\ge0$, que solo vale cero en $c=\bar x$.
 
-**2.** $g(c)=\sum|x_i-c|$ es continua y lineal a trozos, con quiebres en los datos. Fuera de ellos, $g'(c)=L(c)-D(c)$, donde $L(c)$ y $D(c)$ cuentan los datos a la izquierda y a la derecha de $c$, porque $|x_i-c|$ tiene derivada $+1$ si $x_i<c$ y $-1$ si $x_i>c$. Para $c<x_{(\lceil n/2\rceil)}$ hay más datos a la derecha que a la izquierda y $g$ baja; para $c>x_{(\lfloor n/2\rfloor+1)}$ hay más a la izquierda y $g$ sube. Si $n$ es impar, los dos índices coinciden con $(n+1)/2$ y el mínimo está en $x_{((n+1)/2)}$. Si $n$ es par, entre $x_{(n/2)}$ y $x_{(n/2+1)}$ hay $n/2$ datos a cada lado, $g'=0$, y $g$ es constante y mínima en todo ese tramo, que contiene la mediana. $\blacksquare$
+**2.** $g(c)=\sum|x_i-c|$ es continua y lineal a trozos, con quiebres en los datos. Fuera de ellos, $g'(c)=L(c)-D(c)$, donde $L(c)$ y $D(c)$ cuentan los datos a la izquierda y a la derecha de $c$, porque $|x_i-c|$ tiene derivada $+1$ si $x_i<c$ y $-1$ si $x_i>c$. Para $c<x_{(\lceil n/2\rceil)}$ hay más datos a la derecha que a la izquierda y $g$ baja; para $c>x_{(\lfloor n/2\rfloor+1)}$ hay más a la izquierda y $g$ sube. Si $n$ es impar, los dos índices coinciden con $(n+1)/2$ y el mínimo está en $x_{((n+1)/2)}$. Si $n$ es par, entre $x_{(n/2)}$ y $x_{(n/2+1)}$ hay $n/2$ datos a cada lado, $g'=0$, y $g$ es constante y mínima en todo ese tramo, que contiene la mediana.
 
 ∎
 
@@ -494,7 +494,7 @@ Dos lotes con la misma vida media pueden ser muy distintos: uno con todas las ba
 
 **Proposición 1.14** (cambio de unidades). Si $y_i=a+bx_i$ con $b\ne0$, entonces $\bar y=a+b\bar x$, $s_y=|b|\,s_x$, el rango, el RIC y la MAD se multiplican por $|b|$ y, si $b>0$, cada cuantil de cualquier tipo cumple $\hat Q_y(p)=a+b\,\hat Q_x(p)$.
 
-**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-lineal).** $\bar y=\frac1n\sum(a+bx_i)=a+b\bar x$, luego $y_i-\bar y=b(x_i-\bar x)$ y $s_y^2=b^2s_x^2$. Si $b>0$ la transformación conserva el orden, así que $y_{(k)}=a+bx_{(k)}$; la fórmula [(1.4)](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#eq:inf01-interp) es afín en los datos ordenados con la misma $h$, y da $\hat Q_y(p)=a+b\hat Q_x(p)$. El RIC y el rango son diferencias de cuantiles: se multiplican por $b$. Si $b<0$ el orden se invierte, $y_{(k)}=a+bx_{(n+1-k)}$, y las diferencias se multiplican por $|b|$. Para la MAD, $|y_i-\tilde y|=|b|\,|x_i-\tilde x|$. $\blacksquare$
+**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-lineal).** $\bar y=\frac1n\sum(a+bx_i)=a+b\bar x$, luego $y_i-\bar y=b(x_i-\bar x)$ y $s_y^2=b^2s_x^2$. Si $b>0$ la transformación conserva el orden, así que $y_{(k)}=a+bx_{(k)}$; la fórmula [(1.4)](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#eq:inf01-interp) es afín en los datos ordenados con la misma $h$, y da $\hat Q_y(p)=a+b\hat Q_x(p)$. El RIC y el rango son diferencias de cuantiles: se multiplican por $b$. Si $b<0$ el orden se invierte, $y_{(k)}=a+bx_{(n+1-k)}$, y las diferencias se multiplican por $|b|$. Para la MAD, $|y_i-\tilde y|=|b|\,|x_i-\tilde x|$.
 
 ∎
 
@@ -502,7 +502,7 @@ La desigualdad de Chebyshev de [Probabilidad](https://aaramirez.github.io/mate-p
 
 **Proposición 1.15** (Chebyshev para datos). Para $k>0$, la proporción de datos con $|x_i-\bar x|\ge k\,s$ es a lo sumo $\dfrac{n-1}{n\,k^2}<\dfrac1{k^2}$.
 
-**Demostración · [Proposición 1.15](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-chebyshev).** Sea $m$ el número de datos con $|x_i-\bar x|\ge ks$. Cada uno aporta al menos $k^2s^2$ a la suma de cuadrados, y los demás aportan algo no negativo: $(n-1)s^2=\sum(x_i-\bar x)^2\ge m\,k^2s^2$. Si $s>0$, se divide entre $n\,k^2s^2$ y queda $m/n\le(n-1)/(nk^2)$. Si $s=0$, todos los datos son iguales a $\bar x$ y $m=0$. $\blacksquare$
+**Demostración · [Proposición 1.15](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-chebyshev).** Sea $m$ el número de datos con $|x_i-\bar x|\ge ks$. Cada uno aporta al menos $k^2s^2$ a la suma de cuadrados, y los demás aportan algo no negativo: $(n-1)s^2=\sum(x_i-\bar x)^2\ge m\,k^2s^2$. Si $s>0$, se divide entre $n\,k^2s^2$ y queda $m/n\le(n-1)/(nk^2)$. Si $s=0$, todos los datos son iguales a $\bar x$ y $m=0$.
 
 ∎
 
@@ -538,7 +538,7 @@ $$
 
 **Proposición 1.19** (por qué el gráfico es una recta). Si los datos vienen de $F(x)=G\bigl((x-\mu)/\sigma\bigr)$, con $\sigma>0$, los cuantiles de $F$ son $F^{-1}(p)=\mu+\sigma\,G^{-1}(p)$. Por eso, si $x_{(i)}$ está cerca de $F^{-1}(p_i)$, los puntos quedan cerca de la recta de ordenada $\mu$ en el origen y pendiente $\sigma$.
 
-**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-qq-recta).** $F(\mu+\sigma G^{-1}(p))=G(G^{-1}(p))=p$, y como $F$ es estrictamente creciente ese es el único punto donde vale $p$. Que $x_{(i)}$ esté cerca de $F^{-1}(p_i)$ es lo que dice $\hat F_n\approx F$: en $x_{(i)}$ la empírica vale $i/n$, cerca de $p_i$. $\blacksquare$
+**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-qq-recta).** $F(\mu+\sigma G^{-1}(p))=G(G^{-1}(p))=p$, y como $F$ es estrictamente creciente ese es el único punto donde vale $p$. Que $x_{(i)}$ esté cerca de $F^{-1}(p_i)$ es lo que dice $\hat F_n\approx F$: en $x_{(i)}$ la empírica vale $i/n$, cerca de $p_i$.
 
 ∎
 
@@ -585,7 +585,7 @@ el efecto de agregar un dato en $t$.
 
 **Demostración · [Proposición 1.22](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-ruptura-prop).** **Media.** Reemplazar $x_j$ por $t$ cambia la media en $(t-x_j)/n$, sin límite: un dato basta. Y $T(x_1,\dots,x_{n-1},t)=\frac{(n-1)\bar x_{n-1}+t}{n}$, así que $\mathrm{SC}(t)=t-\bar x_{n-1}$.
 
-**Mediana.** Sean $a$ y $b$ el menor y el mayor de los datos originales, y $y_{(1)}\le\dots\le y_{(n)}$ los datos después de reemplazar $m$ de ellos. Los $n-m$ originales que quedan son todos $\le b$, así que hay al menos $n-m$ valores $\le b$ y $y_{(n-m)}\le b$. A lo sumo $m$ valores (los nuevos) pueden ser menores que $a$, así que $y_{(m+1)}\ge a$. Si $n$ es impar, la mediana es $y_{((n+1)/2)}$ y queda en $[a,b]$ cuando $m+1\le\frac{n+1}2\le n-m$, es decir, cuando $m\le\frac{n-1}2$. Si $n$ es par, es el promedio de $y_{(n/2)}$ y $y_{(n/2+1)}$, y queda en $[a,b]$ cuando $m+1\le\frac n2$ y $\frac n2+1\le n-m$, es decir, cuando $m\le\frac n2-1$. En los dos casos la condición es $m<\lfloor(n+1)/2\rfloor$, y entonces la mediana no puede irse lejos. Con $m=\lfloor(n+1)/2\rfloor$ datos reemplazados por un valor $t$ muy grande, esos $m$ ocupan las posiciones $n-m+1,\dots,n$, y $n-m+1$ es $\frac{n+1}2$ si $n$ es impar y $\frac n2+1$ si es par: la mediana es $t$, o al menos la mitad de $t$ más algo acotado, y se va a infinito con $t$. Para la curva de sensibilidad, agregar un dato $t$ a $n-1\ge2$ datos es como tener un dato arbitrario entre $n$, y $1<\lfloor(n+1)/2\rfloor$: la mediana queda entre el menor y el mayor de los $n-1$ datos originales para todo $t$, y $|\mathrm{SC}(t)|\le n\,(x_{(n-1)}-x_{(1)})$. $\blacksquare$
+**Mediana.** Sean $a$ y $b$ el menor y el mayor de los datos originales, y $y_{(1)}\le\dots\le y_{(n)}$ los datos después de reemplazar $m$ de ellos. Los $n-m$ originales que quedan son todos $\le b$, así que hay al menos $n-m$ valores $\le b$ y $y_{(n-m)}\le b$. A lo sumo $m$ valores (los nuevos) pueden ser menores que $a$, así que $y_{(m+1)}\ge a$. Si $n$ es impar, la mediana es $y_{((n+1)/2)}$ y queda en $[a,b]$ cuando $m+1\le\frac{n+1}2\le n-m$, es decir, cuando $m\le\frac{n-1}2$. Si $n$ es par, es el promedio de $y_{(n/2)}$ y $y_{(n/2+1)}$, y queda en $[a,b]$ cuando $m+1\le\frac n2$ y $\frac n2+1\le n-m$, es decir, cuando $m\le\frac n2-1$. En los dos casos la condición es $m<\lfloor(n+1)/2\rfloor$, y entonces la mediana no puede irse lejos. Con $m=\lfloor(n+1)/2\rfloor$ datos reemplazados por un valor $t$ muy grande, esos $m$ ocupan las posiciones $n-m+1,\dots,n$, y $n-m+1$ es $\frac{n+1}2$ si $n$ es impar y $\frac n2+1$ si es par: la mediana es $t$, o al menos la mitad de $t$ más algo acotado, y se va a infinito con $t$. Para la curva de sensibilidad, agregar un dato $t$ a $n-1\ge2$ datos es como tener un dato arbitrario entre $n$, y $1<\lfloor(n+1)/2\rfloor$: la mediana queda entre el menor y el mayor de los $n-1$ datos originales para todo $t$, y $|\mathrm{SC}(t)|\le n\,(x_{(n-1)}-x_{(1)})$.
 
 ∎
 
@@ -914,7 +914,7 @@ $$
 E(\bar X)=\mu,\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}.\tag{2.3}
 $$
 
-**Demostración · [Teorema 2.8](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-media).** Por la linealidad de la esperanza, $E(\bar X)=\frac1n\sum_{i=1}^nE(X_i)=\frac1n\,n\mu=\mu$. Para la varianza, $\operatorname{Var}\bigl(\sum X_i\bigr)=\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$, y cada covarianza vale $0$ porque las variables son independientes con varianza finita. Queda $n\sigma^2$, y como $\operatorname{Var}(aY)=a^2\operatorname{Var}(Y)$, $\operatorname{Var}(\bar X)=n\sigma^2/n^2=\sigma^2/n$. $\blacksquare$
+**Demostración · [Teorema 2.8](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-media).** Por la linealidad de la esperanza, $E(\bar X)=\frac1n\sum_{i=1}^nE(X_i)=\frac1n\,n\mu=\mu$. Para la varianza, $\operatorname{Var}\bigl(\sum X_i\bigr)=\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$, y cada covarianza vale $0$ porque las variables son independientes con varianza finita. Queda $n\sigma^2$, y como $\operatorname{Var}(aY)=a^2\operatorname{Var}(Y)$, $\operatorname{Var}(\bar X)=n\sigma^2/n^2=\sigma^2/n$.
 
 ∎
 
@@ -930,7 +930,7 @@ $$
 
 En particular, $c=\bar x$ minimiza $\sum(x_i-c)^2$.
 
-**Demostración · [Lema 2.9](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-descomp).** Escribe $x_i-c=(x_i-\bar x)+(\bar x-c)$ y eleva al cuadrado: $\sum(x_i-c)^2=\sum(x_i-\bar x)^2+2(\bar x-c)\sum(x_i-\bar x)+n(\bar x-c)^2$. El término del medio vale $0$ porque $\sum(x_i-\bar x)=n\bar x-n\bar x=0$. El último término es $\ge0$ y vale $0$ solo si $c=\bar x$. $\blacksquare$
+**Demostración · [Lema 2.9](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-descomp).** Escribe $x_i-c=(x_i-\bar x)+(\bar x-c)$ y eleva al cuadrado: $\sum(x_i-c)^2=\sum(x_i-\bar x)^2+2(\bar x-c)\sum(x_i-\bar x)+n(\bar x-c)^2$. El término del medio vale $0$ porque $\sum(x_i-\bar x)=n\bar x-n\bar x=0$. El último término es $\ge0$ y vale $0$ solo si $c=\bar x$.
 
 ∎
 
@@ -944,7 +944,7 @@ $$
 \sum_{i=1}^nE(X_i-\mu)^2=E\sum_{i=1}^n(X_i-\bar X)^2+n\,E(\bar X-\mu)^2.
 $$
 
-El lado izquierdo es $n\sigma^2$. Por el [Teorema 2.8](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-media), $E(\bar X-\mu)^2=\operatorname{Var}(\bar X)=\sigma^2/n$, así que el último término vale $\sigma^2$. Despejando, $E\sum(X_i-\bar X)^2=(n-1)\sigma^2$. Al dividir por $n-1$ sale $E(S^2)=\sigma^2$; al dividir por $n$, $E(\hat\sigma^2)=\frac{n-1}n\sigma^2$. $\blacksquare$
+El lado izquierdo es $n\sigma^2$. Por el [Teorema 2.8](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-media), $E(\bar X-\mu)^2=\operatorname{Var}(\bar X)=\sigma^2/n$, así que el último término vale $\sigma^2$. Despejando, $E\sum(X_i-\bar X)^2=(n-1)\sigma^2$. Al dividir por $n-1$ sale $E(S^2)=\sigma^2$; al dividir por $n$, $E(\hat\sigma^2)=\frac{n-1}n\sigma^2$.
 
 ∎
 
@@ -1010,7 +1010,7 @@ $$
 \sum_{i=2}^nY_i^2=\sum_{i=1}^n(Z_i-\bar Z)^2=\frac{(n-1)S^2}{\sigma^2}.\tag{2.5}
 $$
 
-**Paso 5: concluir.** (1) $\bar X=\mu+\sigma Y_1/\sqrt n$ con $Y_1\sim N(0,1)$, así que $\bar X\sim N(\mu,\sigma^2/n)$. (2) $\bar X$ es función de $Y_1$ y $S^2$ es función de $(Y_2,\dots,Y_n)$ por [(2.5)](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#eq:inf02-resto); como $Y_1$ es independiente de $(Y_2,\dots,Y_n)$, las funciones medibles de cada uno también lo son. (3) Por [(2.5)](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#eq:inf02-resto), $(n-1)S^2/\sigma^2$ es la suma de los cuadrados de $n-1$ normales estándar independientes, que por definición tiene distribución $\chi^2_{n-1}$ ([Probabilidad cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). $\blacksquare$
+**Paso 5: concluir.** (1) $\bar X=\mu+\sigma Y_1/\sqrt n$ con $Y_1\sim N(0,1)$, así que $\bar X\sim N(\mu,\sigma^2/n)$. (2) $\bar X$ es función de $Y_1$ y $S^2$ es función de $(Y_2,\dots,Y_n)$ por [(2.5)](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#eq:inf02-resto); como $Y_1$ es independiente de $(Y_2,\dots,Y_n)$, las funciones medibles de cada uno también lo son. (3) Por [(2.5)](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#eq:inf02-resto), $(n-1)S^2/\sigma^2$ es la suma de los cuadrados de $n-1$ normales estándar independientes, que por definición tiene distribución $\chi^2_{n-1}$ ([Probabilidad cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)).
 
 ∎
 
@@ -1020,7 +1020,7 @@ La misma demostración, escrita con proyecciones en lugar de una base concreta, 
 
 **Corolario 2.14** (varianza de S² en la normal). En una muestra de $N(\mu,\sigma^2)$, $E(S^2)=\sigma^2$ y $\operatorname{Var}(S^2)=\dfrac{2\sigma^4}{n-1}$.
 
-**Demostración · [Corolario 2.14](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-var-s2).** Si $V\sim\chi^2_k$, $E(V)=k$ y $\operatorname{Var}(V)=2k$ (cada $Z_i^2$ tiene media $1$ y varianza $E Z^4-1=3-1=2$). Con $V=(n-1)S^2/\sigma^2$ y $k=n-1$: $E(S^2)=\frac{\sigma^2}{n-1}(n-1)=\sigma^2$ y $\operatorname{Var}(S^2)=\frac{\sigma^4}{(n-1)^2}\,2(n-1)=\frac{2\sigma^4}{n-1}$. $\blacksquare$
+**Demostración · [Corolario 2.14](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-var-s2).** Si $V\sim\chi^2_k$, $E(V)=k$ y $\operatorname{Var}(V)=2k$ (cada $Z_i^2$ tiene media $1$ y varianza $E Z^4-1=3-1=2$). Con $V=(n-1)S^2/\sigma^2$ y $k=n-1$: $E(S^2)=\frac{\sigma^2}{n-1}(n-1)=\sigma^2$ y $\operatorname{Var}(S^2)=\frac{\sigma^4}{(n-1)^2}\,2(n-1)=\frac{2\sigma^4}{n-1}$.
 
 ∎
 
@@ -1052,7 +1052,7 @@ $$
 T=\frac{\sqrt n(\bar X-\mu)/\sigma}{\sqrt{\dfrac{(n-1)S^2/\sigma^2}{n-1}}}=\frac{Y_1}{\sqrt{V/(n-1)}},
 $$
 
-con $Y_1\sim N(0,1)$ y $V\sim\chi^2_{n-1}$ independientes, por el [Teorema 2.13](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-fisher). Ese cociente es, por definición, una $t$ con $n-1$ grados de libertad ([Probabilidad cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). Fíjate en que $\sigma$ se canceló: la distribución de $T$ no depende de ningún parámetro desconocido. $\blacksquare$
+con $Y_1\sim N(0,1)$ y $V\sim\chi^2_{n-1}$ independientes, por el [Teorema 2.13](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-fisher). Ese cociente es, por definición, una $t$ con $n-1$ grados de libertad ([Probabilidad cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). Fíjate en que $\sigma$ se canceló: la distribución de $T$ no depende de ningún parámetro desconocido.
 
 ∎
 
@@ -1369,7 +1369,7 @@ Otro defecto: no mira el soporte. En la uniforme $U(0,\theta)$ la media es $\the
 
 La idea: cada momento muestral es un promedio, y la ley de los grandes números lo lleva a su media; una función continua respeta ese límite.
 
-**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-momentos-consistente).** Para cada $k\le p$, las variables $X_i^k$ son i.i.d. con media $\mu_k(\theta)$ finita, porque $E|X|^k\le1+E|X|^p$. La ley débil de Khinchin ([Probabilidades avanzadas, cap. 7](https://aaramirez.github.io/mate-probabilidades-avanzadas/07-leyes-de-los-grandes-numeros.html)) da $m_k\xrightarrow{P}\mu_k(\theta)$, y la convergencia en probabilidad de cada coordenada implica la del vector $(m_1,\dots,m_p)$. Por el teorema de la aplicación continua ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $h(m_1,\dots,m_p)\xrightarrow{P}h(\mu_1(\theta),\dots,\mu_p(\theta))=\theta$, donde la última igualdad es la definición [(3.1)](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#eq:inf03-momentos) evaluada en los momentos verdaderos. $\blacksquare$
+**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-momentos-consistente).** Para cada $k\le p$, las variables $X_i^k$ son i.i.d. con media $\mu_k(\theta)$ finita, porque $E|X|^k\le1+E|X|^p$. La ley débil de Khinchin ([Probabilidades avanzadas, cap. 7](https://aaramirez.github.io/mate-probabilidades-avanzadas/07-leyes-de-los-grandes-numeros.html)) da $m_k\xrightarrow{P}\mu_k(\theta)$, y la convergencia en probabilidad de cada coordenada implica la del vector $(m_1,\dots,m_p)$. Por el teorema de la aplicación continua ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $h(m_1,\dots,m_p)\xrightarrow{P}h(\mu_1(\theta),\dots,\mu_p(\theta))=\theta$, donde la última igualdad es la definición [(3.1)](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#eq:inf03-momentos) evaluada en los momentos verdaderos.
 
 ∎
 
@@ -1477,7 +1477,7 @@ Si $\eta=g(\theta)$ y $g$ es biyectiva, la verosimilitud en $\eta$ es $L(g^{-1}(
 
 La idea: el mejor $\theta$ de todos también es el mejor dentro del grupo de los que comparten su valor de $g$.
 
-**Demostración · [Teorema 3.13](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-invarianza).** Sea $\hat\eta=g(\hat\theta)$. Por un lado, $\hat\theta$ está en el conjunto $\{\theta:g(\theta)=\hat\eta\}$, luego $L^*(\hat\eta)\ge L(\hat\theta)$. Por otro, todo supremo de $L$ sobre un subconjunto de $\Theta$ es a lo sumo el supremo sobre $\Theta$, que es $L(\hat\theta)$; así $L^*(\eta)\le L(\hat\theta)$ para todo $\eta\in\mathcal H$. Juntando, $L^*(\eta)\le L(\hat\theta)\le L^*(\hat\eta)$ para todo $\eta$, y $\hat\eta$ maximiza $L^*$. $\blacksquare$
+**Demostración · [Teorema 3.13](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-invarianza).** Sea $\hat\eta=g(\hat\theta)$. Por un lado, $\hat\theta$ está en el conjunto $\{\theta:g(\theta)=\hat\eta\}$, luego $L^*(\hat\eta)\ge L(\hat\theta)$. Por otro, todo supremo de $L$ sobre un subconjunto de $\Theta$ es a lo sumo el supremo sobre $\Theta$, que es $L(\hat\theta)$; así $L^*(\eta)\le L(\hat\theta)$ para todo $\eta\in\mathcal H$. Juntando, $L^*(\eta)\le L(\hat\theta)\le L^*(\hat\eta)$ para todo $\eta$, y $\hat\eta$ maximiza $L^*$.
 
 ∎
 
@@ -1539,7 +1539,7 @@ $$
 0=\int\frac{\partial u}{\partial\theta}\,f\,dx+\int u\,\frac{\partial f}{\partial\theta}\,dx=E_\theta\Bigl[\frac{\partial^2\log f}{\partial\theta^2}\Bigr]+\int u^2f\,dx=E_\theta\Bigl[\frac{\partial^2\log f}{\partial\theta^2}\Bigr]+I(\theta),
 $$
 
-que es la segunda expresión. $\blacksquare$
+que es la segunda expresión.
 
 ∎
 
@@ -1567,7 +1567,7 @@ $$
 E_{\theta_0}Y=\int\frac{f(x;\theta)}{f(x;\theta_0)}\,f(x;\theta_0)\,dx=\int f(x;\theta)\,dx=1,
 $$
 
-luego $E_{\theta_0}\log Y\le0$. Si fuera igual a $0$, $Y$ sería constante, y como integra 1 contra $f(\cdot\,;\theta_0)$ la constante es 1: $f(\cdot\,;\theta)=f(\cdot\,;\theta_0)$ casi en todas partes, contra (R1). Por tanto $E_{\theta_0}\log Y<0$, que es la desigualdad buscada. $\blacksquare$
+luego $E_{\theta_0}\log Y\le0$. Si fuera igual a $0$, $Y$ sería constante, y como integra 1 contra $f(\cdot\,;\theta_0)$ la constante es 1: $f(\cdot\,;\theta)=f(\cdot\,;\theta_0)$ casi en todas partes, contra (R1). Por tanto $E_{\theta_0}\log Y<0$, que es la desigualdad buscada.
 
 ∎
 
@@ -1581,7 +1581,7 @@ $$
 \frac1n\bigl(\ell(\theta)-\ell(\theta_0)\bigr)=\frac1n\sum_{i=1}^n\log\frac{f(X_i;\theta)}{f(X_i;\theta_0)}\xrightarrow{P}-c_\theta,
 $$
 
-así que $P\bigl(\ell(\theta)\ge\ell(\theta_0)\bigr)\le P\bigl(\bigl|\frac1n(\ell(\theta)-\ell(\theta_0))+c_\theta\bigr|\ge c_\theta\bigr)\to0$. Como $\Theta$ es finito, la probabilidad de que falle para algún $\theta\ne\theta_0$ es a lo sumo la suma de un número fijo de probabilidades que tienden a cero. Fuera de ese suceso, $\theta_0$ es el único maximizador, es decir, $\hat\theta_{\text{MV}}=\theta_0$; luego $P(\hat\theta_{\text{MV}}=\theta_0)\to1$, que implica la convergencia en probabilidad. $\blacksquare$
+así que $P\bigl(\ell(\theta)\ge\ell(\theta_0)\bigr)\le P\bigl(\bigl|\frac1n(\ell(\theta)-\ell(\theta_0))+c_\theta\bigr|\ge c_\theta\bigr)\to0$. Como $\Theta$ es finito, la probabilidad de que falle para algún $\theta\ne\theta_0$ es a lo sumo la suma de un número fijo de probabilidades que tienden a cero. Fuera de ese suceso, $\theta_0$ es el único maximizador, es decir, $\hat\theta_{\text{MV}}=\theta_0$; luego $P(\hat\theta_{\text{MV}}=\theta_0)\to1$, que implica la convergencia en probabilidad.
 
 ∎
 
@@ -1589,7 +1589,7 @@ Abraham Wald lo extendió en 1949 a espacios compactos, con una condición de co
 
 **Teorema 3.20** (existe una raíz consistente de la ecuación de verosimilitud). Bajo (R1) a (R4) y con $E_{\theta_0}|\log f(X;\theta)|<\infty$, con probabilidad que tiende a 1 la ecuación $U(\theta)=0$ tiene una raíz $\hat\theta_n$ tal que $\hat\theta_n\xrightarrow{P}\theta_0$. Si además $\ell$ es estrictamente cóncava para toda muestra, esa raíz es el EMV, y el EMV es consistente.
 
-**Demostración · [Teorema 3.20](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-cramer).** Sea $a>0$ con $[\theta_0-a,\theta_0+a]\subset\Theta$. El [Teorema 3.19](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-wald), aplicado al conjunto finito $\{\theta_0-a,\theta_0,\theta_0+a\}$, da que el suceso $S_n=\{\ell(\theta_0)>\ell(\theta_0-a)\text{ y }\ell(\theta_0)>\ell(\theta_0+a)\}$ tiene $P(S_n)\to1$. En $S_n$, la función continua $\ell$ alcanza su máximo sobre $[\theta_0-a,\theta_0+a]$ en un punto interior, donde $U=0$. Así, con probabilidad que tiende a 1 hay una raíz en $(\theta_0-a,\theta_0+a)$; sea $\hat\theta_n$ la más cercana a $\theta_0$ (las raíces forman un conjunto cerrado, porque $U$ es continua). Entonces $P(|\hat\theta_n-\theta_0|<a)\ge P(S_n)\to1$ para cada $a$ chico, que es la consistencia. Si $\ell$ es estrictamente cóncava, tiene a lo sumo una raíz y esa raíz es su máximo global: es el EMV. $\blacksquare$
+**Demostración · [Teorema 3.20](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-cramer).** Sea $a>0$ con $[\theta_0-a,\theta_0+a]\subset\Theta$. El [Teorema 3.19](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html#inf03-wald), aplicado al conjunto finito $\{\theta_0-a,\theta_0,\theta_0+a\}$, da que el suceso $S_n=\{\ell(\theta_0)>\ell(\theta_0-a)\text{ y }\ell(\theta_0)>\ell(\theta_0+a)\}$ tiene $P(S_n)\to1$. En $S_n$, la función continua $\ell$ alcanza su máximo sobre $[\theta_0-a,\theta_0+a]$ en un punto interior, donde $U=0$. Así, con probabilidad que tiende a 1 hay una raíz en $(\theta_0-a,\theta_0+a)$; sea $\hat\theta_n$ la más cercana a $\theta_0$ (las raíces forman un conjunto cerrado, porque $U$ es continua). Entonces $P(|\hat\theta_n-\theta_0|<a)\ge P(S_n)\to1$ para cada $a$ chico, que es la consistencia. Si $\ell$ es estrictamente cóncava, tiene a lo sumo una raíz y esa raíz es su máximo global: es el EMV.
 
 ∎
 
@@ -1625,7 +1625,7 @@ $$
 
 **Paso 4: el resto.** Si $\hat\theta_n$ está cerca de $\theta_0$, también $\theta_n^*$, y por (R5) $\bigl|\frac1nU''(\theta_n^*)\bigr|\le\frac1n\sum_iM(X_i)$, que converge en probabilidad a $E_{\theta_0}M(X)<\infty$; en particular está acotado en probabilidad. Como $\hat\theta_n-\theta_0\xrightarrow{P}0$, el producto $\frac12(\hat\theta_n-\theta_0)\frac1nU''(\theta_n^*)\xrightarrow{P}0$.
 
-**Paso 5: Slutsky.** El denominador converge en probabilidad a $I(\theta_0)>0$ y el numerador en distribución a $N(0,I(\theta_0))$. Por el teorema de Slutsky ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), el cociente converge en distribución a $N(0,I(\theta_0))/I(\theta_0)$, que es $N\bigl(0,I(\theta_0)/I(\theta_0)^2\bigr)=N\bigl(0,1/I(\theta_0)\bigr)$. $\blacksquare$
+**Paso 5: Slutsky.** El denominador converge en probabilidad a $I(\theta_0)>0$ y el numerador en distribución a $N(0,I(\theta_0))$. Por el teorema de Slutsky ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), el cociente converge en distribución a $N(0,I(\theta_0))/I(\theta_0)$, que es $N\bigl(0,I(\theta_0)/I(\theta_0)^2\bigr)=N\bigl(0,1/I(\theta_0)\bigr)$.
 
 ∎
 
@@ -1918,7 +1918,7 @@ $$
 E_\theta(\hat\theta-\theta)^2=E_\theta(\hat\theta-m)^2+2(m-\theta)\,E_\theta(\hat\theta-m)+(m-\theta)^2.
 $$
 
-El término del medio vale cero porque $E_\theta(\hat\theta-m)=0$; el primero es la varianza y el último, el sesgo al cuadrado. $\blacksquare$
+El término del medio vale cero porque $E_\theta(\hat\theta-m)=0$; el primero es la varianza y el último, el sesgo al cuadrado.
 
 ∎
 
@@ -1948,7 +1948,7 @@ $$
 \varphi'(u)=4(n-1)u+2(n-1)\bigl((n-1)u-1\bigr)=2(n-1)\bigl((n+1)u-1\bigr),
 $$
 
-que se anula solo en $u=1/(n+1)$. $\blacksquare$
+que se anula solo en $u=1/(n+1)$.
 
 ∎
 
@@ -1982,7 +1982,7 @@ $$
 P_\theta(|\hat\theta_n-\theta|>\varepsilon)\le P_\theta\bigl((\hat\theta_n-\theta)^2\ge\varepsilon^2\bigr)\le\frac{E_\theta(\hat\theta_n-\theta)^2}{\varepsilon^2}=\frac{\operatorname{ECM}_\theta(\hat\theta_n)}{\varepsilon^2}\to0.
 $$
 
-La segunda afirmación sale de la [Proposición 4.2](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#inf04-ecm): si el sesgo y la varianza tienden a cero, también su suma. $\blacksquare$
+La segunda afirmación sale de la [Proposición 4.2](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#inf04-ecm): si el sesgo y la varianza tienden a cero, también su suma.
 
 ∎
 
@@ -2058,7 +2058,7 @@ $$
 P_\theta(X=x\mid T=t)=\frac{f(x;\theta)}{\sum_{y\in A_t}f(y;\theta)}=\frac{g(t;\theta)\,h(x)}{\sum_{y\in A_t}g(t;\theta)\,h(y)}=\frac{h(x)}{\sum_{y\in A_t}h(y)},
 $$
 
-porque todos los $y\in A_t$ tienen $T(y)=t$ y el factor $g(t;\theta)>0$ se cancela. El resultado no depende de $\theta$. $\blacksquare$
+porque todos los $y\in A_t$ tienen $T(y)=t$ y el factor $g(t;\theta)>0$ se cancela. El resultado no depende de $\theta$.
 
 ∎
 
@@ -2112,7 +2112,7 @@ $$
 \frac{f(x;\theta)}{f(y;\theta)}=\frac{\tilde g(S(x);\theta)\,\tilde h(x)}{\tilde g(S(y);\theta)\,\tilde h(y)}=\frac{\tilde h(x)}{\tilde h(y)},
 $$
 
-que no depende de $\theta$; por la hipótesis, $T(x)=T(y)$. Así, $S(x)=S(y)$ implica $T(x)=T(y)$, lo que permite definir $\varphi(s)=T(x)$ para cualquier $x$ con $S(x)=s$, y $T=\varphi(S)$. $\blacksquare$
+que no depende de $\theta$; por la hipótesis, $T(x)=T(y)$. Así, $S(x)=S(y)$ implica $T(x)=T(y)$, lo que permite definir $\varphi(s)=T(x)$ para cualquier $x$ con $S(x)=s$, y $T=\varphi(S)$.
 
 ∎
 
@@ -2158,7 +2158,7 @@ $$
 
 Así, la generatriz de momentos de $T$ existe cerca de $0$ y su logaritmo es $K(s)=A(\eta+s)-A(\eta)$. Las dos primeras derivadas en cero del logaritmo de una generatriz son la media y la varianza ([Probabilidad, cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)), y $K'(0)=A'(\eta)$, $K''(0)=A''(\eta)$: eso es [(4.4)](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#eq:inf04-momentos-T).
 
-La densidad conjunta es $\prod h(x_i)\cdot\exp\bigl(\eta\sum T(x_i)-nA(\eta)\bigr)$, que tiene la forma [(4.2)](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#eq:inf04-factorizacion) con $T=\sum T(X_i)$: es suficiente. Luego $\ell''(\eta)=-nA''(\eta)=-n\operatorname{Var}_\eta T\le0$, con desigualdad estricta si $T$ no es constante: $\ell$ es cóncava. Igualar $\ell'(\eta)=\sum T(x_i)-nA'(\eta)$ a cero da la ecuación de verosimilitud. Por último, $\frac{\partial^2}{\partial\eta^2}\log f=-A''(\eta)$ no depende de $x$, así que la segunda expresión de la información del [cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html) da $I(\eta)=A''(\eta)=-\ell''(\eta)/n$. $\blacksquare$
+La densidad conjunta es $\prod h(x_i)\cdot\exp\bigl(\eta\sum T(x_i)-nA(\eta)\bigr)$, que tiene la forma [(4.2)](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#eq:inf04-factorizacion) con $T=\sum T(X_i)$: es suficiente. Luego $\ell''(\eta)=-nA''(\eta)=-n\operatorname{Var}_\eta T\le0$, con desigualdad estricta si $T$ no es constante: $\ell$ es cóncava. Igualar $\ell'(\eta)=\sum T(x_i)-nA'(\eta)$ a cero da la ecuación de verosimilitud. Por último, $\frac{\partial^2}{\partial\eta^2}\log f=-A''(\eta)$ no depende de $x$, así que la segunda expresión de la información del [cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html) da $I(\eta)=A''(\eta)=-\ell''(\eta)/n$.
 
 ∎
 
@@ -2257,7 +2257,7 @@ Dicho de otro modo: la única función de $T$ que es estimador insesgado de cero
 
 **Demostración · [Proposición 4.21](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#inf04-binomial-completa).** (a) Sea $E_pg(T)=\sum_{k=0}^ng(k)\binom nkp^k(1-p)^{n-k}=0$ para todo $p\in(0,1)$. Divide por $(1-p)^n$ y escribe $r=p/(1-p)$, que recorre $(0,\infty)$: $\sum_{k=0}^ng(k)\binom nkr^k=0$ para todo $r>0$. Un polinomio con infinitas raíces es el polinomio nulo, así que $g(k)\binom nk=0$ y $g(k)=0$ para $k=0,\dots,n$.
 
-(b) $T$ tiene densidad $n t^{n-1}/\theta^n$ en $(0,\theta)$. Si $E_\theta g(T)=0$ para todo $\theta>0$, entonces $G(\theta)=\int_0^\theta g(t)\,t^{n-1}dt=0$ para todo $\theta$. Lo mismo vale para las partes positiva y negativa por separado: las medidas $g^+(t)t^{n-1}dt$ y $g^-(t)t^{n-1}dt$ dan la misma masa a todo intervalo $(0,\theta]$, luego a todo intervalo $(a,b]$ y, por el teorema de unicidad de medidas, a todo boreliano de $(0,\infty)$. Entonces $g^+t^{n-1}=g^-t^{n-1}$ casi en todas partes, y $g=0$ salvo un conjunto de medida de Lebesgue cero, que tiene probabilidad cero bajo todo $\theta$. Si $g$ es continua basta derivar: $G'(\theta)=g(\theta)\theta^{n-1}=0$. $\blacksquare$
+(b) $T$ tiene densidad $n t^{n-1}/\theta^n$ en $(0,\theta)$. Si $E_\theta g(T)=0$ para todo $\theta>0$, entonces $G(\theta)=\int_0^\theta g(t)\,t^{n-1}dt=0$ para todo $\theta$. Lo mismo vale para las partes positiva y negativa por separado: las medidas $g^+(t)t^{n-1}dt$ y $g^-(t)t^{n-1}dt$ dan la misma masa a todo intervalo $(0,\theta]$, luego a todo intervalo $(a,b]$ y, por el teorema de unicidad de medidas, a todo boreliano de $(0,\infty)$. Entonces $g^+t^{n-1}=g^-t^{n-1}$ casi en todas partes, y $g=0$ salvo un conjunto de medida de Lebesgue cero, que tiene probabilidad cero bajo todo $\theta$. Si $g$ es continua basta derivar: $G'(\theta)=g(\theta)\theta^{n-1}=0$.
 
 ∎
 
@@ -2466,7 +2466,7 @@ $$
 \operatorname{Var}_\theta T=\operatorname{Var}_\theta T^*+E_\theta(T-T^*)^2\ge\operatorname{Var}_\theta T^*,\tag{5.1}
 $$
 
-con igualdad si y solo si $E_\theta(T-T^*)^2=0$, es decir, $T=T^*$ con probabilidad 1. $\blacksquare$
+con igualdad si y solo si $E_\theta(T-T^*)^2=0$, es decir, $T=T^*$ con probabilidad 1.
 
 ∎
 
@@ -2591,7 +2591,7 @@ $$
 
 Como $S$ es completo, una función de $S$ con esperanza cero para todo $\theta$ es cero con probabilidad 1: $h(S)=g(S)$ casi seguramente. Luego $\operatorname{Var}_\theta g(S)=\operatorname{Var}_\theta h(S)\le\operatorname{Var}_\theta T$ para todo $\theta$, y $g(S)$ es un EIVM.
 
-Unicidad: si $T$ es otro EIVM, $\operatorname{Var}_\theta T\le\operatorname{Var}_\theta g(S)=\operatorname{Var}_\theta E(T\mid S)$, y por la parte (3) de Rao-Blackwell la igualdad obliga a $T=E(T\mid S)=g(S)$ con probabilidad 1. $\blacksquare$
+Unicidad: si $T$ es otro EIVM, $\operatorname{Var}_\theta T\le\operatorname{Var}_\theta g(S)=\operatorname{Var}_\theta E(T\mid S)$, y por la parte (3) de Rao-Blackwell la igualdad obliga a $T=E(T\mid S)=g(S)$ con probabilidad 1.
 
 ∎
 
@@ -2631,7 +2631,7 @@ La primera es la varianza del *score*; la segunda, la curvatura media de la log-
 
 (2) Por la regla de la cadena, $\frac{\partial}{\partial\eta}\log f(x;h(\eta))=U\bigl(h(\eta)\bigr)\,h'(\eta)$; al elevar al cuadrado y tomar esperanza sale $I(h(\eta))\,h'(\eta)^2$.
 
-(3) Se repite la demostración de [(5.2)](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#eq:inf05-info) del [cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html) con derivadas parciales: derivar $\int\partial_jf\,dx=0$ respecto de $\theta_k$ da $E[\partial_j\partial_k\log f]+E[\partial_j\log f\,\partial_k\log f]=0$. $\blacksquare$
+(3) Se repite la demostración de [(5.2)](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#eq:inf05-info) del [cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html) con derivadas parciales: derivar $\int\partial_jf\,dx=0$ respecto de $\theta_k$ da $E[\partial_j\partial_k\log f]+E[\partial_j\log f\,\partial_k\log f]=0$.
 
 ∎
 
@@ -2677,7 +2677,7 @@ donde la última igualdad usa $E_\theta U=0$.
 
 **Paso 3: Cauchy-Schwarz.** Para dos variables con varianza finita, $\operatorname{Cov}(T,U)^2\le\operatorname{Var}T\cdot\operatorname{Var}U$ ([Probabilidad, cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html)). Luego $\tau'(\theta)^2\le\operatorname{Var}_\theta T\cdot\operatorname{Var}_\theta U$.
 
-**Paso 4: la varianza del *score*.** $\operatorname{Var}_\theta U=E_\theta U^2=nI(\theta)$ por [Proposición 5.7](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#inf05-info-n), que es positiva y finita por (R3). Al dividir sale [(5.3)](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#eq:inf05-cota). $\blacksquare$
+**Paso 4: la varianza del *score*.** $\operatorname{Var}_\theta U=E_\theta U^2=nI(\theta)$ por [Proposición 5.7](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#inf05-info-n), que es positiva y finita por (R3). Al dividir sale [(5.3)](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#eq:inf05-cota).
 
 ∎
 
@@ -2729,7 +2729,7 @@ $$
 
 que es la familia exponencial con $h(x)=\log L(\theta_0;x)$.
 
-Recíprocamente, si $\log L=c(\theta)T(x)+d(\theta)+h(x)$ con $c'\ne0$, entonces $U=c'(\theta)T(x)+d'(\theta)=c'(\theta)\bigl(T(x)-\tau(\theta)\bigr)$ con $\tau=-d'/c'$; como $E_\theta U=0$, $E_\theta T=\tau(\theta)$, y $U$ es lineal en $T$: hay igualdad. $\blacksquare$
+Recíprocamente, si $\log L=c(\theta)T(x)+d(\theta)+h(x)$ con $c'\ne0$, entonces $U=c'(\theta)T(x)+d'(\theta)=c'(\theta)\bigl(T(x)-\tau(\theta)\bigr)$ con $\tau=-d'/c'$; como $E_\theta U=0$, $E_\theta T=\tau(\theta)$, y $U$ es lineal en $T$: hay igualdad.
 
 ∎
 
@@ -2757,7 +2757,7 @@ $$
 
 **Proposición 5.13** (el EMV es asintóticamente eficiente). Bajo las condiciones del [cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html), $\hat\theta$ es asintóticamente eficiente para $\theta$, y si $g$ es derivable con $g'(\theta)\ne0$, $g(\hat\theta)$ es asintóticamente eficiente para $g(\theta)$.
 
-**Demostración · [Proposición 5.13](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#inf05-emv-ef).** La primera parte es la normalidad asintótica, con $v=1/I(\theta)$, que es la cota con $\tau'=1$. Para la segunda, por el método delta (Taylor de primer orden de $g$ en $\theta$ y el lema de Slutsky, [Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $\sqrt n\bigl(g(\hat\theta)-g(\theta)\bigr)\xrightarrow{d}N\bigl(0,g'(\theta)^2/I(\theta)\bigr)$, y $g'(\theta)^2/I(\theta)$ es la cota para $\tau=g$. $\blacksquare$
+**Demostración · [Proposición 5.13](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#inf05-emv-ef).** La primera parte es la normalidad asintótica, con $v=1/I(\theta)$, que es la cota con $\tau'=1$. Para la segunda, por el método delta (Taylor de primer orden de $g$ en $\theta$ y el lema de Slutsky, [Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $\sqrt n\bigl(g(\hat\theta)-g(\theta)\bigr)\xrightarrow{d}N\bigl(0,g'(\theta)^2/I(\theta)\bigr)$, y $g'(\theta)^2/I(\theta)$ es la cota para $\tau=g$.
 
 ∎
 
@@ -2971,13 +2971,13 @@ $$
 
 cumple $P_\theta(\theta\in C(X))=1-\alpha$ para todo $\theta$. Si $Q(x,\theta)$ es continua y estrictamente monótona en $\theta$ para cada $x$, $C(X)$ es un intervalo cuyos extremos son las soluciones de $Q(X,\theta)=q_1$ y $Q(X,\theta)=q_2$.
 
-**Demostración · [Teorema 6.4](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-metodo-pivote).** Para cada $\theta$ fijo, los sucesos $\{\theta\in C(X)\}$ y $\{q_1\le Q(X,\theta)\le q_2\}$ son el mismo, por la definición de $C$. Como la distribución de $Q(X,\theta)$ bajo $P_\theta$ no depende de $\theta$, la probabilidad es $1-\alpha$ para todo $\theta$. Si $Q$ es, por ejemplo, decreciente en $\theta$, la desigualdad $q_1\le Q(X,\theta)\le q_2$ equivale a $\theta_2(X)\le\theta\le\theta_1(X)$, con $Q(X,\theta_j(X))=q_j$, que existen y son únicos por la continuidad y la monotonía. $\blacksquare$
+**Demostración · [Teorema 6.4](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-metodo-pivote).** Para cada $\theta$ fijo, los sucesos $\{\theta\in C(X)\}$ y $\{q_1\le Q(X,\theta)\le q_2\}$ son el mismo, por la definición de $C$. Como la distribución de $Q(X,\theta)$ bajo $P_\theta$ no depende de $\theta$, la probabilidad es $1-\alpha$ para todo $\theta$. Si $Q$ es, por ejemplo, decreciente en $\theta$, la desigualdad $q_1\le Q(X,\theta)\le q_2$ equivale a $\theta_2(X)\le\theta\le\theta_1(X)$, con $Q(X,\theta_j(X))=q_j$, que existen y son únicos por la continuidad y la monotonía.
 
 ∎
 
 **Proposición 6.5** (el pivote de la vida exponencial). Si $X_1,\dots,X_n$ son i.i.d. exponenciales con media $\theta$, entonces $Q=2\sum X_i/\theta\sim\chi^2_{2n}$.
 
-**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-pivote-exp).** $X_i/\theta$ es exponencial de media 1, y $2X_i/\theta$ es exponencial de media 2, que es la $\text{Gamma}(1,\tfrac12)$ con tasa $\tfrac12$, es decir, la $\chi^2_2$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). Las $n$ variables $2X_i/\theta$ son independientes, y la suma de gammas independientes con la misma tasa es gamma con la suma de las formas ([Probabilidad, cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html)): $\text{Gamma}(n,\tfrac12)=\chi^2_{2n}$. $\blacksquare$
+**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-pivote-exp).** $X_i/\theta$ es exponencial de media 1, y $2X_i/\theta$ es exponencial de media 2, que es la $\text{Gamma}(1,\tfrac12)$ con tasa $\tfrac12$, es decir, la $\chi^2_2$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). Las $n$ variables $2X_i/\theta$ son independientes, y la suma de gammas independientes con la misma tasa es gamma con la suma de las formas ([Probabilidad, cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html)): $\text{Gamma}(n,\tfrac12)=\chi^2_{2n}$.
 
 ∎
 
@@ -3009,7 +3009,7 @@ No siempre hay un pivote a la vista, sobre todo con datos discretos. Jerzy Neyma
 
 **Lema 6.6** (la función de distribución evaluada en la variable). Sea $T$ una variable cualquiera con función de distribución $F$. Para todo $u\in[0,1]$, $P\bigl(F(T)\le u\bigr)\le u$, con igualdad si $F$ es continua. Lo mismo vale para $G(t)=P(T\ge t)$: $P\bigl(G(T)\le u\bigr)\le u$.
 
-**Demostración · [Lema 6.6](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-lema-f).** Sea $t^*=\sup\{t:F(t)\le u\}$ (si el conjunto es vacío la probabilidad es 0). Como $F$ es creciente, $\{F(T)\le u\}$ es $\{T\le t^*\}$ si $F(t^*)\le u$, y $\{T<t^*\}$ si no. En el primer caso la probabilidad es $F(t^*)\le u$; en el segundo es $F(t^{*-})=\lim_{t\uparrow t^*}F(t)\le u$, porque $F(t)\le u$ para todo $t<t^*$. Si $F$ es continua, $F(T)$ es uniforme ([Probabilidad, cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html)) y hay igualdad. Para $G$ se aplica lo mismo a $-T$. $\blacksquare$
+**Demostración · [Lema 6.6](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-lema-f).** Sea $t^*=\sup\{t:F(t)\le u\}$ (si el conjunto es vacío la probabilidad es 0). Como $F$ es creciente, $\{F(T)\le u\}$ es $\{T\le t^*\}$ si $F(t^*)\le u$, y $\{T<t^*\}$ si no. En el primer caso la probabilidad es $F(t^*)\le u$; en el segundo es $F(t^{*-})=\lim_{t\uparrow t^*}F(t)\le u$, porque $F(t)\le u$ para todo $t<t^*$. Si $F$ es continua, $F(T)$ es uniforme ([Probabilidad, cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html)) y hay igualdad. Para $G$ se aplica lo mismo a $-T$.
 
 ∎
 
@@ -3017,7 +3017,7 @@ No siempre hay un pivote a la vista, sobre todo con datos discretos. Jerzy Neyma
 
 La idea: el intervalo falla por arriba solo si $T$ cayó en la cola izquierda de su propia distribución, lo que pasa con probabilidad $\alpha/2$ a lo sumo, y lo mismo por abajo.
 
-**Demostración · [Teorema 6.7](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-neyman).** Fija el $\theta$ verdadero. Como $F(t;\cdot)$ es decreciente, $\theta>\theta_U(T)$ implica $F(T;\theta)\le F(T;\theta_U(T))=\alpha/2$; por el [Lema 6.6](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-lema-f), $P_\theta(\theta>\theta_U(T))\le P_\theta(F(T;\theta)\le\alpha/2)\le\alpha/2$. Igual, como $G(t;\cdot)$ es creciente, $\theta<\theta_L(T)$ implica $G(T;\theta)\le\alpha/2$, con probabilidad a lo sumo $\alpha/2$. La probabilidad de fallar es a lo sumo $\alpha$. Si $T$ es continua, las desigualdades del lema son igualdades. $\blacksquare$
+**Demostración · [Teorema 6.7](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-neyman).** Fija el $\theta$ verdadero. Como $F(t;\cdot)$ es decreciente, $\theta>\theta_U(T)$ implica $F(T;\theta)\le F(T;\theta_U(T))=\alpha/2$; por el [Lema 6.6](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-lema-f), $P_\theta(\theta>\theta_U(T))\le P_\theta(F(T;\theta)\le\alpha/2)\le\alpha/2$. Igual, como $G(t;\cdot)$ es creciente, $\theta<\theta_L(T)$ implica $G(T;\theta)\le\alpha/2$, con probabilidad a lo sumo $\alpha/2$. La probabilidad de fallar es a lo sumo $\alpha$. Si $T$ es continua, las desigualdades del lema son igualdades.
 
 ∎
 
@@ -3031,7 +3031,7 @@ $$
 
 (con $p_L=0$ si $x=0$ y $p_U=1$ si $x=n$) tiene cobertura al menos $1-\alpha$ para todo $p$. Sus extremos son cuantiles beta: $p_L=B_{\alpha/2}(x,\,n-x+1)$ y $p_U=B_{1-\alpha/2}(x+1,\,n-x)$, donde $B_q(a,b)$ es el cuantil $q$ de la $\text{beta}(a,b)$.
 
-**Demostración · [Corolario 6.8](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-cp).** La binomial es estocásticamente creciente en $p$ y sus colas son continuas en $p$; el [Teorema 6.7](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-neyman) da la cobertura. Para los cuantiles: si $U_1,\dots,U_n$ son uniformes independientes, $X=\#\{i:U_i\le p\}\sim\text{Bin}(n,p)$ y $\{X\ge x\}=\{U_{(x)}\le p\}$, donde $U_{(x)}\sim\text{beta}(x,n-x+1)$ ([cap. 10](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html)). Así $P_p(X\ge x)$ es la función de distribución de esa beta en $p$, e igualarla a $\alpha/2$ da el cuantil. El otro extremo es igual con $P_p(X\le x)=1-P_p(X\ge x+1)$. $\blacksquare$
+**Demostración · [Corolario 6.8](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-cp).** La binomial es estocásticamente creciente en $p$ y sus colas son continuas en $p$; el [Teorema 6.7](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-neyman) da la cobertura. Para los cuantiles: si $U_1,\dots,U_n$ son uniformes independientes, $X=\#\{i:U_i\le p\}\sim\text{Bin}(n,p)$ y $\{X\ge x\}=\{U_{(x)}\le p\}$, donde $U_{(x)}\sim\text{beta}(x,n-x+1)$ ([cap. 10](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html)). Así $P_p(X\ge x)$ es la función de distribución de esa beta en $p$, e igualarla a $\alpha/2$ da el cuantil. El otro extremo es igual con $P_p(X\le x)=1-P_p(X\ge x+1)$.
 
 ∎
 
@@ -3051,7 +3051,7 @@ $$
 \begin{gathered}\bar X\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}\ \ (\sigma\text{ conocida}),\qquad \bar X\pm t_{n-1;\alpha/2}\frac{S}{\sqrt n},\\ \Bigl[\frac{(n-1)S^2}{\chi^2_{n-1;\alpha/2}},\ \frac{(n-1)S^2}{\chi^2_{n-1;1-\alpha/2}}\Bigr]\ \text{para }\sigma^2.\end{gathered}
 $$
 
-**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-normal).** Cada uno es [Teorema 6.4](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-metodo-pivote) con el pivote $N(0,1)$, $t_{n-1}$ o $\chi^2_{n-1}$, simétrico en los dos primeros casos. En el tercero, $(n-1)S^2/\sigma^2$ es decreciente en $\sigma^2$ y los cuantiles se dan vuelta, como en la exponencial. $\blacksquare$
+**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-normal).** Cada uno es [Teorema 6.4](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-metodo-pivote) con el pivote $N(0,1)$, $t_{n-1}$ o $\chi^2_{n-1}$, simétrico en los dos primeros casos. En el tercero, $(n-1)S^2/\sigma^2$ es decreciente en $\sigma^2$ y los cuantiles se dan vuelta, como en la exponencial.
 
 ∎
 
@@ -3062,7 +3062,7 @@ Con la autonomía, $n=20$: con $\sigma=0{,}9$ conocida, (11,251; 12,039); con la
 1. Si $\sigma_1=\sigma_2$, con $S_p^2=\frac{(n-1)S_1^2+(m-1)S_2^2}{n+m-2}$, el intervalo $\bar X-\bar Y\pm t_{n+m-2;\alpha/2}\,S_p\sqrt{1/n+1/m}$ tiene nivel exacto $1-\alpha$.
 2. Para $\sigma_1^2/\sigma_2^2$, $\Bigl[\dfrac{S_1^2/S_2^2}{F_{n-1,m-1;\alpha/2}},\ \dfrac{S_1^2/S_2^2}{F_{n-1,m-1;1-\alpha/2}}\Bigr]$ tiene nivel exacto $1-\alpha$.
 
-**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-dos).** (1) $\bar X-\bar Y\sim N\bigl(\mu_1-\mu_2,\sigma^2(1/n+1/m)\bigr)$. Por Fisher, $(n-1)S_1^2/\sigma^2\sim\chi^2_{n-1}$ y $(m-1)S_2^2/\sigma^2\sim\chi^2_{m-1}$, independientes entre sí y de las medias; su suma, $(n+m-2)S_p^2/\sigma^2$, es $\chi^2_{n+m-2}$. El cociente de la normal estandarizada entre la raíz de esa $\chi^2$ dividida por sus grados es $t_{n+m-2}$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)), y $\sigma$ se cancela: es un pivote. (2) $\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}$ es un cociente de $\chi^2$ independientes divididas por sus grados: $F_{n-1,m-1}$, que no depende de los parámetros. $\blacksquare$
+**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-dos).** (1) $\bar X-\bar Y\sim N\bigl(\mu_1-\mu_2,\sigma^2(1/n+1/m)\bigr)$. Por Fisher, $(n-1)S_1^2/\sigma^2\sim\chi^2_{n-1}$ y $(m-1)S_2^2/\sigma^2\sim\chi^2_{m-1}$, independientes entre sí y de las medias; su suma, $(n+m-2)S_p^2/\sigma^2$, es $\chi^2_{n+m-2}$. El cociente de la normal estandarizada entre la raíz de esa $\chi^2$ dividida por sus grados es $t_{n+m-2}$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)), y $\sigma$ se cancela: es un pivote. (2) $\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}$ es un cociente de $\chi^2$ independientes divididas por sus grados: $F_{n-1,m-1}$, que no depende de los parámetros.
 
 ∎
 
@@ -3082,7 +3082,7 @@ $$
 
 y $\hat\theta\pm z_{\alpha/2}/\sqrt{nI(\hat\theta)}$ tiene cobertura que tiende a $1-\alpha$. La cantidad $1/\sqrt{nI(\hat\theta)}$ es el **error estándar** (*standard error*) estimado.
 
-**Demostración · [Proposición 6.11](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-wald).** $\sqrt n(\hat\theta-\theta)\xrightarrow{d}N(0,1/I(\theta))$, y $I(\hat\theta)\xrightarrow{P}I(\theta)$ por la consistencia del EMV y la continuidad de $I$. Por el lema de Slutsky ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $\sqrt{nI(\hat\theta)}\,(\hat\theta-\theta)=\sqrt{I(\hat\theta)/I(\theta)}\cdot\sqrt{nI(\theta)}(\hat\theta-\theta)\xrightarrow{d}N(0,1)$, y la probabilidad de $|\cdot|\le z_{\alpha/2}$ tiende a $1-\alpha$. $\blacksquare$
+**Demostración · [Proposición 6.11](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-wald).** $\sqrt n(\hat\theta-\theta)\xrightarrow{d}N(0,1/I(\theta))$, y $I(\hat\theta)\xrightarrow{P}I(\theta)$ por la consistencia del EMV y la continuidad de $I$. Por el lema de Slutsky ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $\sqrt{nI(\hat\theta)}\,(\hat\theta-\theta)=\sqrt{I(\hat\theta)/I(\theta)}\cdot\sqrt{nI(\theta)}(\hat\theta-\theta)\xrightarrow{d}N(0,1)$, y la probabilidad de $|\cdot|\le z_{\alpha/2}$ tiende a $1-\alpha$.
 
 ∎
 
@@ -3108,7 +3108,7 @@ $$
 \frac{\hat p+\dfrac{z^2}{2n}}{1+\dfrac{z^2}{n}}\ \pm\ \frac{z}{1+\dfrac{z^2}{n}}\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}.
 $$
 
-**Demostración · [Proposición 6.12](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-wilson).** Al elevar al cuadrado, $(\hat p-p)^2\le\frac{z^2}{n}p(1-p)$ equivale a $\bigl(1+\frac{z^2}n\bigr)p^2-\bigl(2\hat p+\frac{z^2}n\bigr)p+\hat p^2\le0$. El coeficiente de $p^2$ es positivo, así que el conjunto es el intervalo entre las dos raíces. Su centro es $\frac{2\hat p+z^2/n}{2(1+z^2/n)}$, y el discriminante dividido por $4$ es $\bigl(\hat p+\frac{z^2}{2n}\bigr)^2-\bigl(1+\frac{z^2}n\bigr)\hat p^2=\frac{z^2}{n}\bigl(\hat p(1-\hat p)+\frac{z^2}{4n}\bigr)$; dividir su raíz por $1+z^2/n$ da el radio del enunciado. $\blacksquare$
+**Demostración · [Proposición 6.12](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-wilson).** Al elevar al cuadrado, $(\hat p-p)^2\le\frac{z^2}{n}p(1-p)$ equivale a $\bigl(1+\frac{z^2}n\bigr)p^2-\bigl(2\hat p+\frac{z^2}n\bigr)p+\hat p^2\le0$. El coeficiente de $p^2$ es positivo, así que el conjunto es el intervalo entre las dos raíces. Su centro es $\frac{2\hat p+z^2/n}{2(1+z^2/n)}$, y el discriminante dividido por $4$ es $\bigl(\hat p+\frac{z^2}{2n}\bigr)^2-\bigl(1+\frac{z^2}n\bigr)\hat p^2=\frac{z^2}{n}\bigl(\hat p(1-\hat p)+\frac{z^2}{4n}\bigr)$; dividir su raíz por $1+z^2/n$ da el radio del enunciado.
 
 ∎
 
@@ -3436,7 +3436,7 @@ En la autonomía con $\sigma$ conocida, $z=(11{,}645-12)/0{,}2012=-1{,}764$ y el
 
 **Lema 7.9** (transformación integral de probabilidad). Si $T$ tiene función de distribución $F$ continua, entonces $F(T)\sim U(0,1)$.
 
-**Demostración · [Lema 7.9](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-integral-prob).** Sea $u\in(0,1)$ y $q=\sup\{t:F(t)\le u\}$, que es finito porque $F\to1>u$ en $+\infty$ y $F\to0<u$ en $-\infty$. Por continuidad, $F(q)\le u$; si fuera $F(q)<u$, también $F(q+\varepsilon)<u$ para algún $\varepsilon>0$, contra la definición de $q$. Luego $F(q)=u$. Como $F$ es no decreciente, $T\le q$ implica $F(T)\le u$, y $T>q$ implica $F(T)>u$ por la definición de $q$. Así $\{F(T)\le u\}=\{T\le q\}$ y $P(F(T)\le u)=F(q)=u$. $\blacksquare$
+**Demostración · [Lema 7.9](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-integral-prob).** Sea $u\in(0,1)$ y $q=\sup\{t:F(t)\le u\}$, que es finito porque $F\to1>u$ en $+\infty$ y $F\to0<u$ en $-\infty$. Por continuidad, $F(q)\le u$; si fuera $F(q)<u$, también $F(q+\varepsilon)<u$ para algún $\varepsilon>0$, contra la definición de $q$. Luego $F(q)=u$. Como $F$ es no decreciente, $T\le q$ implica $F(T)\le u$, y $T>q$ implica $F(T)>u$ por la definición de $q$. Así $\{F(T)\le u\}=\{T\le q\}$ y $P(F(T)\le u)=F(q)=u$.
 
 ∎
 
@@ -3446,7 +3446,7 @@ La idea: el valor p es la cola $1-F(T)$, y por el lema $F(T)$ es uniforme.
 
 **Demostración · [Teorema 7.10](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-p-uniforme).** Sea $F$ la distribución de $T$ bajo $H_0$. Como $F$ es continua, $P(T\ge t)=1-F(t)$, así que $p(X)=1-F(T)$. Si $V=F(T)$, el lema dice que $V\sim U(0,1)$, y $1-V$ también es uniforme: $P(1-V\le u)=P(V\ge1-u)=u$. Entonces $P_{H_0}(p(X)\le\alpha)=\alpha$.
 
-En el caso compuesto, fija $\theta\in\Theta_0$ y sea $S(t)=P_\theta(T\ge t)$, no creciente, sin suponer continuidad. El conjunto $A=\{t:S(t)\le u\}$ es una semirrecta, $[t^*,\infty)$ o $(t^*,\infty)$, porque $S$ no crece. En el primer caso $P_\theta(T\in A)=S(t^*)\le u$; en el segundo, $P_\theta(T\in A)=P_\theta(T>t^*)=\lim_{t\downarrow t^*}S(t)\le u$, porque esos $t$ están en $A$. Así $P_\theta\bigl(S(T)\le u\bigr)\le u$ (cuando $T$ es discreta la desigualdad puede ser estricta). Como $p(x)=\sup_{\theta'\in\Theta_0}P_{\theta'}(T\ge T(x))\ge S(T(x))$, el suceso $\{p(X)\le u\}$ está contenido en $\{S(T)\le u\}$ y $P_\theta(p(X)\le u)\le u$. $\blacksquare$
+En el caso compuesto, fija $\theta\in\Theta_0$ y sea $S(t)=P_\theta(T\ge t)$, no creciente, sin suponer continuidad. El conjunto $A=\{t:S(t)\le u\}$ es una semirrecta, $[t^*,\infty)$ o $(t^*,\infty)$, porque $S$ no crece. En el primer caso $P_\theta(T\in A)=S(t^*)\le u$; en el segundo, $P_\theta(T\in A)=P_\theta(T>t^*)=\lim_{t\downarrow t^*}S(t)\le u$, porque esos $t$ están en $A$. Así $P_\theta\bigl(S(T)\le u\bigr)\le u$ (cuando $T$ es discreta la desigualdad puede ser estricta). Como $p(x)=\sup_{\theta'\in\Theta_0}P_{\theta'}(T\ge T(x))\ge S(T(x))$, el suceso $\{p(X)\le u\}$ está contenido en $\{S(T)\le u\}$ y $P_\theta(p(X)\le u)\le u$.
 
 ∎
 
@@ -3575,7 +3575,7 @@ $$
 
 porque $k\ge0$ y $E_0\varphi\le\alpha$.
 
-**Necesidad.** Si $\varphi$ es más potente, $E_1\varphi=E_1\varphi^*$, y la desigualdad anterior da $0\ge k(\alpha-E_0\varphi)\ge0$. Entonces la integral del producto [(7.3)](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#eq:inf07-producto), que vale $(E_1\varphi^*-E_1\varphi)-k(E_0\varphi^*-E_0\varphi)$, es cero. Una función que nunca es negativa y tiene integral cero se anula salvo en un conjunto de medida cero; fuera de $\{f_1=kf_0\}$ el segundo factor no se anula, así que $\varphi=\varphi^*$ allí, salvo un conjunto despreciable. $\blacksquare$
+**Necesidad.** Si $\varphi$ es más potente, $E_1\varphi=E_1\varphi^*$, y la desigualdad anterior da $0\ge k(\alpha-E_0\varphi)\ge0$. Entonces la integral del producto [(7.3)](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#eq:inf07-producto), que vale $(E_1\varphi^*-E_1\varphi)-k(E_0\varphi^*-E_0\varphi)$, es cero. Una función que nunca es negativa y tiene integral cero se anula salvo en un conjunto de medida cero; fuera de $\{f_1=kf_0\}$ el segundo factor no se anula, así que $\varphi=\varphi^*$ allí, salvo un conjunto despreciable.
 
 ∎
 
@@ -3611,7 +3611,7 @@ En la autonomía, la prueba «$\bar x\le12-1{,}645\cdot0{,}2012$» es la más po
 
 **Proposición 7.16** (no hay prueba UMP bilateral para la media normal). Con $X_1,\dots,X_n\sim N(\mu,\sigma^2)$, $\sigma$ conocida, y $0<\alpha<1$, no existe prueba UMP de nivel $\alpha$ para $H_0:\mu=\mu_0$ contra $H_1:\mu\ne\mu_0$.
 
-**Demostración · [Proposición 7.16](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-no-ump).** Si $\varphi$ fuera UMP, sería en particular la más potente para $\mu_0$ contra $\mu_1<\mu_0$, y por la parte de necesidad del [Teorema 7.12](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-np) coincidiría, salvo un conjunto de probabilidad cero, con la prueba que rechaza si $\bar x<\mu_0-z_\alpha\sigma/\sqrt n$ (aquí $\{f_1=kf_0\}$ tiene probabilidad cero porque $\bar X$ es continua). Por la misma razón, contra $\mu_2>\mu_0$ coincidiría con la que rechaza si $\bar x>\mu_0+z_\alpha\sigma/\sqrt n$. Esas dos regiones son disjuntas y tienen probabilidad positiva, así que no pueden ser iguales salvo un conjunto despreciable: contradicción. $\blacksquare$
+**Demostración · [Proposición 7.16](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-no-ump).** Si $\varphi$ fuera UMP, sería en particular la más potente para $\mu_0$ contra $\mu_1<\mu_0$, y por la parte de necesidad del [Teorema 7.12](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-np) coincidiría, salvo un conjunto de probabilidad cero, con la prueba que rechaza si $\bar x<\mu_0-z_\alpha\sigma/\sqrt n$ (aquí $\{f_1=kf_0\}$ tiene probabilidad cero porque $\bar X$ es continua). Por la misma razón, contra $\mu_2>\mu_0$ coincidiría con la que rechaza si $\bar x>\mu_0+z_\alpha\sigma/\sqrt n$. Esas dos regiones son disjuntas y tienen probabilidad positiva, así que no pueden ser iguales salvo un conjunto despreciable: contradicción.
 
 ∎
 
@@ -3627,7 +3627,7 @@ La autonomía tuvo suerte: el cociente de verosimilitudes era función monótona
 
 **Proposición 7.18** (la familia exponencial tiene razón monótona). Si $f(x;\theta)=h(x)\,c(\theta)\exp\bigl(w(\theta)\,T(x)\bigr)$ con $w$ no decreciente, la familia tiene razón de verosimilitud monótona en $T$.
 
-**Demostración · [Proposición 7.18](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-exp-rvm).** Para $\theta_1<\theta_2$ y $h(x)>0$, $f(x;\theta_2)/f(x;\theta_1)=\frac{c(\theta_2)}{c(\theta_1)}\exp\bigl((w(\theta_2)-w(\theta_1))T(x)\bigr)$, y $w(\theta_2)-w(\theta_1)\ge0$, así que es no decreciente en $T(x)$. Para una muestra de $n$ observaciones vale lo mismo con $T(x)=\sum T(x_i)$. $\blacksquare$
+**Demostración · [Proposición 7.18](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-exp-rvm).** Para $\theta_1<\theta_2$ y $h(x)>0$, $f(x;\theta_2)/f(x;\theta_1)=\frac{c(\theta_2)}{c(\theta_1)}\exp\bigl((w(\theta_2)-w(\theta_1))T(x)\bigr)$, y $w(\theta_2)-w(\theta_1)\ge0$, así que es no decreciente en $T(x)$. Para una muestra de $n$ observaciones vale lo mismo con $T(x)=\sum T(x_i)$.
 
 ∎
 
@@ -3651,7 +3651,7 @@ Samuel Karlin y Herman Rubin lo publicaron en 1956. La idea: contra cada $\theta
 
 **Paso 3: nivel.** Por el paso 2, $\sup_{\theta\le\theta_0}E_\theta\varphi=E_{\theta_0}\varphi=\alpha$: la prueba tiene nivel $\alpha$ para la nula compuesta.
 
-**Paso 4: uniformemente más potente.** Sea $\varphi'$ de nivel $\alpha$ para $H_0:\theta\le\theta_0$; en particular $E_{\theta_0}\varphi'\le\alpha$. Para cada $\theta_1>\theta_0$, el paso 1 con $\theta'=\theta_0$ y $\theta''=\theta_1$ dice que $\varphi$ es de Neyman-Pearson con tamaño $\alpha$, y la suficiencia da $E_{\theta_1}\varphi'\le E_{\theta_1}\varphi$. $\blacksquare$
+**Paso 4: uniformemente más potente.** Sea $\varphi'$ de nivel $\alpha$ para $H_0:\theta\le\theta_0$; en particular $E_{\theta_0}\varphi'\le\alpha$. Para cada $\theta_1>\theta_0$, el paso 1 con $\theta'=\theta_0$ y $\theta''=\theta_1$ dice que $\varphi$ es de Neyman-Pearson con tamaño $\alpha$, y la suficiencia da $E_{\theta_1}\varphi'\le E_{\theta_1}\varphi$.
 
 ∎
 
@@ -3672,7 +3672,7 @@ Un intervalo de confianza y una familia de pruebas son la misma información ord
 **Teorema 7.21** (dualidad entre pruebas y regiones de confianza). 1. Si para cada $\theta_0\in\Theta$ hay una prueba no aleatorizada de nivel $\alpha$ de $H_0:\theta=\theta_0$ con región de aceptación $A(\theta_0)$, entonces $C(x)=\{\theta_0:x\in A(\theta_0)\}$ es una región de confianza de nivel $1-\alpha$.
 2. Recíprocamente, si $C(X)$ es una región de confianza de nivel $1-\alpha$, entonces $A(\theta_0)=\{x:\theta_0\in C(x)\}$ es la región de aceptación de una prueba de nivel $\alpha$ de $H_0:\theta=\theta_0$.
 
-**Demostración · [Teorema 7.21](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-dualidad).** Las dos partes descansan en la equivalencia $\theta\in C(x)\iff x\in A(\theta)$, que vale por construcción en cada caso. En la primera, para todo $\theta$, $P_\theta\bigl(\theta\in C(X)\bigr)=P_\theta\bigl(X\in A(\theta)\bigr)\ge1-\alpha$, porque la prueba de $H_0:\theta$ tiene nivel $\alpha$. En la segunda, $P_{\theta_0}\bigl(X\notin A(\theta_0)\bigr)=P_{\theta_0}\bigl(\theta_0\notin C(X)\bigr)\le\alpha$. $\blacksquare$
+**Demostración · [Teorema 7.21](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-dualidad).** Las dos partes descansan en la equivalencia $\theta\in C(x)\iff x\in A(\theta)$, que vale por construcción en cada caso. En la primera, para todo $\theta$, $P_\theta\bigl(\theta\in C(X)\bigr)=P_\theta\bigl(X\in A(\theta)\bigr)\ge1-\alpha$, porque la prueba de $H_0:\theta$ tiene nivel $\alpha$. En la segunda, $P_{\theta_0}\bigl(X\notin A(\theta_0)\bigr)=P_{\theta_0}\bigl(\theta_0\notin C(X)\bigr)\le\alpha$.
 
 ∎
 
@@ -3855,7 +3855,7 @@ una función decreciente de $|t|$: la prueba de razón de verosimilitudes es la 
 **Demostración · [Proposición 8.4](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#inf08-rv-t).** Sin restricción, los EMV son $\hat\mu=\bar x$ y $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$ ([cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html)); con $\mu=\mu_0$ fijo, el EMV de la varianza es $\hat\sigma_0^2=\frac1n\sum(x_i-\mu_0)^2$. En los dos casos, al sustituir el EMV de la varianza, $L=(2\pi\hat\sigma^2)^{-n/2}e^{-n/2}$, así que $\Lambda=(\hat\sigma^2/\hat\sigma_0^2)^{n/2}$. Como $\sum(x_i-\mu_0)^2=\sum(x_i-\bar x)^2+n(\bar x-\mu_0)^2$ (el término cruzado $2(\bar x-\mu_0)\sum(x_i-\bar x)$ vale cero),
 
 $$
-\frac{\hat\sigma_0^2}{\hat\sigma^2}=1+\frac{n(\bar x-\mu_0)^2}{\sum(x_i-\bar x)^2}=1+\frac{n(\bar x-\mu_0)^2}{(n-1)s^2}=1+\frac{t^2}{n-1}. \qquad\blacksquare
+\frac{\hat\sigma_0^2}{\hat\sigma^2}=1+\frac{n(\bar x-\mu_0)^2}{\sum(x_i-\bar x)^2}=1+\frac{n(\bar x-\mu_0)^2}{(n-1)s^2}=1+\frac{t^2}{n-1}.
 $$
 
 ∎
@@ -3898,7 +3898,7 @@ $$
 
 en el suceso, de probabilidad que tiende a 1, en que $\tilde\theta_n$ está en el entorno donde vale la cota. El primer factor tiende a 0 en probabilidad, porque $|\tilde\theta_n-\theta_0|\le|\hat\theta-\theta_0|$, y el segundo a $E\,M(X)<\infty$; su producto tiende a 0. Luego $A_n\xrightarrow{P}1$.
 
-**Slutsky.** El producto de $A_n\xrightarrow{P}1$ y $B_n\xrightarrow{d}\chi^2_1$ converge en distribución a $\chi^2_1$ ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)). $\blacksquare$
+**Slutsky.** El producto de $A_n\xrightarrow{P}1$ y $B_n\xrightarrow{d}\chi^2_1$ converge en distribución a $\chi^2_1$ ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)).
 
 ∎
 
@@ -3956,7 +3956,7 @@ Abraham Wald propuso la suya en 1943 y C. R. Rao la del *score* en 1948. Cada un
 
 **Proposición 8.8** (las tres coinciden asintóticamente). Con las condiciones del [Teorema 8.5](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#inf08-wilks), bajo $H_0$, $W-(-2\log\Lambda_n)\xrightarrow{P}0$ y $S-(-2\log\Lambda_n)\xrightarrow{P}0$; en particular, $W$ y $S$ también convergen en distribución a $\chi^2_1$.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#inf08-equivalencia).** Por [(8.4)](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#eq:inf08-wilks), $-2\log\Lambda_n=A_nB_n$ con $A_n\xrightarrow{P}1$. Por otro lado, $W=\frac{I(\hat\theta)}{I(\theta_0)}B_n$, y como $I$ es continua y $\hat\theta\xrightarrow{P}\theta_0$, el cociente tiende a 1 en probabilidad. Para el *score*, Taylor de $\ell'$ alrededor de $\hat\theta$ da $U(\theta_0)=\ell''(\bar\theta_n)(\theta_0-\hat\theta)$ con $\bar\theta_n$ intermedio, así que $S=\frac{\ell''(\bar\theta_n)^2}{n^2I(\theta_0)^2}B_n=A_n'^{\,2}B_n$, donde $A_n'=-\ell''(\bar\theta_n)/(nI(\theta_0))\xrightarrow{P}1$ por el mismo argumento que $A_n$. En los tres casos el estadístico es $B_n$ por un factor que tiende a 1. Como $B_n$ converge en distribución, está acotado en probabilidad, y la diferencia entre dos de ellos, $B_n$ por la diferencia de los factores, tiende a 0 en probabilidad. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#inf08-equivalencia).** Por [(8.4)](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#eq:inf08-wilks), $-2\log\Lambda_n=A_nB_n$ con $A_n\xrightarrow{P}1$. Por otro lado, $W=\frac{I(\hat\theta)}{I(\theta_0)}B_n$, y como $I$ es continua y $\hat\theta\xrightarrow{P}\theta_0$, el cociente tiende a 1 en probabilidad. Para el *score*, Taylor de $\ell'$ alrededor de $\hat\theta$ da $U(\theta_0)=\ell''(\bar\theta_n)(\theta_0-\hat\theta)$ con $\bar\theta_n$ intermedio, así que $S=\frac{\ell''(\bar\theta_n)^2}{n^2I(\theta_0)^2}B_n=A_n'^{\,2}B_n$, donde $A_n'=-\ell''(\bar\theta_n)/(nI(\theta_0))\xrightarrow{P}1$ por el mismo argumento que $A_n$. En los tres casos el estadístico es $B_n$ por un factor que tiende a 1. Como $B_n$ converge en distribución, está acotado en probabilidad, y la diferencia entre dos de ellos, $B_n$ por la diferencia de los factores, tiende a 0 en probabilidad.
 
 ∎
 
@@ -4150,7 +4150,7 @@ $$
 \frac{SC_E}{\sigma^2}=\sum_i\bigl(Z_i-u_i\,u^\top Z\bigr)^2=\bigl\|(I-uu^\top)Z\bigr\|^2 .
 $$
 
-La matriz $I-uu^\top$ es la proyección ortogonal sobre el complemento de $u$, simétrica, idempotente y de rango $k-1$, y la forma cuadrática de un vector normal estándar con una proyección de rango $k-1$ es $\chi^2_{k-1}$ ([Probabilidad cap. 16](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html)). El cociente de dos χ² independientes divididas por sus grados de libertad es $F_{k-1,N-k}$. $\blacksquare$
+La matriz $I-uu^\top$ es la proyección ortogonal sobre el complemento de $u$, simétrica, idempotente y de rango $k-1$, y la forma cuadrática de un vector normal estándar con una proyección de rango $k-1$ es $\chi^2_{k-1}$ ([Probabilidad cap. 16](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html)). El cociente de dos χ² independientes divididas por sus grados de libertad es $F_{k-1,N-k}$.
 
 ∎
 
@@ -4339,7 +4339,7 @@ $$
 \ell(q)-\ell(\hat p)=n\sum_{j:\,x_j>0}\hat p_j\log\frac{q_j}{\hat p_j}\le n\sum_{j:\,x_j>0}\hat p_j\Big(\frac{q_j}{\hat p_j}-1\Big)=n\Big(\sum_{j:\,x_j>0}q_j-1\Big)\le0 .
 $$
 
-La igualdad pide $q_j=\hat p_j$ en esas celdas y $\sum_{x_j>0}q_j=1$, es decir, $q=\hat p$. Si alguna $x_j$ es cero, el máximo está en el borde, con $\hat p_j=0$, y el argumento es el mismo. $\blacksquare$
+La igualdad pide $q_j=\hat p_j$ en esas celdas y $\sum_{x_j>0}q_j=1$, es decir, $q=\hat p$. Si alguna $x_j$ es cero, el máximo está en el borde, con $\hat p_j=0$, y el argumento es el mismo.
 
 ∎
 
@@ -4375,7 +4375,7 @@ $$
 D\Sigma D=I-uu^\top,\qquad u=\big(\sqrt{p^0_1},\dots,\sqrt{p^0_k}\big)^\top .
 $$
 
-Como $\|u\|^2=\sum p^0_j=1$, la matriz $A=I-uu^\top$ es simétrica e idempotente: $A^2=I-2uu^\top+u(u^\top u)u^\top=A$. Su rango es su traza, $k-1$. Si $W\sim N_k(0,I)$, el vector $AW$ es normal con media cero y covarianza $AA^\top=A$, la misma que $DZ$; así $\|DZ\|^2$ tiene la ley de $\|AW\|^2=W^\top A^\top AW=W^\top AW$. Por el teorema de las formas cuadráticas idempotentes de [Probabilidad cap. 16](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html), $W^\top AW\sim\chi^2_{k-1}$. $\blacksquare$
+Como $\|u\|^2=\sum p^0_j=1$, la matriz $A=I-uu^\top$ es simétrica e idempotente: $A^2=I-2uu^\top+u(u^\top u)u^\top=A$. Su rango es su traza, $k-1$. Si $W\sim N_k(0,I)$, el vector $AW$ es normal con media cero y covarianza $AA^\top=A$, la misma que $DZ$; así $\|DZ\|^2$ tiene la ley de $\|AW\|^2=W^\top A^\top AW=W^\top AW$. Por el teorema de las formas cuadráticas idempotentes de [Probabilidad cap. 16](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html), $W^\top AW\sim\chi^2_{k-1}$.
 
 ∎
 
@@ -4446,7 +4446,7 @@ Lo mismo vale bajo homogeneidad.
 
 La idea: la verosimilitud se parte en un factor de filas y uno de columnas, cada uno multinomial; los grados son los parámetros libres sin $H_0$ menos los libres con ella.
 
-**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-indep).** Con $p_{ij}=a_ib_j$, la log-verosimilitud es $\sum_{ij}N_{ij}\log(a_ib_j)=\sum_iN_{i\cdot}\log a_i+\sum_jN_{\cdot j}\log b_j$. Cada suma es la log-verosimilitud de una multinomial y se maximiza por separado: el [Teorema 9.3](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-emv) da $\hat a_i=N_{i\cdot}/n$ y $\hat b_j=N_{\cdot j}/n$, y $E_{ij}=n\hat a_i\hat b_j=N_{i\cdot}N_{\cdot j}/n$. La familia de $H_0$ tiene $m=(r-1)+(c-1)$ parámetros libres y la tabla, $k=rc$ celdas; el [Teorema 9.8](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-fisher-gl) da $rc-1-(r-1)-(c-1)=(r-1)(c-1)$ grados. Bajo homogeneidad, cada fila $i$ es $\text{Mult}(N_{i\cdot};q)$ con la misma $q$; la verosimilitud es $\sum_jN_{\cdot j}\log q_j$, con máximo en $\hat q_j=N_{\cdot j}/n$, y los esperados vuelven a ser $N_{i\cdot}\hat q_j$. Sin $H_0$ hay $r(c-1)$ parámetros libres y con ella $c-1$; la diferencia es otra vez $(r-1)(c-1)$, y el límite se obtiene aplicando el argumento de Pearson a cada fila. $\blacksquare$
+**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-indep).** Con $p_{ij}=a_ib_j$, la log-verosimilitud es $\sum_{ij}N_{ij}\log(a_ib_j)=\sum_iN_{i\cdot}\log a_i+\sum_jN_{\cdot j}\log b_j$. Cada suma es la log-verosimilitud de una multinomial y se maximiza por separado: el [Teorema 9.3](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-emv) da $\hat a_i=N_{i\cdot}/n$ y $\hat b_j=N_{\cdot j}/n$, y $E_{ij}=n\hat a_i\hat b_j=N_{i\cdot}N_{\cdot j}/n$. La familia de $H_0$ tiene $m=(r-1)+(c-1)$ parámetros libres y la tabla, $k=rc$ celdas; el [Teorema 9.8](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-fisher-gl) da $rc-1-(r-1)-(c-1)=(r-1)(c-1)$ grados. Bajo homogeneidad, cada fila $i$ es $\text{Mult}(N_{i\cdot};q)$ con la misma $q$; la verosimilitud es $\sum_jN_{\cdot j}\log q_j$, con máximo en $\hat q_j=N_{\cdot j}/n$, y los esperados vuelven a ser $N_{i\cdot}\hat q_j$. Sin $H_0$ hay $r(c-1)$ parámetros libres y con ella $c-1$; la diferencia es otra vez $(r-1)(c-1)$, y el límite se obtiene aplicando el argumento de Pearson a cada fila.
 
 ∎
 
@@ -4501,7 +4501,7 @@ $$
 P(X=x\mid X+Y=t)=\frac{\binom{n_1}{x}p^x(1-p)^{n_1-x}\binom{n_2}{t-x}p^{t-x}(1-p)^{n_2-t+x}}{\binom{n_1+n_2}{t}p^t(1-p)^{n_1+n_2-t}} .
 $$
 
-Las potencias de $p$ y de $1-p$ suman los mismos exponentes arriba y abajo y se cancelan. $\blacksquare$
+Las potencias de $p$ y de $1-p$ suman los mismos exponentes arriba y abajo y se cancelan.
 
 ∎
 
@@ -4590,7 +4590,7 @@ y el **cociente de ventajas** (*odds ratio*) es $\widehat\psi=\dfrac{ad}{bc}$, e
 
 **Proposición 9.15** (significación contra asociación). (a) En una tabla $2\times2$, $\phi^2=X^2/n$, y $V=|\phi|$. (b) Si todos los conteos se multiplican por $m$, $X^2$ se multiplica por $m$ y $\phi$, $V$ y $\widehat\psi$ no cambian. (c) $\widehat\psi$ tampoco cambia si se multiplica una sola fila o una sola columna por una constante.
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-escala).** (a) Con $n=a+b+c+d$, $E_a=(a+b)(a+c)/n$ y $a-E_a=(ad-bc)/n$; lo mismo vale, con signos alternados, en las otras tres celdas. Entonces $X^2=\frac{(ad-bc)^2}{n^2}\sum\frac1{E}$, y $\sum\frac1E=\frac{n\,\big[(c+d)(b+d)+(c+d)(a+c)+(a+b)(b+d)+(a+b)(a+c)\big]}{(a+b)(c+d)(a+c)(b+d)}=\frac{n^3}{(a+b)(c+d)(a+c)(b+d)}$, porque el corchete es $(a+b+c+d)^2$. Así $X^2=n\phi^2$. (b) Los esperados escalan como los observados: $\frac{(mO-mE)^2}{mE}=m\frac{(O-E)^2}E$, y $X^2/n$ no cambia. En $\phi$ y $\widehat\psi$, el factor $m^2$ se cancela. (c) Multiplicar la fila 1 por $k$ cambia $ad/bc$ en $ka\,d/(kb\,c)$. $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-escala).** (a) Con $n=a+b+c+d$, $E_a=(a+b)(a+c)/n$ y $a-E_a=(ad-bc)/n$; lo mismo vale, con signos alternados, en las otras tres celdas. Entonces $X^2=\frac{(ad-bc)^2}{n^2}\sum\frac1{E}$, y $\sum\frac1E=\frac{n\,\big[(c+d)(b+d)+(c+d)(a+c)+(a+b)(b+d)+(a+b)(a+c)\big]}{(a+b)(c+d)(a+c)(b+d)}=\frac{n^3}{(a+b)(c+d)(a+c)(b+d)}$, porque el corchete es $(a+b+c+d)^2$. Así $X^2=n\phi^2$. (b) Los esperados escalan como los observados: $\frac{(mO-mE)^2}{mE}=m\frac{(O-E)^2}E$, y $X^2/n$ no cambia. En $\phi$ y $\widehat\psi$, el factor $m^2$ se cancela. (c) Multiplicar la fila 1 por $k$ cambia $ad/bc$ en $ka\,d/(kb\,c)$.
 
 ∎
 
@@ -4778,7 +4778,7 @@ La idea: ordenar es aplicar una de las $n!$ permutaciones, todas igual de probab
 
 **Demostración · [Teorema 10.3](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#inf10-densidades).** Con densidad, la probabilidad de que dos datos coincidan es cero, así que casi seguro los $X_i$ son distintos. Sea $A$ un boreliano contenido en $\{y_1<\dots<y_n\}$. El vector ordenado cae en $A$ si y solo si, para una (única) permutación $\pi$, $(X_{\pi(1)},\dots,X_{\pi(n)})\in A$. Esos $n!$ sucesos son disjuntos y, como los $X_i$ son IID, todos tienen la probabilidad $\int_Af(y_1)\cdots f(y_n)\,dy$. Sumando, $P\big((X_{(1)},\dots,X_{(n)})\in A\big)=\int_An!\prod f(y_i)\,dy$, que es [(10.1)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-conjunta).
 
-Para [(10.2)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-k), se integran las otras coordenadas con $y_k=x$ fijo. Las $k-1$ de la izquierda recorren $y_1<\dots<y_{k-1}<x$; por simetría, esa integral de $\prod f(y_i)$ es la de todo el cubo $(-\infty,x)^{k-1}$ dividida entre los $(k-1)!$ órdenes posibles: $F(x)^{k-1}/(k-1)!$. Las $n-k$ de la derecha dan, igual, $(1-F(x))^{n-k}/(n-k)!$. Multiplicando por $n!f(x)$ sale [(10.2)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-k). Para [(10.3)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-par) se fija $y_i=x$, $y_j=y$ y se integran tres grupos: los $i-1$ de la izquierda de $x$, los $j-i-1$ entre $x$ e $y$, que dan $(F(y)-F(x))^{j-i-1}/(j-i-1)!$, y los $n-j$ de la derecha de $y$. $\blacksquare$
+Para [(10.2)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-k), se integran las otras coordenadas con $y_k=x$ fijo. Las $k-1$ de la izquierda recorren $y_1<\dots<y_{k-1}<x$; por simetría, esa integral de $\prod f(y_i)$ es la de todo el cubo $(-\infty,x)^{k-1}$ dividida entre los $(k-1)!$ órdenes posibles: $F(x)^{k-1}/(k-1)!$. Las $n-k$ de la derecha dan, igual, $(1-F(x))^{n-k}/(n-k)!$. Multiplicando por $n!f(x)$ sale [(10.2)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-k). Para [(10.3)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-par) se fija $y_i=x$, $y_j=y$ y se integran tres grupos: los $i-1$ de la izquierda de $x$, los $j-i-1$ entre $x$ e $y$, que dan $(F(y)-F(x))^{j-i-1}/(j-i-1)!$, y los $n-j$ de la derecha de $y$.
 
 ∎
 
@@ -4810,7 +4810,7 @@ Así, $(X_{(r)},X_{(s)})$ es un intervalo de confianza para $\xi_p$ cuyo nivel e
 
 La idea: $X_{(r)}\le\xi_p$ dice que al menos $r$ datos quedaron por debajo de $\xi_p$, y cuántos quedan por debajo es una binomial.
 
-**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#inf10-ic-cuantil).** Sea $B=\#\{i:X_i\le\xi_p\}$. Los sucesos $\{X_i\le\xi_p\}$ son independientes con probabilidad $F(\xi_p)=p$, así que $B\sim\text{Bin}(n,p)$. El $r$-ésimo menor es $\le\xi_p$ si y solo si al menos $r$ datos lo son: $\{X_{(r)}\le\xi_p\}=\{B\ge r\}$. Del mismo modo, $\{X_{(s)}>\xi_p\}=\{B\le s-1\}$. Entonces $\{X_{(r)}\le\xi_p<X_{(s)}\}=\{r\le B\le s-1\}$, cuya probabilidad es la suma de [(10.4)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-cobertura). $\blacksquare$
+**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#inf10-ic-cuantil).** Sea $B=\#\{i:X_i\le\xi_p\}$. Los sucesos $\{X_i\le\xi_p\}$ son independientes con probabilidad $F(\xi_p)=p$, así que $B\sim\text{Bin}(n,p)$. El $r$-ésimo menor es $\le\xi_p$ si y solo si al menos $r$ datos lo son: $\{X_{(r)}\le\xi_p\}=\{B\ge r\}$. Del mismo modo, $\{X_{(s)}>\xi_p\}=\{B\le s-1\}$. Entonces $\{X_{(r)}\le\xi_p<X_{(s)}\}=\{r\le B\le s-1\}$, cuya probabilidad es la suma de [(10.4)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-cobertura).
 
 ∎
 
@@ -4848,7 +4848,7 @@ $$
 P\big(\sqrt n(X_{(k_n)}-\xi_p)\le t\big)=P(B_n\ge k_n)=P\Big(\frac{B_n-np_n}{\sqrt{np_n(1-p_n)}}\ge c_n\Big),\qquad c_n=\frac{k_n-np_n}{\sqrt{np_n(1-p_n)}} .
 $$
 
-El numerador de $c_n$ es $n(k_n/n-p)-n(p_n-p)=o(\sqrt n)-\sqrt n\,f(\xi_p)t+o(\sqrt n)$ y el denominador es $\sqrt{np(1-p)}\,(1+o(1))$, así que $c_n\to-f(\xi_p)t/\sqrt{p(1-p)}=:c$. La desigualdad de Berry-Esseen da $\sup_x|P(Z_n\le x)-\Phi(x)|\le C\rho_n/\sqrt n$ para la binomial estandarizada $Z_n$, con $\rho_n$ acotado porque $p_n$ está lejos de 0 y de 1; la convergencia a $\Phi$ es uniforme y por eso se puede evaluar en el punto móvil $c_n$: $P(Z_n\ge c_n)\to1-\Phi(c)=\Phi\big(f(\xi_p)t/\sqrt{p(1-p)}\big)$. Esa es la función de distribución de una normal de media cero y varianza $p(1-p)/f(\xi_p)^2$ evaluada en $t$. $\blacksquare$
+El numerador de $c_n$ es $n(k_n/n-p)-n(p_n-p)=o(\sqrt n)-\sqrt n\,f(\xi_p)t+o(\sqrt n)$ y el denominador es $\sqrt{np(1-p)}\,(1+o(1))$, así que $c_n\to-f(\xi_p)t/\sqrt{p(1-p)}=:c$. La desigualdad de Berry-Esseen da $\sup_x|P(Z_n\le x)-\Phi(x)|\le C\rho_n/\sqrt n$ para la binomial estandarizada $Z_n$, con $\rho_n$ acotado porque $p_n$ está lejos de 0 y de 1; la convergencia a $\Phi$ es uniforme y por eso se puede evaluar en el punto móvil $c_n$: $P(Z_n\ge c_n)\to1-\Phi(c)=\Phi\big(f(\xi_p)t/\sqrt{p(1-p)}\big)$. Esa es la función de distribución de una normal de media cero y varianza $p(1-p)/f(\xi_p)^2$ evaluada en $t$.
 
 ∎
 
@@ -4916,7 +4916,7 @@ $$
 D_n=\sup_x\big|\hat G_n(F_0(x))-F_0(x)\big|=\sup_{0<u<1}|\hat G_n(u)-u| ,
 $$
 
-porque $F_0$ es continua, con límites 0 y 1, y por el teorema del valor intermedio toma todos los valores de $(0,1)$. $\blacksquare$
+porque $F_0$ es continua, con límites 0 y 1, y por el teorema del valor intermedio toma todos los valores de $(0,1)$.
 
 ∎
 
@@ -4946,7 +4946,7 @@ La KS supone $F_0$ totalmente especificada. Casi siempre se quiere probar una fa
 
 **Proposición 10.13** (la distribución con parámetros estimados no depende de los parámetros). Sea $X_i=\mu+\sigma Z_i$ con $Z_i$ IID $N(0,1)$, y $\tilde D_n=\sup_x\big|\hat F_n(x)-\Phi\big((x-\bar X)/S\big)\big|$. Entonces $\tilde D_n$ es la misma función de $(Z_1,\dots,Z_n)$ para todo $\mu$ y $\sigma>0$: su distribución depende de $n$ y de que la familia sea normal, pero no de $\mu$ ni de $\sigma$.
 
-**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#inf10-lilliefors).** Con $x=\mu+\sigma z$, $\hat F^X_n(\mu+\sigma z)=\hat F^Z_n(z)$, $\bar X=\mu+\sigma\bar Z$ y $S_X=\sigma S_Z$, de modo que $(x-\bar X)/S_X=(z-\bar Z)/S_Z$. Como $z\mapsto\mu+\sigma z$ recorre toda la recta, el supremo en $x$ es el supremo en $z$ de $|\hat F^Z_n(z)-\Phi((z-\bar Z)/S_Z)|$, que solo depende de los $Z_i$. $\blacksquare$
+**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#inf10-lilliefors).** Con $x=\mu+\sigma z$, $\hat F^X_n(\mu+\sigma z)=\hat F^Z_n(z)$, $\bar X=\mu+\sigma\bar Z$ y $S_X=\sigma S_Z$, de modo que $(x-\bar X)/S_X=(z-\bar Z)/S_Z$. Como $z\mapsto\mu+\sigma z$ recorre toda la recta, el supremo en $x$ es el supremo en $z$ de $|\hat F^Z_n(z)-\Phi((z-\bar Z)/S_Z)|$, que solo depende de los $Z_i$.
 
 ∎
 
@@ -5163,7 +5163,7 @@ Por ejemplo, para $(1173,\,22,\,1542)$ los rangos son $(2,1,3)$. Un contraejempl
 
 **Lema 11.2** (sin empates casi seguramente). Si $X_1,\dots,X_N$ son independientes con funciones de distribución continuas, $P(X_i=X_j)=0$ para $i\ne j$.
 
-**Demostración · [Lema 11.2](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-sin-empates).** Por la independencia y el teorema de Fubini, $P(X_i=X_j)=\int P(X_j=x)\,dF_i(x)$. Como $F_j$ es continua, $P(X_j=x)=F_j(x)-F_j(x^-)=0$ para todo $x$, y la integral vale $0$. $\blacksquare$
+**Demostración · [Lema 11.2](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-sin-empates).** Por la independencia y el teorema de Fubini, $P(X_i=X_j)=\int P(X_j=x)\,dF_i(x)$. Como $F_j$ es continua, $P(X_j=x)=F_j(x)-F_j(x^-)=0$ para todo $x$, y la integral vale $0$.
 
 ∎
 
@@ -5183,7 +5183,7 @@ $$
 P(R=r)=P(R\circ\pi=r)=P(R=r\circ\pi^{-1}).
 $$
 
-Cuando $\pi$ recorre todas las permutaciones, $r\circ\pi^{-1}$ también: todas las $N!$ permutaciones tienen la misma probabilidad. Por el [Lema 11.2](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-sin-empates), $R$ es una permutación con probabilidad 1, así que esas $N!$ probabilidades suman 1 y cada una vale $1/N!$. $\blacksquare$
+Cuando $\pi$ recorre todas las permutaciones, $r\circ\pi^{-1}$ también: todas las $N!$ permutaciones tienen la misma probabilidad. Por el [Lema 11.2](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-sin-empates), $R$ es una permutación con probabilidad 1, así que esas $N!$ probabilidades suman 1 y cada una vale $1/N!$.
 
 ∎
 
@@ -5205,7 +5205,7 @@ $$
 0=\operatorname{Var}\sum_i a(R_i)=N\sigma_a^2+N(N-1)\operatorname{Cov}\bigl(a(R_1),a(R_2)\bigr),
 $$
 
-porque por simetría todas las covarianzas son iguales. Despejando sale la fórmula. Con $a(k)=k$, $\bar a=\frac{N+1}2$ y $\sigma_a^2=\frac{(N+1)(2N+1)}6-\frac{(N+1)^2}4=\frac{N^2-1}{12}$. $\blacksquare$
+porque por simetría todas las covarianzas son iguales. Despejando sale la fórmula. Con $a(k)=k$, $\bar a=\frac{N+1}2$ y $\sigma_a^2=\frac{(N+1)(2N+1)}6-\frac{(N+1)^2}4=\frac{N^2-1}{12}$.
 
 ∎
 
@@ -5217,7 +5217,7 @@ La pregunta más simple sobre la vida de las baterías es si su mediana es un va
 
 **Proposición 11.6** (prueba de los signos). Sean $X_1,\dots,X_n$ i.i.d. con distribución continua de mediana $m$, y $S=\#\{i:X_i>m_0\}$. Si $H_0:m=m_0$ es cierta, $S\sim\text{Bin}(n,\tfrac12)$, cualquiera que sea la distribución.
 
-**Demostración · [Proposición 11.6](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-signos).** Los indicadores $\mathbf 1\{X_i>m_0\}$ son independientes, y cada uno vale 1 con probabilidad $1-F(m_0)=\tfrac12$, por ser $m_0$ la mediana de una $F$ continua. Su suma es binomial. $\blacksquare$
+**Demostración · [Proposición 11.6](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-signos).** Los indicadores $\mathbf 1\{X_i>m_0\}$ son independientes, y cada uno vale 1 con probabilidad $1-F(m_0)=\tfrac12$, por ser $m_0$ la mediana de una $F$ continua. Su suma es binomial.
 
 ∎
 
@@ -5229,7 +5229,7 @@ La prueba de los signos y el intervalo libre de distribución para la mediana de
 
 **Proposición 11.8** (los signos y el intervalo de cuantiles). La prueba bilateral de los signos que rechaza cuando $S\le k-1$ o $S\ge n-k+1$ no rechaza $m_0$ si y solo si $X_{(k)}\le m_0<X_{(n-k+1)}$. Su nivel es $2P(\text{Bin}(n,\tfrac12)\le k-1)$, y el conjunto de valores no rechazados es el intervalo $[X_{(k)},X_{(n-k+1)})$, con cobertura $1-2P(\text{Bin}(n,\tfrac12)\le k-1)$.
 
-**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-dualidad-signos).** $S\ge k$ si y solo si al menos $k$ observaciones superan a $m_0$, es decir, si la $k$-ésima más grande, $X_{(n-k+1)}$, supera a $m_0$. Del mismo modo, $S\le n-k$ si y solo si al menos $k$ observaciones son $\le m_0$, es decir, $X_{(k)}\le m_0$. No rechazar es $k\le S\le n-k$, que equivale a las dos condiciones. El nivel es la probabilidad binomial de las dos colas, iguales por simetría, y la cobertura sale de la dualidad del [cap. 7](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html). $\blacksquare$
+**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-dualidad-signos).** $S\ge k$ si y solo si al menos $k$ observaciones superan a $m_0$, es decir, si la $k$-ésima más grande, $X_{(n-k+1)}$, supera a $m_0$. Del mismo modo, $S\le n-k$ si y solo si al menos $k$ observaciones son $\le m_0$, es decir, $X_{(k)}\le m_0$. No rechazar es $k\le S\le n-k$, que equivale a las dos condiciones. El nivel es la probabilidad binomial de las dos colas, iguales por simetría, y la cobertura sale de la dualidad del [cap. 7](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html).
 
 ∎
 
@@ -5251,7 +5251,7 @@ donde $c_n(w)$ es el número de subconjuntos de $\{1,\dots,n\}$ que suman $w$, e
 
 La idea: por la simetría, el signo de cada diferencia es una moneda equilibrada independiente de su tamaño; el rango $k$ entra en la suma si su moneda sale cara.
 
-**Demostración · [Teorema 11.10](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-wilcoxon-signo-dist).** Sea $\varepsilon_i=\mathbf 1\{D_i>0\}$. Por la simetría y la continuidad, para $t>0$, $P(D_i>0,\,|D_i|\le t)=P(0<D_i\le t)=\tfrac12P(|D_i|\le t)$, así que $\varepsilon_i$ es Bernoulli$(\tfrac12)$ e independiente de $|D_i|$. Como los pares $(\varepsilon_i,|D_i|)$ son independientes entre sí, el vector $(\varepsilon_1,\dots,\varepsilon_n)$ es independiente de $(|D_1|,\dots,|D_n|)$. Sea $i_k$ el índice de la diferencia con rango $k$, una función de los $|D_i|$, y $B_k=\varepsilon_{i_k}$. Condicionando a los $|D_i|$, $(B_1,\dots,B_n)$ es una reordenación fija de $n$ variables Bernoulli$(\tfrac12)$ i.i.d., luego es i.i.d. Bernoulli$(\tfrac12)$, y esa distribución no depende de la condición. Como $W^+=\sum_k k\,B_k$, salen la media $\sum_k k/2$ y la varianza $\sum_k k^2/4$, con $\sum k=\frac{n(n+1)}2$ y $\sum k^2=\frac{n(n+1)(2n+1)}6$. Cada patrón $(B_1,\dots,B_n)$ tiene probabilidad $2^{-n}$, y $W^+=w$ cuando el conjunto $\{k:B_k=1\}$ suma $w$. $\blacksquare$
+**Demostración · [Teorema 11.10](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-wilcoxon-signo-dist).** Sea $\varepsilon_i=\mathbf 1\{D_i>0\}$. Por la simetría y la continuidad, para $t>0$, $P(D_i>0,\,|D_i|\le t)=P(0<D_i\le t)=\tfrac12P(|D_i|\le t)$, así que $\varepsilon_i$ es Bernoulli$(\tfrac12)$ e independiente de $|D_i|$. Como los pares $(\varepsilon_i,|D_i|)$ son independientes entre sí, el vector $(\varepsilon_1,\dots,\varepsilon_n)$ es independiente de $(|D_1|,\dots,|D_n|)$. Sea $i_k$ el índice de la diferencia con rango $k$, una función de los $|D_i|$, y $B_k=\varepsilon_{i_k}$. Condicionando a los $|D_i|$, $(B_1,\dots,B_n)$ es una reordenación fija de $n$ variables Bernoulli$(\tfrac12)$ i.i.d., luego es i.i.d. Bernoulli$(\tfrac12)$, y esa distribución no depende de la condición. Como $W^+=\sum_k k\,B_k$, salen la media $\sum_k k/2$ y la varianza $\sum_k k^2/4$, con $\sum k=\frac{n(n+1)}2$ y $\sum k^2=\frac{n(n+1)(2n+1)}6$. Cada patrón $(B_1,\dots,B_n)$ tiene probabilidad $2^{-n}$, y $W^+=w$ cuando el conjunto $\{k:B_k=1\}$ suma $w$.
 
 ∎
 
@@ -5277,7 +5277,7 @@ Sean $X_1,\dots,X_m$ i.i.d. con distribución $F$ e $Y_1,\dots,Y_n$ i.i.d. con $
 
 **Proposición 11.13** (W y U son la misma prueba). Sin empates, $W=U+\frac{m(m+1)}2$.
 
-**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-w-u).** La $i$-ésima $X$ más chica, $X_{(i)}$, tiene en la muestra conjunta el rango $i+\#\{j:Y_j<X_{(i)}\}$: la superan en orden $i-1$ equis y las $Y$ más chicas que ella. Sumando sobre $i$, $W=\sum_{i=1}^mi+\sum_i\#\{j:Y_j<X_{(i)}\}=\frac{m(m+1)}2+U$. $\blacksquare$
+**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-w-u).** La $i$-ésima $X$ más chica, $X_{(i)}$, tiene en la muestra conjunta el rango $i+\#\{j:Y_j<X_{(i)}\}$: la superan en orden $i-1$ equis y las $Y$ más chicas que ella. Sumando sobre $i$, $W=\sum_{i=1}^mi+\sum_i\#\{j:Y_j<X_{(i)}\}=\frac{m(m+1)}2+U$.
 
 ∎
 
@@ -5295,7 +5295,7 @@ $$
 E\,W=m\,\frac{N+1}2,\qquad\operatorname{Var}W=m\,\frac{N^2-1}{12}-m(m-1)\frac{N+1}{12}=\frac{m(N+1)}{12}\bigl(N-1-(m-1)\bigr)=\frac{mn(N+1)}{12}.
 $$
 
-Como $U=W-\frac{m(m+1)}2$ difiere en una constante, $\operatorname{Var}U=\operatorname{Var}W$ y $E\,U=\frac{m(N+1)}2-\frac{m(m+1)}2=\frac{mn}2$. $\blacksquare$
+Como $U=W-\frac{m(m+1)}2$ difiere en una constante, $\operatorname{Var}U=\operatorname{Var}W$ y $E\,U=\frac{m(N+1)}2-\frac{m(m+1)}2=\frac{mn}2$.
 
 ∎
 
@@ -5410,7 +5410,7 @@ $$
 \operatorname{Var}T=\sigma_a^2\sum_ic_i^2-\frac{\sigma_a^2}{N-1}\sum_{i\ne j}c_ic_j=\sigma_a^2\Bigl(\sum_ic_i^2-\frac{(\sum_ic_i)^2-\sum_ic_i^2}{N-1}\Bigr)=\frac{N\sigma_a^2}{N-1}\Bigl(\sum_ic_i^2-N\bar c^2\Bigr).
 $$
 
-Como $\sum_ic_i^2-N\bar c^2=\sum_i(c_i-\bar c)^2$ y $N\sigma_a^2=\sum_k(a(k)-\bar a)^2$, queda [(11.4)](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#eq:inf11-lineal). $\blacksquare$
+Como $\sum_ic_i^2-N\bar c^2=\sum_i(c_i-\bar c)^2$ y $N\sigma_a^2=\sum_k(a(k)-\bar a)^2$, queda [(11.4)](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#eq:inf11-lineal).
 
 ∎
 
@@ -5447,7 +5447,7 @@ Es el análisis de varianza (ANOVA, *analysis of variance*) del [cap. 8](https:/
 **Demostración · [Proposición 11.21](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-kw-media).** $n_j\bar R_j$ es la suma de rangos del grupo $j$, un estadístico de Wilcoxon con $m=n_j$. Por el [Teorema 11.14](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-wmw-momentos), $E\bar R_j=\frac{N+1}2$ y $\operatorname{Var}\bar R_j=\frac{n_j(N-n_j)(N+1)}{12\,n_j^2}=\frac{(N-n_j)(N+1)}{12\,n_j}$. Luego
 
 $$
-E\,H=\frac{12}{N(N+1)}\sum_jn_j\frac{(N-n_j)(N+1)}{12\,n_j}=\frac1N\sum_j(N-n_j)=\frac{kN-N}N=k-1.\ \blacksquare
+E\,H=\frac{12}{N(N+1)}\sum_jn_j\frac{(N-n_j)(N+1)}{12\,n_j}=\frac1N\sum_j(N-n_j)=\frac{kN-N}N=k-1.
 $$
 
 ∎
@@ -5466,13 +5466,13 @@ Con pares $(X_i,Y_i)$, $i=1,\dots,n$, la pregunta es si las dos variables están
 
 **Proposición 11.24** (la fórmula con las diferencias de rangos). Sin empates, con $d_i=R_i-S_i$, $\displaystyle r_s=1-\frac{6\sum_id_i^2}{n(n^2-1)}$.
 
-**Demostración · [Proposición 11.24](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-spearman-d).** Los dos vectores de rangos son permutaciones de $\{1,\dots,n\}$, así que tienen la misma media $\frac{n+1}2$ y la misma suma de cuadrados centrada $Q=\sum_k(k-\frac{n+1}2)^2=\frac{n(n^2-1)}{12}$. Con $\tilde R_i=R_i-\frac{n+1}2$ y $\tilde S_i$ igual, $\sum d_i^2=\sum(\tilde R_i-\tilde S_i)^2=2Q-2\sum\tilde R_i\tilde S_i$, y entonces $r_s=\frac{\sum\tilde R_i\tilde S_i}{Q}=1-\frac{\sum d_i^2}{2Q}=1-\frac{6\sum d_i^2}{n(n^2-1)}$. $\blacksquare$
+**Demostración · [Proposición 11.24](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-spearman-d).** Los dos vectores de rangos son permutaciones de $\{1,\dots,n\}$, así que tienen la misma media $\frac{n+1}2$ y la misma suma de cuadrados centrada $Q=\sum_k(k-\frac{n+1}2)^2=\frac{n(n^2-1)}{12}$. Con $\tilde R_i=R_i-\frac{n+1}2$ y $\tilde S_i$ igual, $\sum d_i^2=\sum(\tilde R_i-\tilde S_i)^2=2Q-2\sum\tilde R_i\tilde S_i$, y entonces $r_s=\frac{\sum\tilde R_i\tilde S_i}{Q}=1-\frac{\sum d_i^2}{2Q}=1-\frac{6\sum d_i^2}{n(n^2-1)}$.
 
 ∎
 
 **Proposición 11.25** (Spearman bajo independencia). Si las $X$ son independientes de las $Y$ y las dos son continuas, $E\,r_s=0$ y $\operatorname{Var}r_s=\frac1{n-1}$.
 
-**Demostración · [Proposición 11.25](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-spearman-nula).** Reordena los pares por las $X$, de modo que $R_i=i$. Por la independencia, los rangos $S_i$ de las $Y$ en ese orden siguen siendo uniformes sobre las permutaciones. Entonces $Q\,r_s=\sum_i\tilde i\,\tilde S_i$ es un estadístico lineal de rangos con $c_i=i-\frac{n+1}2$ y $a(k)=k-\frac{n+1}2$, con $\bar c=\bar a=0$. Por el [Teorema 11.18](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-lineal-momentos), su media es 0 y su varianza $\frac1{n-1}Q\cdot Q$, así que $\operatorname{Var}r_s=\frac{Q^2}{(n-1)Q^2}=\frac1{n-1}$. $\blacksquare$
+**Demostración · [Proposición 11.25](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-spearman-nula).** Reordena los pares por las $X$, de modo que $R_i=i$. Por la independencia, los rangos $S_i$ de las $Y$ en ese orden siguen siendo uniformes sobre las permutaciones. Entonces $Q\,r_s=\sum_i\tilde i\,\tilde S_i$ es un estadístico lineal de rangos con $c_i=i-\frac{n+1}2$ y $a(k)=k-\frac{n+1}2$, con $\bar c=\bar a=0$. Por el [Teorema 11.18](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-lineal-momentos), su media es 0 y su varianza $\frac1{n-1}Q\cdot Q$, así que $\operatorname{Var}r_s=\frac{Q^2}{(n-1)Q^2}=\frac1{n-1}$.
 
 ∎
 
@@ -5508,7 +5508,7 @@ La idea: un orden con $r_1$ rachas de A y $r_2$ de B queda determinado por el s�
 
 **Demostración · [Teorema 11.28](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-rachas).** Repartir $n$ objetos iguales en $r$ bloques ordenados no vacíos es elegir $r-1$ de los $n-1$ huecos entre ellos: hay $\binom{n-1}{r-1}$ maneras. Las rachas alternan, así que $|r_1-r_2|\le1$. Si $R=2k$, hay $k$ rachas de cada símbolo, y la sucesión puede empezar con A o con B: $2\binom{n_1-1}{k-1}\binom{n_2-1}{k-1}$ órdenes. Si $R=2k+1$, o hay $k+1$ rachas de A y $k$ de B (empieza y termina en A) o al revés, lo que da el numerador de la segunda fórmula. Cada orden corresponde a una sola de esas elecciones, y todos tienen probabilidad $1/\binom N{n_1}$.
 
-Para la media, $R=1+\sum_{i=1}^{N-1}I_i$, donde $I_i=1$ si los lugares $i$ e $i+1$ tienen símbolos distintos. Por la simetría, $P(I_i=1)=2\frac{n_1}N\frac{n_2}{N-1}$, y sumando los $N-1$ términos, $E\,R=1+\frac{2n_1n_2}N$. La varianza sale con los mismos indicadores ([Ejercicio 11.7](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-ejr-rachas-var)). $\blacksquare$
+Para la media, $R=1+\sum_{i=1}^{N-1}I_i$, donde $I_i=1$ si los lugares $i$ e $i+1$ tienen símbolos distintos. Por la simetría, $P(I_i=1)=2\frac{n_1}N\frac{n_2}{N-1}$, y sumando los $N-1$ términos, $E\,R=1+\frac{2n_1n_2}N$. La varianza sale con los mismos indicadores ([Ejercicio 11.7](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-ejr-rachas-var)).
 
 ∎
 
@@ -5686,7 +5686,7 @@ $$
 P\bigl(p(Z)\le\alpha\bigr)=\frac1M\sum_{g\in G}P\bigl(p(gZ)\le\alpha\bigr)=E\Bigl[\frac1M\#\{g:p(gZ)\le\alpha\}\Bigr]\le\alpha,
 $$
 
-por el paso 2 aplicado a $z=Z$. $\blacksquare$
+por el paso 2 aplicado a $z=Z$.
 
 ∎
 
@@ -5704,7 +5704,7 @@ $$
 
 Bajo la hipótesis del [Teorema 12.2](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-validez), $P_{H_0}(\hat p\le\alpha)\le\alpha$.
 
-**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-montecarlo).** Sea $\pi_0$ uniforme en $G$, independiente de todo, y $Z'$ con la distribución de $Z$, independiente de los $\pi$. Por la invariancia, $Z$ tiene la misma distribución que $\pi_0Z'$, luego el vector $\bigl(T(Z),T(\pi_1Z),\dots,T(\pi_BZ)\bigr)$ tiene la de $\bigl(T(\pi_0Z'),T(\pi_1\pi_0Z'),\dots,T(\pi_B\pi_0Z')\bigr)$. Los elementos $\pi_0,\pi_1\pi_0,\dots,\pi_B\pi_0$ son i.i.d. uniformes en $G$: dado $\pi_0$, cada $\pi_b\pi_0$ es uniforme y son independientes entre sí. Así los $B+1$ valores son intercambiables, y el puesto de $T(Z)$ entre ellos, contado desde arriba con los empates a favor de $H_0$, cumple $P(\text{puesto}\le k)\le k/(B+1)$. Como $\hat p\le\alpha$ equivale a que $T(Z)$ quede entre los $\lfloor\alpha(B+1)\rfloor$ primeros, $P(\hat p\le\alpha)\le\alpha$. $\blacksquare$
+**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-montecarlo).** Sea $\pi_0$ uniforme en $G$, independiente de todo, y $Z'$ con la distribución de $Z$, independiente de los $\pi$. Por la invariancia, $Z$ tiene la misma distribución que $\pi_0Z'$, luego el vector $\bigl(T(Z),T(\pi_1Z),\dots,T(\pi_BZ)\bigr)$ tiene la de $\bigl(T(\pi_0Z'),T(\pi_1\pi_0Z'),\dots,T(\pi_B\pi_0Z')\bigr)$. Los elementos $\pi_0,\pi_1\pi_0,\dots,\pi_B\pi_0$ son i.i.d. uniformes en $G$: dado $\pi_0$, cada $\pi_b\pi_0$ es uniforme y son independientes entre sí. Así los $B+1$ valores son intercambiables, y el puesto de $T(Z)$ entre ellos, contado desde arriba con los empates a favor de $H_0$, cumple $P(\text{puesto}\le k)\le k/(B+1)$. Como $\hat p\le\alpha$ equivale a que $T(Z)$ quede entre los $\lfloor\alpha(B+1)\rfloor$ primeros, $P(\hat p\le\alpha)\le\alpha$.
 
 ∎
 
@@ -5740,7 +5740,7 @@ Hay $n^n$ sucesiones de extracciones, y $\binom{2n-1}{n}$ muestras distintas si 
 
 **Proposición 12.6** (cuántos datos entran en una muestra bootstrap). Los conteos $(N_1,\dots,N_n)$ de veces que aparece cada dato en una muestra bootstrap son multinomiales $(n;\frac1n,\dots,\frac1n)$. La probabilidad de que un dato fijo no aparezca es $(1-\frac1n)^n\to e^{-1}\approx0{,}368$.
 
-**Demostración · [Proposición 12.6](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-presencia).** Cada una de las $n$ extracciones independientes cae en el dato $i$ con probabilidad $\frac1n$: es la multinomial. $N_i=0$ si las $n$ extracciones lo evitan, con probabilidad $(1-\frac1n)^n$, y $n\log(1-\frac1n)=-1+O(\frac1n)\to-1$. $\blacksquare$
+**Demostración · [Proposición 12.6](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-presencia).** Cada una de las $n$ extracciones independientes cae en el dato $i$ con probabilidad $\frac1n$: es la multinomial. $N_i=0$ si las $n$ extracciones lo evitan, con probabilidad $(1-\frac1n)^n$, y $n\log(1-\frac1n)=-1+O(\frac1n)\to-1$.
 
 ∎
 
@@ -5778,7 +5778,7 @@ Para la media se puede calcular la versión ideal, sin simular.
 
 **Proposición 12.9** (el bootstrap ideal de la media). $E^*\bar X^*=\bar x$ y $\operatorname{Var}^*\bar X^*=\hat\sigma^2/n$, con $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$. El error estándar bootstrap ideal de la media es $\hat\sigma/\sqrt n=\sqrt{(n-1)/n}\;S/\sqrt n$.
 
-**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-media-ideal).** Cada $X_i^*$ toma los valores $x_1,\dots,x_n$ con probabilidad $\frac1n$, así que $E^*X_i^*=\bar x$ y $\operatorname{Var}^*X_i^*=\frac1n\sum(x_j-\bar x)^2=\hat\sigma^2$. Como las $X_i^*$ son independientes bajo $P^*$, $\operatorname{Var}^*\bar X^*=\hat\sigma^2/n$, como en el [cap. 2](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html) con $\hat F_n$ en lugar de $F$. $\blacksquare$
+**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-media-ideal).** Cada $X_i^*$ toma los valores $x_1,\dots,x_n$ con probabilidad $\frac1n$, así que $E^*X_i^*=\bar x$ y $\operatorname{Var}^*X_i^*=\frac1n\sum(x_j-\bar x)^2=\hat\sigma^2$. Como las $X_i^*$ son independientes bajo $P^*$, $\operatorname{Var}^*\bar X^*=\hat\sigma^2/n$, como en el [cap. 2](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html) con $\hat F_n$ en lugar de $F$.
 
 ∎
 
@@ -5802,7 +5802,7 @@ El básico es el método del pivote del [cap. 6](https://aaramirez.github.io/mat
 
 **Proposición 12.11** (el intervalo percentil respeta las transformaciones). Supón que existe $g$ creciente tal que, con $\phi=g(\theta)$ y $\hat\phi=g(\hat\theta)$, la diferencia $\hat\phi-\phi$ tiene una distribución $H$ simétrica alrededor de 0 que no depende de $\theta$, y que $\hat\phi^*-\hat\phi$ también tiene distribución $H$ bajo $P^*$. Entonces el intervalo percentil ideal es exacto, y se obtiene sin conocer $g$.
 
-**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-percentil).** Sea $h_u$ el cuantil $u$ de $H$; por la simetría, $h_{\alpha/2}=-h_{1-\alpha/2}$. El intervalo exacto para $\phi$ es $(\hat\phi-h_{1-\alpha/2},\ \hat\phi-h_{\alpha/2})=(\hat\phi+h_{\alpha/2},\ \hat\phi+h_{1-\alpha/2})$. Bajo $P^*$, $\hat\phi^*=\hat\phi+(\hat\phi^*-\hat\phi)$ tiene cuantiles $\hat\phi+h_u$, y como $g$ es creciente, los cuantiles de $\hat\theta^*=g^{-1}(\hat\phi^*)$ son $g^{-1}(\hat\phi+h_u)$. Luego el intervalo percentil es $\bigl(g^{-1}(\hat\phi+h_{\alpha/2}),\ g^{-1}(\hat\phi+h_{1-\alpha/2})\bigr)$, la imagen por $g^{-1}$ del intervalo exacto para $\phi$, que cubre a $\theta$ con probabilidad $1-\alpha$. $\blacksquare$
+**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-percentil).** Sea $h_u$ el cuantil $u$ de $H$; por la simetría, $h_{\alpha/2}=-h_{1-\alpha/2}$. El intervalo exacto para $\phi$ es $(\hat\phi-h_{1-\alpha/2},\ \hat\phi-h_{\alpha/2})=(\hat\phi+h_{\alpha/2},\ \hat\phi+h_{1-\alpha/2})$. Bajo $P^*$, $\hat\phi^*=\hat\phi+(\hat\phi^*-\hat\phi)$ tiene cuantiles $\hat\phi+h_u$, y como $g$ es creciente, los cuantiles de $\hat\theta^*=g^{-1}(\hat\phi^*)$ son $g^{-1}(\hat\phi+h_u)$. Luego el intervalo percentil es $\bigl(g^{-1}(\hat\phi+h_{\alpha/2}),\ g^{-1}(\hat\phi+h_{1-\alpha/2})\bigr)$, la imagen por $g^{-1}$ del intervalo exacto para $\phi$, que cubre a $\theta$ con probabilidad $1-\alpha$.
 
 ∎
 
@@ -5961,7 +5961,7 @@ $$
 
 de modo que la distribución bootstrap de $n(X_{(n)}-X^*_{(n)})/X_{(n)}$ tiene un átomo de masa cercana a $0{,}632$ en 0 y no converge a la verdadera.
 
-**Demostración · [Proposición 12.14](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-maximo).** Para $t\in(0,n)$, $P\bigl(n(\theta-X_{(n)})/\theta>t\bigr)=P\bigl(X_{(n)}<\theta(1-t/n)\bigr)=(1-t/n)^n\to e^{-t}$. En el mundo bootstrap, $X^*_{(n)}=X_{(n)}$ salvo que las $n$ extracciones eviten el dato máximo, lo que pasa con probabilidad $(1-\frac1n)^n$ por la [Proposición 12.6](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-presencia). Una distribución límite con un átomo de masa $1-e^{-1}$ en 0 no puede ser la $\text{Exp}(1)$, que es continua. $\blacksquare$
+**Demostración · [Proposición 12.14](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-maximo).** Para $t\in(0,n)$, $P\bigl(n(\theta-X_{(n)})/\theta>t\bigr)=P\bigl(X_{(n)}<\theta(1-t/n)\bigr)=(1-t/n)^n\to e^{-t}$. En el mundo bootstrap, $X^*_{(n)}=X_{(n)}$ salvo que las $n$ extracciones eviten el dato máximo, lo que pasa con probabilidad $(1-\frac1n)^n$ por la [Proposición 12.6](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-presencia). Una distribución límite con un átomo de masa $1-e^{-1}$ en 0 no puede ser la $\text{Exp}(1)$, que es continua.
 
 ∎
 

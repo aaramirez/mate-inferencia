@@ -99,7 +99,7 @@ $$
 E(\bar X)=\mu,\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}.\tag{2.3}
 $$
 
-**Demostración · [Teorema 2.8](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-media).** Por la linealidad de la esperanza, $E(\bar X)=\frac1n\sum_{i=1}^nE(X_i)=\frac1n\,n\mu=\mu$. Para la varianza, $\operatorname{Var}\bigl(\sum X_i\bigr)=\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$, y cada covarianza vale $0$ porque las variables son independientes con varianza finita. Queda $n\sigma^2$, y como $\operatorname{Var}(aY)=a^2\operatorname{Var}(Y)$, $\operatorname{Var}(\bar X)=n\sigma^2/n^2=\sigma^2/n$. $\blacksquare$
+**Demostración · [Teorema 2.8](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-media).** Por la linealidad de la esperanza, $E(\bar X)=\frac1n\sum_{i=1}^nE(X_i)=\frac1n\,n\mu=\mu$. Para la varianza, $\operatorname{Var}\bigl(\sum X_i\bigr)=\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$, y cada covarianza vale $0$ porque las variables son independientes con varianza finita. Queda $n\sigma^2$, y como $\operatorname{Var}(aY)=a^2\operatorname{Var}(Y)$, $\operatorname{Var}(\bar X)=n\sigma^2/n^2=\sigma^2/n$.
 
 ∎
 
@@ -115,7 +115,7 @@ $$
 
 En particular, $c=\bar x$ minimiza $\sum(x_i-c)^2$.
 
-**Demostración · [Lema 2.9](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-descomp).** Escribe $x_i-c=(x_i-\bar x)+(\bar x-c)$ y eleva al cuadrado: $\sum(x_i-c)^2=\sum(x_i-\bar x)^2+2(\bar x-c)\sum(x_i-\bar x)+n(\bar x-c)^2$. El término del medio vale $0$ porque $\sum(x_i-\bar x)=n\bar x-n\bar x=0$. El último término es $\ge0$ y vale $0$ solo si $c=\bar x$. $\blacksquare$
+**Demostración · [Lema 2.9](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-descomp).** Escribe $x_i-c=(x_i-\bar x)+(\bar x-c)$ y eleva al cuadrado: $\sum(x_i-c)^2=\sum(x_i-\bar x)^2+2(\bar x-c)\sum(x_i-\bar x)+n(\bar x-c)^2$. El término del medio vale $0$ porque $\sum(x_i-\bar x)=n\bar x-n\bar x=0$. El último término es $\ge0$ y vale $0$ solo si $c=\bar x$.
 
 ∎
 
@@ -129,7 +129,7 @@ $$
 \sum_{i=1}^nE(X_i-\mu)^2=E\sum_{i=1}^n(X_i-\bar X)^2+n\,E(\bar X-\mu)^2.
 $$
 
-El lado izquierdo es $n\sigma^2$. Por el [Teorema 2.8](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-media), $E(\bar X-\mu)^2=\operatorname{Var}(\bar X)=\sigma^2/n$, así que el último término vale $\sigma^2$. Despejando, $E\sum(X_i-\bar X)^2=(n-1)\sigma^2$. Al dividir por $n-1$ sale $E(S^2)=\sigma^2$; al dividir por $n$, $E(\hat\sigma^2)=\frac{n-1}n\sigma^2$. $\blacksquare$
+El lado izquierdo es $n\sigma^2$. Por el [Teorema 2.8](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-media), $E(\bar X-\mu)^2=\operatorname{Var}(\bar X)=\sigma^2/n$, así que el último término vale $\sigma^2$. Despejando, $E\sum(X_i-\bar X)^2=(n-1)\sigma^2$. Al dividir por $n-1$ sale $E(S^2)=\sigma^2$; al dividir por $n$, $E(\hat\sigma^2)=\frac{n-1}n\sigma^2$.
 
 ∎
 
@@ -195,7 +195,7 @@ $$
 \sum_{i=2}^nY_i^2=\sum_{i=1}^n(Z_i-\bar Z)^2=\frac{(n-1)S^2}{\sigma^2}.\tag{2.5}
 $$
 
-**Paso 5: concluir.** (1) $\bar X=\mu+\sigma Y_1/\sqrt n$ con $Y_1\sim N(0,1)$, así que $\bar X\sim N(\mu,\sigma^2/n)$. (2) $\bar X$ es función de $Y_1$ y $S^2$ es función de $(Y_2,\dots,Y_n)$ por [(2.5)](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#eq:inf02-resto); como $Y_1$ es independiente de $(Y_2,\dots,Y_n)$, las funciones medibles de cada uno también lo son. (3) Por [(2.5)](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#eq:inf02-resto), $(n-1)S^2/\sigma^2$ es la suma de los cuadrados de $n-1$ normales estándar independientes, que por definición tiene distribución $\chi^2_{n-1}$ ([Probabilidad cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). $\blacksquare$
+**Paso 5: concluir.** (1) $\bar X=\mu+\sigma Y_1/\sqrt n$ con $Y_1\sim N(0,1)$, así que $\bar X\sim N(\mu,\sigma^2/n)$. (2) $\bar X$ es función de $Y_1$ y $S^2$ es función de $(Y_2,\dots,Y_n)$ por [(2.5)](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#eq:inf02-resto); como $Y_1$ es independiente de $(Y_2,\dots,Y_n)$, las funciones medibles de cada uno también lo son. (3) Por [(2.5)](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#eq:inf02-resto), $(n-1)S^2/\sigma^2$ es la suma de los cuadrados de $n-1$ normales estándar independientes, que por definición tiene distribución $\chi^2_{n-1}$ ([Probabilidad cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)).
 
 ∎
 
@@ -205,7 +205,7 @@ La misma demostración, escrita con proyecciones en lugar de una base concreta, 
 
 **Corolario 2.14** (varianza de S² en la normal). En una muestra de $N(\mu,\sigma^2)$, $E(S^2)=\sigma^2$ y $\operatorname{Var}(S^2)=\dfrac{2\sigma^4}{n-1}$.
 
-**Demostración · [Corolario 2.14](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-var-s2).** Si $V\sim\chi^2_k$, $E(V)=k$ y $\operatorname{Var}(V)=2k$ (cada $Z_i^2$ tiene media $1$ y varianza $E Z^4-1=3-1=2$). Con $V=(n-1)S^2/\sigma^2$ y $k=n-1$: $E(S^2)=\frac{\sigma^2}{n-1}(n-1)=\sigma^2$ y $\operatorname{Var}(S^2)=\frac{\sigma^4}{(n-1)^2}\,2(n-1)=\frac{2\sigma^4}{n-1}$. $\blacksquare$
+**Demostración · [Corolario 2.14](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-var-s2).** Si $V\sim\chi^2_k$, $E(V)=k$ y $\operatorname{Var}(V)=2k$ (cada $Z_i^2$ tiene media $1$ y varianza $E Z^4-1=3-1=2$). Con $V=(n-1)S^2/\sigma^2$ y $k=n-1$: $E(S^2)=\frac{\sigma^2}{n-1}(n-1)=\sigma^2$ y $\operatorname{Var}(S^2)=\frac{\sigma^4}{(n-1)^2}\,2(n-1)=\frac{2\sigma^4}{n-1}$.
 
 ∎
 
@@ -237,7 +237,7 @@ $$
 T=\frac{\sqrt n(\bar X-\mu)/\sigma}{\sqrt{\dfrac{(n-1)S^2/\sigma^2}{n-1}}}=\frac{Y_1}{\sqrt{V/(n-1)}},
 $$
 
-con $Y_1\sim N(0,1)$ y $V\sim\chi^2_{n-1}$ independientes, por el [Teorema 2.13](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-fisher). Ese cociente es, por definición, una $t$ con $n-1$ grados de libertad ([Probabilidad cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). Fíjate en que $\sigma$ se canceló: la distribución de $T$ no depende de ningún parámetro desconocido. $\blacksquare$
+con $Y_1\sim N(0,1)$ y $V\sim\chi^2_{n-1}$ independientes, por el [Teorema 2.13](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html#inf02-fisher). Ese cociente es, por definición, una $t$ con $n-1$ grados de libertad ([Probabilidad cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). Fíjate en que $\sigma$ se canceló: la distribución de $T$ no depende de ningún parámetro desconocido.
 
 ∎
 

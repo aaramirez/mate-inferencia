@@ -98,7 +98,7 @@ En la autonomía con $\sigma$ conocida, $z=(11{,}645-12)/0{,}2012=-1{,}764$ y el
 
 **Lema 7.9** (transformación integral de probabilidad). Si $T$ tiene función de distribución $F$ continua, entonces $F(T)\sim U(0,1)$.
 
-**Demostración · [Lema 7.9](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-integral-prob).** Sea $u\in(0,1)$ y $q=\sup\{t:F(t)\le u\}$, que es finito porque $F\to1>u$ en $+\infty$ y $F\to0<u$ en $-\infty$. Por continuidad, $F(q)\le u$; si fuera $F(q)<u$, también $F(q+\varepsilon)<u$ para algún $\varepsilon>0$, contra la definición de $q$. Luego $F(q)=u$. Como $F$ es no decreciente, $T\le q$ implica $F(T)\le u$, y $T>q$ implica $F(T)>u$ por la definición de $q$. Así $\{F(T)\le u\}=\{T\le q\}$ y $P(F(T)\le u)=F(q)=u$. $\blacksquare$
+**Demostración · [Lema 7.9](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-integral-prob).** Sea $u\in(0,1)$ y $q=\sup\{t:F(t)\le u\}$, que es finito porque $F\to1>u$ en $+\infty$ y $F\to0<u$ en $-\infty$. Por continuidad, $F(q)\le u$; si fuera $F(q)<u$, también $F(q+\varepsilon)<u$ para algún $\varepsilon>0$, contra la definición de $q$. Luego $F(q)=u$. Como $F$ es no decreciente, $T\le q$ implica $F(T)\le u$, y $T>q$ implica $F(T)>u$ por la definición de $q$. Así $\{F(T)\le u\}=\{T\le q\}$ y $P(F(T)\le u)=F(q)=u$.
 
 ∎
 
@@ -108,7 +108,7 @@ La idea: el valor p es la cola $1-F(T)$, y por el lema $F(T)$ es uniforme.
 
 **Demostración · [Teorema 7.10](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-p-uniforme).** Sea $F$ la distribución de $T$ bajo $H_0$. Como $F$ es continua, $P(T\ge t)=1-F(t)$, así que $p(X)=1-F(T)$. Si $V=F(T)$, el lema dice que $V\sim U(0,1)$, y $1-V$ también es uniforme: $P(1-V\le u)=P(V\ge1-u)=u$. Entonces $P_{H_0}(p(X)\le\alpha)=\alpha$.
 
-En el caso compuesto, fija $\theta\in\Theta_0$ y sea $S(t)=P_\theta(T\ge t)$, no creciente, sin suponer continuidad. El conjunto $A=\{t:S(t)\le u\}$ es una semirrecta, $[t^*,\infty)$ o $(t^*,\infty)$, porque $S$ no crece. En el primer caso $P_\theta(T\in A)=S(t^*)\le u$; en el segundo, $P_\theta(T\in A)=P_\theta(T>t^*)=\lim_{t\downarrow t^*}S(t)\le u$, porque esos $t$ están en $A$. Así $P_\theta\bigl(S(T)\le u\bigr)\le u$ (cuando $T$ es discreta la desigualdad puede ser estricta). Como $p(x)=\sup_{\theta'\in\Theta_0}P_{\theta'}(T\ge T(x))\ge S(T(x))$, el suceso $\{p(X)\le u\}$ está contenido en $\{S(T)\le u\}$ y $P_\theta(p(X)\le u)\le u$. $\blacksquare$
+En el caso compuesto, fija $\theta\in\Theta_0$ y sea $S(t)=P_\theta(T\ge t)$, no creciente, sin suponer continuidad. El conjunto $A=\{t:S(t)\le u\}$ es una semirrecta, $[t^*,\infty)$ o $(t^*,\infty)$, porque $S$ no crece. En el primer caso $P_\theta(T\in A)=S(t^*)\le u$; en el segundo, $P_\theta(T\in A)=P_\theta(T>t^*)=\lim_{t\downarrow t^*}S(t)\le u$, porque esos $t$ están en $A$. Así $P_\theta\bigl(S(T)\le u\bigr)\le u$ (cuando $T$ es discreta la desigualdad puede ser estricta). Como $p(x)=\sup_{\theta'\in\Theta_0}P_{\theta'}(T\ge T(x))\ge S(T(x))$, el suceso $\{p(X)\le u\}$ está contenido en $\{S(T)\le u\}$ y $P_\theta(p(X)\le u)\le u$.
 
 ∎
 
@@ -237,7 +237,7 @@ $$
 
 porque $k\ge0$ y $E_0\varphi\le\alpha$.
 
-**Necesidad.** Si $\varphi$ es más potente, $E_1\varphi=E_1\varphi^*$, y la desigualdad anterior da $0\ge k(\alpha-E_0\varphi)\ge0$. Entonces la integral del producto [(7.3)](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#eq:inf07-producto), que vale $(E_1\varphi^*-E_1\varphi)-k(E_0\varphi^*-E_0\varphi)$, es cero. Una función que nunca es negativa y tiene integral cero se anula salvo en un conjunto de medida cero; fuera de $\{f_1=kf_0\}$ el segundo factor no se anula, así que $\varphi=\varphi^*$ allí, salvo un conjunto despreciable. $\blacksquare$
+**Necesidad.** Si $\varphi$ es más potente, $E_1\varphi=E_1\varphi^*$, y la desigualdad anterior da $0\ge k(\alpha-E_0\varphi)\ge0$. Entonces la integral del producto [(7.3)](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#eq:inf07-producto), que vale $(E_1\varphi^*-E_1\varphi)-k(E_0\varphi^*-E_0\varphi)$, es cero. Una función que nunca es negativa y tiene integral cero se anula salvo en un conjunto de medida cero; fuera de $\{f_1=kf_0\}$ el segundo factor no se anula, así que $\varphi=\varphi^*$ allí, salvo un conjunto despreciable.
 
 ∎
 
@@ -273,7 +273,7 @@ En la autonomía, la prueba «$\bar x\le12-1{,}645\cdot0{,}2012$» es la más po
 
 **Proposición 7.16** (no hay prueba UMP bilateral para la media normal). Con $X_1,\dots,X_n\sim N(\mu,\sigma^2)$, $\sigma$ conocida, y $0<\alpha<1$, no existe prueba UMP de nivel $\alpha$ para $H_0:\mu=\mu_0$ contra $H_1:\mu\ne\mu_0$.
 
-**Demostración · [Proposición 7.16](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-no-ump).** Si $\varphi$ fuera UMP, sería en particular la más potente para $\mu_0$ contra $\mu_1<\mu_0$, y por la parte de necesidad del [Teorema 7.12](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-np) coincidiría, salvo un conjunto de probabilidad cero, con la prueba que rechaza si $\bar x<\mu_0-z_\alpha\sigma/\sqrt n$ (aquí $\{f_1=kf_0\}$ tiene probabilidad cero porque $\bar X$ es continua). Por la misma razón, contra $\mu_2>\mu_0$ coincidiría con la que rechaza si $\bar x>\mu_0+z_\alpha\sigma/\sqrt n$. Esas dos regiones son disjuntas y tienen probabilidad positiva, así que no pueden ser iguales salvo un conjunto despreciable: contradicción. $\blacksquare$
+**Demostración · [Proposición 7.16](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-no-ump).** Si $\varphi$ fuera UMP, sería en particular la más potente para $\mu_0$ contra $\mu_1<\mu_0$, y por la parte de necesidad del [Teorema 7.12](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-np) coincidiría, salvo un conjunto de probabilidad cero, con la prueba que rechaza si $\bar x<\mu_0-z_\alpha\sigma/\sqrt n$ (aquí $\{f_1=kf_0\}$ tiene probabilidad cero porque $\bar X$ es continua). Por la misma razón, contra $\mu_2>\mu_0$ coincidiría con la que rechaza si $\bar x>\mu_0+z_\alpha\sigma/\sqrt n$. Esas dos regiones son disjuntas y tienen probabilidad positiva, así que no pueden ser iguales salvo un conjunto despreciable: contradicción.
 
 ∎
 
@@ -289,7 +289,7 @@ La autonomía tuvo suerte: el cociente de verosimilitudes era función monótona
 
 **Proposición 7.18** (la familia exponencial tiene razón monótona). Si $f(x;\theta)=h(x)\,c(\theta)\exp\bigl(w(\theta)\,T(x)\bigr)$ con $w$ no decreciente, la familia tiene razón de verosimilitud monótona en $T$.
 
-**Demostración · [Proposición 7.18](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-exp-rvm).** Para $\theta_1<\theta_2$ y $h(x)>0$, $f(x;\theta_2)/f(x;\theta_1)=\frac{c(\theta_2)}{c(\theta_1)}\exp\bigl((w(\theta_2)-w(\theta_1))T(x)\bigr)$, y $w(\theta_2)-w(\theta_1)\ge0$, así que es no decreciente en $T(x)$. Para una muestra de $n$ observaciones vale lo mismo con $T(x)=\sum T(x_i)$. $\blacksquare$
+**Demostración · [Proposición 7.18](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-exp-rvm).** Para $\theta_1<\theta_2$ y $h(x)>0$, $f(x;\theta_2)/f(x;\theta_1)=\frac{c(\theta_2)}{c(\theta_1)}\exp\bigl((w(\theta_2)-w(\theta_1))T(x)\bigr)$, y $w(\theta_2)-w(\theta_1)\ge0$, así que es no decreciente en $T(x)$. Para una muestra de $n$ observaciones vale lo mismo con $T(x)=\sum T(x_i)$.
 
 ∎
 
@@ -313,7 +313,7 @@ Samuel Karlin y Herman Rubin lo publicaron en 1956. La idea: contra cada $\theta
 
 **Paso 3: nivel.** Por el paso 2, $\sup_{\theta\le\theta_0}E_\theta\varphi=E_{\theta_0}\varphi=\alpha$: la prueba tiene nivel $\alpha$ para la nula compuesta.
 
-**Paso 4: uniformemente más potente.** Sea $\varphi'$ de nivel $\alpha$ para $H_0:\theta\le\theta_0$; en particular $E_{\theta_0}\varphi'\le\alpha$. Para cada $\theta_1>\theta_0$, el paso 1 con $\theta'=\theta_0$ y $\theta''=\theta_1$ dice que $\varphi$ es de Neyman-Pearson con tamaño $\alpha$, y la suficiencia da $E_{\theta_1}\varphi'\le E_{\theta_1}\varphi$. $\blacksquare$
+**Paso 4: uniformemente más potente.** Sea $\varphi'$ de nivel $\alpha$ para $H_0:\theta\le\theta_0$; en particular $E_{\theta_0}\varphi'\le\alpha$. Para cada $\theta_1>\theta_0$, el paso 1 con $\theta'=\theta_0$ y $\theta''=\theta_1$ dice que $\varphi$ es de Neyman-Pearson con tamaño $\alpha$, y la suficiencia da $E_{\theta_1}\varphi'\le E_{\theta_1}\varphi$.
 
 ∎
 
@@ -334,7 +334,7 @@ Un intervalo de confianza y una familia de pruebas son la misma información ord
 **Teorema 7.21** (dualidad entre pruebas y regiones de confianza). 1. Si para cada $\theta_0\in\Theta$ hay una prueba no aleatorizada de nivel $\alpha$ de $H_0:\theta=\theta_0$ con región de aceptación $A(\theta_0)$, entonces $C(x)=\{\theta_0:x\in A(\theta_0)\}$ es una región de confianza de nivel $1-\alpha$.
 2. Recíprocamente, si $C(X)$ es una región de confianza de nivel $1-\alpha$, entonces $A(\theta_0)=\{x:\theta_0\in C(x)\}$ es la región de aceptación de una prueba de nivel $\alpha$ de $H_0:\theta=\theta_0$.
 
-**Demostración · [Teorema 7.21](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-dualidad).** Las dos partes descansan en la equivalencia $\theta\in C(x)\iff x\in A(\theta)$, que vale por construcción en cada caso. En la primera, para todo $\theta$, $P_\theta\bigl(\theta\in C(X)\bigr)=P_\theta\bigl(X\in A(\theta)\bigr)\ge1-\alpha$, porque la prueba de $H_0:\theta$ tiene nivel $\alpha$. En la segunda, $P_{\theta_0}\bigl(X\notin A(\theta_0)\bigr)=P_{\theta_0}\bigl(\theta_0\notin C(X)\bigr)\le\alpha$. $\blacksquare$
+**Demostración · [Teorema 7.21](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html#inf07-dualidad).** Las dos partes descansan en la equivalencia $\theta\in C(x)\iff x\in A(\theta)$, que vale por construcción en cada caso. En la primera, para todo $\theta$, $P_\theta\bigl(\theta\in C(X)\bigr)=P_\theta\bigl(X\in A(\theta)\bigr)\ge1-\alpha$, porque la prueba de $H_0:\theta$ tiene nivel $\alpha$. En la segunda, $P_{\theta_0}\bigl(X\notin A(\theta_0)\bigr)=P_{\theta_0}\bigl(\theta_0\notin C(X)\bigr)\le\alpha$.
 
 ∎
 

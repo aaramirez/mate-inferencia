@@ -82,7 +82,7 @@ $$
 
 La idea: $\hat F_n$ promedia $n$ escalones $\mathbf 1\{x_i\le t\}$, cada uno la función de distribución de una masa en $x_i$.
 
-**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-fde-prop).** Cada sumando $\mathbf 1\{x_i\le t\}$ vale $0$ si $t<x_i$ y $1$ si $t\ge x_i$: es no decreciente, continuo por la derecha y salta 1 en $x_i$. El promedio conserva esas propiedades, y su salto en $v$ es la suma de los saltos de los sumandos con $x_i=v$ dividida entre $n$: $k/n$. Si $t<x_{(1)}$ todos los sumandos son $0$ y si $t\ge x_{(n)}$ todos son $1$. Una variable $Y$ con $P(Y=v)=k_v/n$ para cada valor $v$ que aparece $k_v$ veces cumple $P(Y\le t)=\sum_{v\le t}k_v/n=\hat F_n(t)$. Su esperanza es $\sum_v v\,k_v/n=\frac1n\sum_ix_i=\bar x$ y su varianza es $E(Y-\bar x)^2=\frac1n\sum_i(x_i-\bar x)^2$. $\blacksquare$
+**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-fde-prop).** Cada sumando $\mathbf 1\{x_i\le t\}$ vale $0$ si $t<x_i$ y $1$ si $t\ge x_i$: es no decreciente, continuo por la derecha y salta 1 en $x_i$. El promedio conserva esas propiedades, y su salto en $v$ es la suma de los saltos de los sumandos con $x_i=v$ dividida entre $n$: $k/n$. Si $t<x_{(1)}$ todos los sumandos son $0$ y si $t\ge x_{(n)}$ todos son $1$. Una variable $Y$ con $P(Y=v)=k_v/n$ para cada valor $v$ que aparece $k_v$ veces cumple $P(Y\le t)=\sum_{v\le t}k_v/n=\hat F_n(t)$. Su esperanza es $\sum_v v\,k_v/n=\frac1n\sum_ix_i=\bar x$ y su varianza es $E(Y-\bar x)^2=\frac1n\sum_i(x_i-\bar x)^2$.
 
 ∎
 
@@ -113,7 +113,7 @@ $$
 
 El término del medio es cero, porque $\sum(x_i-\bar x)=\sum x_i-n\bar x=0$. Lo que queda es una constante más $n(\bar x-c)^2\ge0$, que solo vale cero en $c=\bar x$.
 
-**2.** $g(c)=\sum|x_i-c|$ es continua y lineal a trozos, con quiebres en los datos. Fuera de ellos, $g'(c)=L(c)-D(c)$, donde $L(c)$ y $D(c)$ cuentan los datos a la izquierda y a la derecha de $c$, porque $|x_i-c|$ tiene derivada $+1$ si $x_i<c$ y $-1$ si $x_i>c$. Para $c<x_{(\lceil n/2\rceil)}$ hay más datos a la derecha que a la izquierda y $g$ baja; para $c>x_{(\lfloor n/2\rfloor+1)}$ hay más a la izquierda y $g$ sube. Si $n$ es impar, los dos índices coinciden con $(n+1)/2$ y el mínimo está en $x_{((n+1)/2)}$. Si $n$ es par, entre $x_{(n/2)}$ y $x_{(n/2+1)}$ hay $n/2$ datos a cada lado, $g'=0$, y $g$ es constante y mínima en todo ese tramo, que contiene la mediana. $\blacksquare$
+**2.** $g(c)=\sum|x_i-c|$ es continua y lineal a trozos, con quiebres en los datos. Fuera de ellos, $g'(c)=L(c)-D(c)$, donde $L(c)$ y $D(c)$ cuentan los datos a la izquierda y a la derecha de $c$, porque $|x_i-c|$ tiene derivada $+1$ si $x_i<c$ y $-1$ si $x_i>c$. Para $c<x_{(\lceil n/2\rceil)}$ hay más datos a la derecha que a la izquierda y $g$ baja; para $c>x_{(\lfloor n/2\rfloor+1)}$ hay más a la izquierda y $g$ sube. Si $n$ es impar, los dos índices coinciden con $(n+1)/2$ y el mínimo está en $x_{((n+1)/2)}$. Si $n$ es par, entre $x_{(n/2)}$ y $x_{(n/2+1)}$ hay $n/2$ datos a cada lado, $g'=0$, y $g$ es constante y mínima en todo ese tramo, que contiene la mediana.
 
 ∎
 
@@ -165,7 +165,7 @@ Dos lotes con la misma vida media pueden ser muy distintos: uno con todas las ba
 
 **Proposición 1.14** (cambio de unidades). Si $y_i=a+bx_i$ con $b\ne0$, entonces $\bar y=a+b\bar x$, $s_y=|b|\,s_x$, el rango, el RIC y la MAD se multiplican por $|b|$ y, si $b>0$, cada cuantil de cualquier tipo cumple $\hat Q_y(p)=a+b\,\hat Q_x(p)$.
 
-**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-lineal).** $\bar y=\frac1n\sum(a+bx_i)=a+b\bar x$, luego $y_i-\bar y=b(x_i-\bar x)$ y $s_y^2=b^2s_x^2$. Si $b>0$ la transformación conserva el orden, así que $y_{(k)}=a+bx_{(k)}$; la fórmula [(1.4)](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#eq:inf01-interp) es afín en los datos ordenados con la misma $h$, y da $\hat Q_y(p)=a+b\hat Q_x(p)$. El RIC y el rango son diferencias de cuantiles: se multiplican por $b$. Si $b<0$ el orden se invierte, $y_{(k)}=a+bx_{(n+1-k)}$, y las diferencias se multiplican por $|b|$. Para la MAD, $|y_i-\tilde y|=|b|\,|x_i-\tilde x|$. $\blacksquare$
+**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-lineal).** $\bar y=\frac1n\sum(a+bx_i)=a+b\bar x$, luego $y_i-\bar y=b(x_i-\bar x)$ y $s_y^2=b^2s_x^2$. Si $b>0$ la transformación conserva el orden, así que $y_{(k)}=a+bx_{(k)}$; la fórmula [(1.4)](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#eq:inf01-interp) es afín en los datos ordenados con la misma $h$, y da $\hat Q_y(p)=a+b\hat Q_x(p)$. El RIC y el rango son diferencias de cuantiles: se multiplican por $b$. Si $b<0$ el orden se invierte, $y_{(k)}=a+bx_{(n+1-k)}$, y las diferencias se multiplican por $|b|$. Para la MAD, $|y_i-\tilde y|=|b|\,|x_i-\tilde x|$.
 
 ∎
 
@@ -173,7 +173,7 @@ La desigualdad de Chebyshev de [Probabilidad](https://aaramirez.github.io/mate-p
 
 **Proposición 1.15** (Chebyshev para datos). Para $k>0$, la proporción de datos con $|x_i-\bar x|\ge k\,s$ es a lo sumo $\dfrac{n-1}{n\,k^2}<\dfrac1{k^2}$.
 
-**Demostración · [Proposición 1.15](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-chebyshev).** Sea $m$ el número de datos con $|x_i-\bar x|\ge ks$. Cada uno aporta al menos $k^2s^2$ a la suma de cuadrados, y los demás aportan algo no negativo: $(n-1)s^2=\sum(x_i-\bar x)^2\ge m\,k^2s^2$. Si $s>0$, se divide entre $n\,k^2s^2$ y queda $m/n\le(n-1)/(nk^2)$. Si $s=0$, todos los datos son iguales a $\bar x$ y $m=0$. $\blacksquare$
+**Demostración · [Proposición 1.15](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-chebyshev).** Sea $m$ el número de datos con $|x_i-\bar x|\ge ks$. Cada uno aporta al menos $k^2s^2$ a la suma de cuadrados, y los demás aportan algo no negativo: $(n-1)s^2=\sum(x_i-\bar x)^2\ge m\,k^2s^2$. Si $s>0$, se divide entre $n\,k^2s^2$ y queda $m/n\le(n-1)/(nk^2)$. Si $s=0$, todos los datos son iguales a $\bar x$ y $m=0$.
 
 ∎
 
@@ -209,7 +209,7 @@ $$
 
 **Proposición 1.19** (por qué el gráfico es una recta). Si los datos vienen de $F(x)=G\bigl((x-\mu)/\sigma\bigr)$, con $\sigma>0$, los cuantiles de $F$ son $F^{-1}(p)=\mu+\sigma\,G^{-1}(p)$. Por eso, si $x_{(i)}$ está cerca de $F^{-1}(p_i)$, los puntos quedan cerca de la recta de ordenada $\mu$ en el origen y pendiente $\sigma$.
 
-**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-qq-recta).** $F(\mu+\sigma G^{-1}(p))=G(G^{-1}(p))=p$, y como $F$ es estrictamente creciente ese es el único punto donde vale $p$. Que $x_{(i)}$ esté cerca de $F^{-1}(p_i)$ es lo que dice $\hat F_n\approx F$: en $x_{(i)}$ la empírica vale $i/n$, cerca de $p_i$. $\blacksquare$
+**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-qq-recta).** $F(\mu+\sigma G^{-1}(p))=G(G^{-1}(p))=p$, y como $F$ es estrictamente creciente ese es el único punto donde vale $p$. Que $x_{(i)}$ esté cerca de $F^{-1}(p_i)$ es lo que dice $\hat F_n\approx F$: en $x_{(i)}$ la empírica vale $i/n$, cerca de $p_i$.
 
 ∎
 
@@ -256,7 +256,7 @@ el efecto de agregar un dato en $t$.
 
 **Demostración · [Proposición 1.22](https://aaramirez.github.io/mate-inferencia/01-describir-datos.html#inf01-ruptura-prop).** **Media.** Reemplazar $x_j$ por $t$ cambia la media en $(t-x_j)/n$, sin límite: un dato basta. Y $T(x_1,\dots,x_{n-1},t)=\frac{(n-1)\bar x_{n-1}+t}{n}$, así que $\mathrm{SC}(t)=t-\bar x_{n-1}$.
 
-**Mediana.** Sean $a$ y $b$ el menor y el mayor de los datos originales, y $y_{(1)}\le\dots\le y_{(n)}$ los datos después de reemplazar $m$ de ellos. Los $n-m$ originales que quedan son todos $\le b$, así que hay al menos $n-m$ valores $\le b$ y $y_{(n-m)}\le b$. A lo sumo $m$ valores (los nuevos) pueden ser menores que $a$, así que $y_{(m+1)}\ge a$. Si $n$ es impar, la mediana es $y_{((n+1)/2)}$ y queda en $[a,b]$ cuando $m+1\le\frac{n+1}2\le n-m$, es decir, cuando $m\le\frac{n-1}2$. Si $n$ es par, es el promedio de $y_{(n/2)}$ y $y_{(n/2+1)}$, y queda en $[a,b]$ cuando $m+1\le\frac n2$ y $\frac n2+1\le n-m$, es decir, cuando $m\le\frac n2-1$. En los dos casos la condición es $m<\lfloor(n+1)/2\rfloor$, y entonces la mediana no puede irse lejos. Con $m=\lfloor(n+1)/2\rfloor$ datos reemplazados por un valor $t$ muy grande, esos $m$ ocupan las posiciones $n-m+1,\dots,n$, y $n-m+1$ es $\frac{n+1}2$ si $n$ es impar y $\frac n2+1$ si es par: la mediana es $t$, o al menos la mitad de $t$ más algo acotado, y se va a infinito con $t$. Para la curva de sensibilidad, agregar un dato $t$ a $n-1\ge2$ datos es como tener un dato arbitrario entre $n$, y $1<\lfloor(n+1)/2\rfloor$: la mediana queda entre el menor y el mayor de los $n-1$ datos originales para todo $t$, y $|\mathrm{SC}(t)|\le n\,(x_{(n-1)}-x_{(1)})$. $\blacksquare$
+**Mediana.** Sean $a$ y $b$ el menor y el mayor de los datos originales, y $y_{(1)}\le\dots\le y_{(n)}$ los datos después de reemplazar $m$ de ellos. Los $n-m$ originales que quedan son todos $\le b$, así que hay al menos $n-m$ valores $\le b$ y $y_{(n-m)}\le b$. A lo sumo $m$ valores (los nuevos) pueden ser menores que $a$, así que $y_{(m+1)}\ge a$. Si $n$ es impar, la mediana es $y_{((n+1)/2)}$ y queda en $[a,b]$ cuando $m+1\le\frac{n+1}2\le n-m$, es decir, cuando $m\le\frac{n-1}2$. Si $n$ es par, es el promedio de $y_{(n/2)}$ y $y_{(n/2+1)}$, y queda en $[a,b]$ cuando $m+1\le\frac n2$ y $\frac n2+1\le n-m$, es decir, cuando $m\le\frac n2-1$. En los dos casos la condición es $m<\lfloor(n+1)/2\rfloor$, y entonces la mediana no puede irse lejos. Con $m=\lfloor(n+1)/2\rfloor$ datos reemplazados por un valor $t$ muy grande, esos $m$ ocupan las posiciones $n-m+1,\dots,n$, y $n-m+1$ es $\frac{n+1}2$ si $n$ es impar y $\frac n2+1$ si es par: la mediana es $t$, o al menos la mitad de $t$ más algo acotado, y se va a infinito con $t$. Para la curva de sensibilidad, agregar un dato $t$ a $n-1\ge2$ datos es como tener un dato arbitrario entre $n$, y $1<\lfloor(n+1)/2\rfloor$: la mediana queda entre el menor y el mayor de los $n-1$ datos originales para todo $t$, y $|\mathrm{SC}(t)|\le n\,(x_{(n-1)}-x_{(1)})$.
 
 ∎
 

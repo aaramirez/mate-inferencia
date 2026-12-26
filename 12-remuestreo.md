@@ -45,7 +45,7 @@ $$
 P\bigl(p(Z)\le\alpha\bigr)=\frac1M\sum_{g\in G}P\bigl(p(gZ)\le\alpha\bigr)=E\Bigl[\frac1M\#\{g:p(gZ)\le\alpha\}\Bigr]\le\alpha,
 $$
 
-por el paso 2 aplicado a $z=Z$. $\blacksquare$
+por el paso 2 aplicado a $z=Z$.
 
 ∎
 
@@ -63,7 +63,7 @@ $$
 
 Bajo la hipótesis del [Teorema 12.2](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-validez), $P_{H_0}(\hat p\le\alpha)\le\alpha$.
 
-**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-montecarlo).** Sea $\pi_0$ uniforme en $G$, independiente de todo, y $Z'$ con la distribución de $Z$, independiente de los $\pi$. Por la invariancia, $Z$ tiene la misma distribución que $\pi_0Z'$, luego el vector $\bigl(T(Z),T(\pi_1Z),\dots,T(\pi_BZ)\bigr)$ tiene la de $\bigl(T(\pi_0Z'),T(\pi_1\pi_0Z'),\dots,T(\pi_B\pi_0Z')\bigr)$. Los elementos $\pi_0,\pi_1\pi_0,\dots,\pi_B\pi_0$ son i.i.d. uniformes en $G$: dado $\pi_0$, cada $\pi_b\pi_0$ es uniforme y son independientes entre sí. Así los $B+1$ valores son intercambiables, y el puesto de $T(Z)$ entre ellos, contado desde arriba con los empates a favor de $H_0$, cumple $P(\text{puesto}\le k)\le k/(B+1)$. Como $\hat p\le\alpha$ equivale a que $T(Z)$ quede entre los $\lfloor\alpha(B+1)\rfloor$ primeros, $P(\hat p\le\alpha)\le\alpha$. $\blacksquare$
+**Demostración · [Proposición 12.3](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-montecarlo).** Sea $\pi_0$ uniforme en $G$, independiente de todo, y $Z'$ con la distribución de $Z$, independiente de los $\pi$. Por la invariancia, $Z$ tiene la misma distribución que $\pi_0Z'$, luego el vector $\bigl(T(Z),T(\pi_1Z),\dots,T(\pi_BZ)\bigr)$ tiene la de $\bigl(T(\pi_0Z'),T(\pi_1\pi_0Z'),\dots,T(\pi_B\pi_0Z')\bigr)$. Los elementos $\pi_0,\pi_1\pi_0,\dots,\pi_B\pi_0$ son i.i.d. uniformes en $G$: dado $\pi_0$, cada $\pi_b\pi_0$ es uniforme y son independientes entre sí. Así los $B+1$ valores son intercambiables, y el puesto de $T(Z)$ entre ellos, contado desde arriba con los empates a favor de $H_0$, cumple $P(\text{puesto}\le k)\le k/(B+1)$. Como $\hat p\le\alpha$ equivale a que $T(Z)$ quede entre los $\lfloor\alpha(B+1)\rfloor$ primeros, $P(\hat p\le\alpha)\le\alpha$.
 
 ∎
 
@@ -99,7 +99,7 @@ Hay $n^n$ sucesiones de extracciones, y $\binom{2n-1}{n}$ muestras distintas si 
 
 **Proposición 12.6** (cuántos datos entran en una muestra bootstrap). Los conteos $(N_1,\dots,N_n)$ de veces que aparece cada dato en una muestra bootstrap son multinomiales $(n;\frac1n,\dots,\frac1n)$. La probabilidad de que un dato fijo no aparezca es $(1-\frac1n)^n\to e^{-1}\approx0{,}368$.
 
-**Demostración · [Proposición 12.6](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-presencia).** Cada una de las $n$ extracciones independientes cae en el dato $i$ con probabilidad $\frac1n$: es la multinomial. $N_i=0$ si las $n$ extracciones lo evitan, con probabilidad $(1-\frac1n)^n$, y $n\log(1-\frac1n)=-1+O(\frac1n)\to-1$. $\blacksquare$
+**Demostración · [Proposición 12.6](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-presencia).** Cada una de las $n$ extracciones independientes cae en el dato $i$ con probabilidad $\frac1n$: es la multinomial. $N_i=0$ si las $n$ extracciones lo evitan, con probabilidad $(1-\frac1n)^n$, y $n\log(1-\frac1n)=-1+O(\frac1n)\to-1$.
 
 ∎
 
@@ -137,7 +137,7 @@ Para la media se puede calcular la versión ideal, sin simular.
 
 **Proposición 12.9** (el bootstrap ideal de la media). $E^*\bar X^*=\bar x$ y $\operatorname{Var}^*\bar X^*=\hat\sigma^2/n$, con $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$. El error estándar bootstrap ideal de la media es $\hat\sigma/\sqrt n=\sqrt{(n-1)/n}\;S/\sqrt n$.
 
-**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-media-ideal).** Cada $X_i^*$ toma los valores $x_1,\dots,x_n$ con probabilidad $\frac1n$, así que $E^*X_i^*=\bar x$ y $\operatorname{Var}^*X_i^*=\frac1n\sum(x_j-\bar x)^2=\hat\sigma^2$. Como las $X_i^*$ son independientes bajo $P^*$, $\operatorname{Var}^*\bar X^*=\hat\sigma^2/n$, como en el [cap. 2](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html) con $\hat F_n$ en lugar de $F$. $\blacksquare$
+**Demostración · [Proposición 12.9](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-media-ideal).** Cada $X_i^*$ toma los valores $x_1,\dots,x_n$ con probabilidad $\frac1n$, así que $E^*X_i^*=\bar x$ y $\operatorname{Var}^*X_i^*=\frac1n\sum(x_j-\bar x)^2=\hat\sigma^2$. Como las $X_i^*$ son independientes bajo $P^*$, $\operatorname{Var}^*\bar X^*=\hat\sigma^2/n$, como en el [cap. 2](https://aaramirez.github.io/mate-inferencia/02-muestra-y-distribuciones-muestrales.html) con $\hat F_n$ en lugar de $F$.
 
 ∎
 
@@ -161,7 +161,7 @@ El básico es el método del pivote del [cap. 6](https://aaramirez.github.io/mat
 
 **Proposición 12.11** (el intervalo percentil respeta las transformaciones). Supón que existe $g$ creciente tal que, con $\phi=g(\theta)$ y $\hat\phi=g(\hat\theta)$, la diferencia $\hat\phi-\phi$ tiene una distribución $H$ simétrica alrededor de 0 que no depende de $\theta$, y que $\hat\phi^*-\hat\phi$ también tiene distribución $H$ bajo $P^*$. Entonces el intervalo percentil ideal es exacto, y se obtiene sin conocer $g$.
 
-**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-percentil).** Sea $h_u$ el cuantil $u$ de $H$; por la simetría, $h_{\alpha/2}=-h_{1-\alpha/2}$. El intervalo exacto para $\phi$ es $(\hat\phi-h_{1-\alpha/2},\ \hat\phi-h_{\alpha/2})=(\hat\phi+h_{\alpha/2},\ \hat\phi+h_{1-\alpha/2})$. Bajo $P^*$, $\hat\phi^*=\hat\phi+(\hat\phi^*-\hat\phi)$ tiene cuantiles $\hat\phi+h_u$, y como $g$ es creciente, los cuantiles de $\hat\theta^*=g^{-1}(\hat\phi^*)$ son $g^{-1}(\hat\phi+h_u)$. Luego el intervalo percentil es $\bigl(g^{-1}(\hat\phi+h_{\alpha/2}),\ g^{-1}(\hat\phi+h_{1-\alpha/2})\bigr)$, la imagen por $g^{-1}$ del intervalo exacto para $\phi$, que cubre a $\theta$ con probabilidad $1-\alpha$. $\blacksquare$
+**Demostración · [Proposición 12.11](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-percentil).** Sea $h_u$ el cuantil $u$ de $H$; por la simetría, $h_{\alpha/2}=-h_{1-\alpha/2}$. El intervalo exacto para $\phi$ es $(\hat\phi-h_{1-\alpha/2},\ \hat\phi-h_{\alpha/2})=(\hat\phi+h_{\alpha/2},\ \hat\phi+h_{1-\alpha/2})$. Bajo $P^*$, $\hat\phi^*=\hat\phi+(\hat\phi^*-\hat\phi)$ tiene cuantiles $\hat\phi+h_u$, y como $g$ es creciente, los cuantiles de $\hat\theta^*=g^{-1}(\hat\phi^*)$ son $g^{-1}(\hat\phi+h_u)$. Luego el intervalo percentil es $\bigl(g^{-1}(\hat\phi+h_{\alpha/2}),\ g^{-1}(\hat\phi+h_{1-\alpha/2})\bigr)$, la imagen por $g^{-1}$ del intervalo exacto para $\phi$, que cubre a $\theta$ con probabilidad $1-\alpha$.
 
 ∎
 
@@ -320,7 +320,7 @@ $$
 
 de modo que la distribución bootstrap de $n(X_{(n)}-X^*_{(n)})/X_{(n)}$ tiene un átomo de masa cercana a $0{,}632$ en 0 y no converge a la verdadera.
 
-**Demostración · [Proposición 12.14](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-maximo).** Para $t\in(0,n)$, $P\bigl(n(\theta-X_{(n)})/\theta>t\bigr)=P\bigl(X_{(n)}<\theta(1-t/n)\bigr)=(1-t/n)^n\to e^{-t}$. En el mundo bootstrap, $X^*_{(n)}=X_{(n)}$ salvo que las $n$ extracciones eviten el dato máximo, lo que pasa con probabilidad $(1-\frac1n)^n$ por la [Proposición 12.6](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-presencia). Una distribución límite con un átomo de masa $1-e^{-1}$ en 0 no puede ser la $\text{Exp}(1)$, que es continua. $\blacksquare$
+**Demostración · [Proposición 12.14](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-maximo).** Para $t\in(0,n)$, $P\bigl(n(\theta-X_{(n)})/\theta>t\bigr)=P\bigl(X_{(n)}<\theta(1-t/n)\bigr)=(1-t/n)^n\to e^{-t}$. En el mundo bootstrap, $X^*_{(n)}=X_{(n)}$ salvo que las $n$ extracciones eviten el dato máximo, lo que pasa con probabilidad $(1-\frac1n)^n$ por la [Proposición 12.6](https://aaramirez.github.io/mate-inferencia/12-remuestreo.html#inf12-presencia). Una distribución límite con un átomo de masa $1-e^{-1}$ en 0 no puede ser la $\text{Exp}(1)$, que es continua.
 
 ∎
 

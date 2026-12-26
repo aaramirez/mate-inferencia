@@ -51,7 +51,7 @@ La idea: ordenar es aplicar una de las $n!$ permutaciones, todas igual de probab
 
 **Demostración · [Teorema 10.3](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#inf10-densidades).** Con densidad, la probabilidad de que dos datos coincidan es cero, así que casi seguro los $X_i$ son distintos. Sea $A$ un boreliano contenido en $\{y_1<\dots<y_n\}$. El vector ordenado cae en $A$ si y solo si, para una (única) permutación $\pi$, $(X_{\pi(1)},\dots,X_{\pi(n)})\in A$. Esos $n!$ sucesos son disjuntos y, como los $X_i$ son IID, todos tienen la probabilidad $\int_Af(y_1)\cdots f(y_n)\,dy$. Sumando, $P\big((X_{(1)},\dots,X_{(n)})\in A\big)=\int_An!\prod f(y_i)\,dy$, que es [(10.1)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-conjunta).
 
-Para [(10.2)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-k), se integran las otras coordenadas con $y_k=x$ fijo. Las $k-1$ de la izquierda recorren $y_1<\dots<y_{k-1}<x$; por simetría, esa integral de $\prod f(y_i)$ es la de todo el cubo $(-\infty,x)^{k-1}$ dividida entre los $(k-1)!$ órdenes posibles: $F(x)^{k-1}/(k-1)!$. Las $n-k$ de la derecha dan, igual, $(1-F(x))^{n-k}/(n-k)!$. Multiplicando por $n!f(x)$ sale [(10.2)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-k). Para [(10.3)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-par) se fija $y_i=x$, $y_j=y$ y se integran tres grupos: los $i-1$ de la izquierda de $x$, los $j-i-1$ entre $x$ e $y$, que dan $(F(y)-F(x))^{j-i-1}/(j-i-1)!$, y los $n-j$ de la derecha de $y$. $\blacksquare$
+Para [(10.2)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-k), se integran las otras coordenadas con $y_k=x$ fijo. Las $k-1$ de la izquierda recorren $y_1<\dots<y_{k-1}<x$; por simetría, esa integral de $\prod f(y_i)$ es la de todo el cubo $(-\infty,x)^{k-1}$ dividida entre los $(k-1)!$ órdenes posibles: $F(x)^{k-1}/(k-1)!$. Las $n-k$ de la derecha dan, igual, $(1-F(x))^{n-k}/(n-k)!$. Multiplicando por $n!f(x)$ sale [(10.2)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-k). Para [(10.3)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-par) se fija $y_i=x$, $y_j=y$ y se integran tres grupos: los $i-1$ de la izquierda de $x$, los $j-i-1$ entre $x$ e $y$, que dan $(F(y)-F(x))^{j-i-1}/(j-i-1)!$, y los $n-j$ de la derecha de $y$.
 
 ∎
 
@@ -83,7 +83,7 @@ Así, $(X_{(r)},X_{(s)})$ es un intervalo de confianza para $\xi_p$ cuyo nivel e
 
 La idea: $X_{(r)}\le\xi_p$ dice que al menos $r$ datos quedaron por debajo de $\xi_p$, y cuántos quedan por debajo es una binomial.
 
-**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#inf10-ic-cuantil).** Sea $B=\#\{i:X_i\le\xi_p\}$. Los sucesos $\{X_i\le\xi_p\}$ son independientes con probabilidad $F(\xi_p)=p$, así que $B\sim\text{Bin}(n,p)$. El $r$-ésimo menor es $\le\xi_p$ si y solo si al menos $r$ datos lo son: $\{X_{(r)}\le\xi_p\}=\{B\ge r\}$. Del mismo modo, $\{X_{(s)}>\xi_p\}=\{B\le s-1\}$. Entonces $\{X_{(r)}\le\xi_p<X_{(s)}\}=\{r\le B\le s-1\}$, cuya probabilidad es la suma de [(10.4)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-cobertura). $\blacksquare$
+**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#inf10-ic-cuantil).** Sea $B=\#\{i:X_i\le\xi_p\}$. Los sucesos $\{X_i\le\xi_p\}$ son independientes con probabilidad $F(\xi_p)=p$, así que $B\sim\text{Bin}(n,p)$. El $r$-ésimo menor es $\le\xi_p$ si y solo si al menos $r$ datos lo son: $\{X_{(r)}\le\xi_p\}=\{B\ge r\}$. Del mismo modo, $\{X_{(s)}>\xi_p\}=\{B\le s-1\}$. Entonces $\{X_{(r)}\le\xi_p<X_{(s)}\}=\{r\le B\le s-1\}$, cuya probabilidad es la suma de [(10.4)](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#eq:inf10-cobertura).
 
 ∎
 
@@ -121,7 +121,7 @@ $$
 P\big(\sqrt n(X_{(k_n)}-\xi_p)\le t\big)=P(B_n\ge k_n)=P\Big(\frac{B_n-np_n}{\sqrt{np_n(1-p_n)}}\ge c_n\Big),\qquad c_n=\frac{k_n-np_n}{\sqrt{np_n(1-p_n)}} .
 $$
 
-El numerador de $c_n$ es $n(k_n/n-p)-n(p_n-p)=o(\sqrt n)-\sqrt n\,f(\xi_p)t+o(\sqrt n)$ y el denominador es $\sqrt{np(1-p)}\,(1+o(1))$, así que $c_n\to-f(\xi_p)t/\sqrt{p(1-p)}=:c$. La desigualdad de Berry-Esseen da $\sup_x|P(Z_n\le x)-\Phi(x)|\le C\rho_n/\sqrt n$ para la binomial estandarizada $Z_n$, con $\rho_n$ acotado porque $p_n$ está lejos de 0 y de 1; la convergencia a $\Phi$ es uniforme y por eso se puede evaluar en el punto móvil $c_n$: $P(Z_n\ge c_n)\to1-\Phi(c)=\Phi\big(f(\xi_p)t/\sqrt{p(1-p)}\big)$. Esa es la función de distribución de una normal de media cero y varianza $p(1-p)/f(\xi_p)^2$ evaluada en $t$. $\blacksquare$
+El numerador de $c_n$ es $n(k_n/n-p)-n(p_n-p)=o(\sqrt n)-\sqrt n\,f(\xi_p)t+o(\sqrt n)$ y el denominador es $\sqrt{np(1-p)}\,(1+o(1))$, así que $c_n\to-f(\xi_p)t/\sqrt{p(1-p)}=:c$. La desigualdad de Berry-Esseen da $\sup_x|P(Z_n\le x)-\Phi(x)|\le C\rho_n/\sqrt n$ para la binomial estandarizada $Z_n$, con $\rho_n$ acotado porque $p_n$ está lejos de 0 y de 1; la convergencia a $\Phi$ es uniforme y por eso se puede evaluar en el punto móvil $c_n$: $P(Z_n\ge c_n)\to1-\Phi(c)=\Phi\big(f(\xi_p)t/\sqrt{p(1-p)}\big)$. Esa es la función de distribución de una normal de media cero y varianza $p(1-p)/f(\xi_p)^2$ evaluada en $t$.
 
 ∎
 
@@ -189,7 +189,7 @@ $$
 D_n=\sup_x\big|\hat G_n(F_0(x))-F_0(x)\big|=\sup_{0<u<1}|\hat G_n(u)-u| ,
 $$
 
-porque $F_0$ es continua, con límites 0 y 1, y por el teorema del valor intermedio toma todos los valores de $(0,1)$. $\blacksquare$
+porque $F_0$ es continua, con límites 0 y 1, y por el teorema del valor intermedio toma todos los valores de $(0,1)$.
 
 ∎
 
@@ -219,7 +219,7 @@ La KS supone $F_0$ totalmente especificada. Casi siempre se quiere probar una fa
 
 **Proposición 10.13** (la distribución con parámetros estimados no depende de los parámetros). Sea $X_i=\mu+\sigma Z_i$ con $Z_i$ IID $N(0,1)$, y $\tilde D_n=\sup_x\big|\hat F_n(x)-\Phi\big((x-\bar X)/S\big)\big|$. Entonces $\tilde D_n$ es la misma función de $(Z_1,\dots,Z_n)$ para todo $\mu$ y $\sigma>0$: su distribución depende de $n$ y de que la familia sea normal, pero no de $\mu$ ni de $\sigma$.
 
-**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#inf10-lilliefors).** Con $x=\mu+\sigma z$, $\hat F^X_n(\mu+\sigma z)=\hat F^Z_n(z)$, $\bar X=\mu+\sigma\bar Z$ y $S_X=\sigma S_Z$, de modo que $(x-\bar X)/S_X=(z-\bar Z)/S_Z$. Como $z\mapsto\mu+\sigma z$ recorre toda la recta, el supremo en $x$ es el supremo en $z$ de $|\hat F^Z_n(z)-\Phi((z-\bar Z)/S_Z)|$, que solo depende de los $Z_i$. $\blacksquare$
+**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html#inf10-lilliefors).** Con $x=\mu+\sigma z$, $\hat F^X_n(\mu+\sigma z)=\hat F^Z_n(z)$, $\bar X=\mu+\sigma\bar Z$ y $S_X=\sigma S_Z$, de modo que $(x-\bar X)/S_X=(z-\bar Z)/S_Z$. Como $z\mapsto\mu+\sigma z$ recorre toda la recta, el supremo en $x$ es el supremo en $z$ de $|\hat F^Z_n(z)-\Phi((z-\bar Z)/S_Z)|$, que solo depende de los $Z_i$.
 
 ∎
 

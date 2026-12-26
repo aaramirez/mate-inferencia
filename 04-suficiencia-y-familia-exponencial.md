@@ -31,7 +31,7 @@ $$
 E_\theta(\hat\theta-\theta)^2=E_\theta(\hat\theta-m)^2+2(m-\theta)\,E_\theta(\hat\theta-m)+(m-\theta)^2.
 $$
 
-El término del medio vale cero porque $E_\theta(\hat\theta-m)=0$; el primero es la varianza y el último, el sesgo al cuadrado. $\blacksquare$
+El término del medio vale cero porque $E_\theta(\hat\theta-m)=0$; el primero es la varianza y el último, el sesgo al cuadrado.
 
 ∎
 
@@ -61,7 +61,7 @@ $$
 \varphi'(u)=4(n-1)u+2(n-1)\bigl((n-1)u-1\bigr)=2(n-1)\bigl((n+1)u-1\bigr),
 $$
 
-que se anula solo en $u=1/(n+1)$. $\blacksquare$
+que se anula solo en $u=1/(n+1)$.
 
 ∎
 
@@ -95,7 +95,7 @@ $$
 P_\theta(|\hat\theta_n-\theta|>\varepsilon)\le P_\theta\bigl((\hat\theta_n-\theta)^2\ge\varepsilon^2\bigr)\le\frac{E_\theta(\hat\theta_n-\theta)^2}{\varepsilon^2}=\frac{\operatorname{ECM}_\theta(\hat\theta_n)}{\varepsilon^2}\to0.
 $$
 
-La segunda afirmación sale de la [Proposición 4.2](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#inf04-ecm): si el sesgo y la varianza tienden a cero, también su suma. $\blacksquare$
+La segunda afirmación sale de la [Proposición 4.2](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#inf04-ecm): si el sesgo y la varianza tienden a cero, también su suma.
 
 ∎
 
@@ -171,7 +171,7 @@ $$
 P_\theta(X=x\mid T=t)=\frac{f(x;\theta)}{\sum_{y\in A_t}f(y;\theta)}=\frac{g(t;\theta)\,h(x)}{\sum_{y\in A_t}g(t;\theta)\,h(y)}=\frac{h(x)}{\sum_{y\in A_t}h(y)},
 $$
 
-porque todos los $y\in A_t$ tienen $T(y)=t$ y el factor $g(t;\theta)>0$ se cancela. El resultado no depende de $\theta$. $\blacksquare$
+porque todos los $y\in A_t$ tienen $T(y)=t$ y el factor $g(t;\theta)>0$ se cancela. El resultado no depende de $\theta$.
 
 ∎
 
@@ -225,7 +225,7 @@ $$
 \frac{f(x;\theta)}{f(y;\theta)}=\frac{\tilde g(S(x);\theta)\,\tilde h(x)}{\tilde g(S(y);\theta)\,\tilde h(y)}=\frac{\tilde h(x)}{\tilde h(y)},
 $$
 
-que no depende de $\theta$; por la hipótesis, $T(x)=T(y)$. Así, $S(x)=S(y)$ implica $T(x)=T(y)$, lo que permite definir $\varphi(s)=T(x)$ para cualquier $x$ con $S(x)=s$, y $T=\varphi(S)$. $\blacksquare$
+que no depende de $\theta$; por la hipótesis, $T(x)=T(y)$. Así, $S(x)=S(y)$ implica $T(x)=T(y)$, lo que permite definir $\varphi(s)=T(x)$ para cualquier $x$ con $S(x)=s$, y $T=\varphi(S)$.
 
 ∎
 
@@ -271,7 +271,7 @@ $$
 
 Así, la generatriz de momentos de $T$ existe cerca de $0$ y su logaritmo es $K(s)=A(\eta+s)-A(\eta)$. Las dos primeras derivadas en cero del logaritmo de una generatriz son la media y la varianza ([Probabilidad, cap. 7](https://aaramirez.github.io/mate-probabilidad/07-esperanza-y-momentos.html)), y $K'(0)=A'(\eta)$, $K''(0)=A''(\eta)$: eso es [(4.4)](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#eq:inf04-momentos-T).
 
-La densidad conjunta es $\prod h(x_i)\cdot\exp\bigl(\eta\sum T(x_i)-nA(\eta)\bigr)$, que tiene la forma [(4.2)](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#eq:inf04-factorizacion) con $T=\sum T(X_i)$: es suficiente. Luego $\ell''(\eta)=-nA''(\eta)=-n\operatorname{Var}_\eta T\le0$, con desigualdad estricta si $T$ no es constante: $\ell$ es cóncava. Igualar $\ell'(\eta)=\sum T(x_i)-nA'(\eta)$ a cero da la ecuación de verosimilitud. Por último, $\frac{\partial^2}{\partial\eta^2}\log f=-A''(\eta)$ no depende de $x$, así que la segunda expresión de la información del [cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html) da $I(\eta)=A''(\eta)=-\ell''(\eta)/n$. $\blacksquare$
+La densidad conjunta es $\prod h(x_i)\cdot\exp\bigl(\eta\sum T(x_i)-nA(\eta)\bigr)$, que tiene la forma [(4.2)](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#eq:inf04-factorizacion) con $T=\sum T(X_i)$: es suficiente. Luego $\ell''(\eta)=-nA''(\eta)=-n\operatorname{Var}_\eta T\le0$, con desigualdad estricta si $T$ no es constante: $\ell$ es cóncava. Igualar $\ell'(\eta)=\sum T(x_i)-nA'(\eta)$ a cero da la ecuación de verosimilitud. Por último, $\frac{\partial^2}{\partial\eta^2}\log f=-A''(\eta)$ no depende de $x$, así que la segunda expresión de la información del [cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html) da $I(\eta)=A''(\eta)=-\ell''(\eta)/n$.
 
 ∎
 
@@ -370,7 +370,7 @@ Dicho de otro modo: la única función de $T$ que es estimador insesgado de cero
 
 **Demostración · [Proposición 4.21](https://aaramirez.github.io/mate-inferencia/04-suficiencia-y-familia-exponencial.html#inf04-binomial-completa).** (a) Sea $E_pg(T)=\sum_{k=0}^ng(k)\binom nkp^k(1-p)^{n-k}=0$ para todo $p\in(0,1)$. Divide por $(1-p)^n$ y escribe $r=p/(1-p)$, que recorre $(0,\infty)$: $\sum_{k=0}^ng(k)\binom nkr^k=0$ para todo $r>0$. Un polinomio con infinitas raíces es el polinomio nulo, así que $g(k)\binom nk=0$ y $g(k)=0$ para $k=0,\dots,n$.
 
-(b) $T$ tiene densidad $n t^{n-1}/\theta^n$ en $(0,\theta)$. Si $E_\theta g(T)=0$ para todo $\theta>0$, entonces $G(\theta)=\int_0^\theta g(t)\,t^{n-1}dt=0$ para todo $\theta$. Lo mismo vale para las partes positiva y negativa por separado: las medidas $g^+(t)t^{n-1}dt$ y $g^-(t)t^{n-1}dt$ dan la misma masa a todo intervalo $(0,\theta]$, luego a todo intervalo $(a,b]$ y, por el teorema de unicidad de medidas, a todo boreliano de $(0,\infty)$. Entonces $g^+t^{n-1}=g^-t^{n-1}$ casi en todas partes, y $g=0$ salvo un conjunto de medida de Lebesgue cero, que tiene probabilidad cero bajo todo $\theta$. Si $g$ es continua basta derivar: $G'(\theta)=g(\theta)\theta^{n-1}=0$. $\blacksquare$
+(b) $T$ tiene densidad $n t^{n-1}/\theta^n$ en $(0,\theta)$. Si $E_\theta g(T)=0$ para todo $\theta>0$, entonces $G(\theta)=\int_0^\theta g(t)\,t^{n-1}dt=0$ para todo $\theta$. Lo mismo vale para las partes positiva y negativa por separado: las medidas $g^+(t)t^{n-1}dt$ y $g^-(t)t^{n-1}dt$ dan la misma masa a todo intervalo $(0,\theta]$, luego a todo intervalo $(a,b]$ y, por el teorema de unicidad de medidas, a todo boreliano de $(0,\infty)$. Entonces $g^+t^{n-1}=g^-t^{n-1}$ casi en todas partes, y $g=0$ salvo un conjunto de medida de Lebesgue cero, que tiene probabilidad cero bajo todo $\theta$. Si $g$ es continua basta derivar: $G'(\theta)=g(\theta)\theta^{n-1}=0$.
 
 ∎
 

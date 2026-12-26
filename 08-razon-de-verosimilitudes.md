@@ -56,7 +56,7 @@ una función decreciente de $|t|$: la prueba de razón de verosimilitudes es la 
 **Demostración · [Proposición 8.4](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#inf08-rv-t).** Sin restricción, los EMV son $\hat\mu=\bar x$ y $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$ ([cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html)); con $\mu=\mu_0$ fijo, el EMV de la varianza es $\hat\sigma_0^2=\frac1n\sum(x_i-\mu_0)^2$. En los dos casos, al sustituir el EMV de la varianza, $L=(2\pi\hat\sigma^2)^{-n/2}e^{-n/2}$, así que $\Lambda=(\hat\sigma^2/\hat\sigma_0^2)^{n/2}$. Como $\sum(x_i-\mu_0)^2=\sum(x_i-\bar x)^2+n(\bar x-\mu_0)^2$ (el término cruzado $2(\bar x-\mu_0)\sum(x_i-\bar x)$ vale cero),
 
 $$
-\frac{\hat\sigma_0^2}{\hat\sigma^2}=1+\frac{n(\bar x-\mu_0)^2}{\sum(x_i-\bar x)^2}=1+\frac{n(\bar x-\mu_0)^2}{(n-1)s^2}=1+\frac{t^2}{n-1}. \qquad\blacksquare
+\frac{\hat\sigma_0^2}{\hat\sigma^2}=1+\frac{n(\bar x-\mu_0)^2}{\sum(x_i-\bar x)^2}=1+\frac{n(\bar x-\mu_0)^2}{(n-1)s^2}=1+\frac{t^2}{n-1}.
 $$
 
 ∎
@@ -99,7 +99,7 @@ $$
 
 en el suceso, de probabilidad que tiende a 1, en que $\tilde\theta_n$ está en el entorno donde vale la cota. El primer factor tiende a 0 en probabilidad, porque $|\tilde\theta_n-\theta_0|\le|\hat\theta-\theta_0|$, y el segundo a $E\,M(X)<\infty$; su producto tiende a 0. Luego $A_n\xrightarrow{P}1$.
 
-**Slutsky.** El producto de $A_n\xrightarrow{P}1$ y $B_n\xrightarrow{d}\chi^2_1$ converge en distribución a $\chi^2_1$ ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)). $\blacksquare$
+**Slutsky.** El producto de $A_n\xrightarrow{P}1$ y $B_n\xrightarrow{d}\chi^2_1$ converge en distribución a $\chi^2_1$ ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)).
 
 ∎
 
@@ -157,7 +157,7 @@ Abraham Wald propuso la suya en 1943 y C. R. Rao la del *score* en 1948. Cada un
 
 **Proposición 8.8** (las tres coinciden asintóticamente). Con las condiciones del [Teorema 8.5](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#inf08-wilks), bajo $H_0$, $W-(-2\log\Lambda_n)\xrightarrow{P}0$ y $S-(-2\log\Lambda_n)\xrightarrow{P}0$; en particular, $W$ y $S$ también convergen en distribución a $\chi^2_1$.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#inf08-equivalencia).** Por [(8.4)](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#eq:inf08-wilks), $-2\log\Lambda_n=A_nB_n$ con $A_n\xrightarrow{P}1$. Por otro lado, $W=\frac{I(\hat\theta)}{I(\theta_0)}B_n$, y como $I$ es continua y $\hat\theta\xrightarrow{P}\theta_0$, el cociente tiende a 1 en probabilidad. Para el *score*, Taylor de $\ell'$ alrededor de $\hat\theta$ da $U(\theta_0)=\ell''(\bar\theta_n)(\theta_0-\hat\theta)$ con $\bar\theta_n$ intermedio, así que $S=\frac{\ell''(\bar\theta_n)^2}{n^2I(\theta_0)^2}B_n=A_n'^{\,2}B_n$, donde $A_n'=-\ell''(\bar\theta_n)/(nI(\theta_0))\xrightarrow{P}1$ por el mismo argumento que $A_n$. En los tres casos el estadístico es $B_n$ por un factor que tiende a 1. Como $B_n$ converge en distribución, está acotado en probabilidad, y la diferencia entre dos de ellos, $B_n$ por la diferencia de los factores, tiende a 0 en probabilidad. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#inf08-equivalencia).** Por [(8.4)](https://aaramirez.github.io/mate-inferencia/08-razon-de-verosimilitudes.html#eq:inf08-wilks), $-2\log\Lambda_n=A_nB_n$ con $A_n\xrightarrow{P}1$. Por otro lado, $W=\frac{I(\hat\theta)}{I(\theta_0)}B_n$, y como $I$ es continua y $\hat\theta\xrightarrow{P}\theta_0$, el cociente tiende a 1 en probabilidad. Para el *score*, Taylor de $\ell'$ alrededor de $\hat\theta$ da $U(\theta_0)=\ell''(\bar\theta_n)(\theta_0-\hat\theta)$ con $\bar\theta_n$ intermedio, así que $S=\frac{\ell''(\bar\theta_n)^2}{n^2I(\theta_0)^2}B_n=A_n'^{\,2}B_n$, donde $A_n'=-\ell''(\bar\theta_n)/(nI(\theta_0))\xrightarrow{P}1$ por el mismo argumento que $A_n$. En los tres casos el estadístico es $B_n$ por un factor que tiende a 1. Como $B_n$ converge en distribución, está acotado en probabilidad, y la diferencia entre dos de ellos, $B_n$ por la diferencia de los factores, tiende a 0 en probabilidad.
 
 ∎
 
@@ -351,7 +351,7 @@ $$
 \frac{SC_E}{\sigma^2}=\sum_i\bigl(Z_i-u_i\,u^\top Z\bigr)^2=\bigl\|(I-uu^\top)Z\bigr\|^2 .
 $$
 
-La matriz $I-uu^\top$ es la proyección ortogonal sobre el complemento de $u$, simétrica, idempotente y de rango $k-1$, y la forma cuadrática de un vector normal estándar con una proyección de rango $k-1$ es $\chi^2_{k-1}$ ([Probabilidad cap. 16](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html)). El cociente de dos χ² independientes divididas por sus grados de libertad es $F_{k-1,N-k}$. $\blacksquare$
+La matriz $I-uu^\top$ es la proyección ortogonal sobre el complemento de $u$, simétrica, idempotente y de rango $k-1$, y la forma cuadrática de un vector normal estándar con una proyección de rango $k-1$ es $\chi^2_{k-1}$ ([Probabilidad cap. 16](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html)). El cociente de dos χ² independientes divididas por sus grados de libertad es $F_{k-1,N-k}$.
 
 ∎
 

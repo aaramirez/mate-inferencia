@@ -57,13 +57,13 @@ $$
 
 cumple $P_\theta(\theta\in C(X))=1-\alpha$ para todo $\theta$. Si $Q(x,\theta)$ es continua y estrictamente monótona en $\theta$ para cada $x$, $C(X)$ es un intervalo cuyos extremos son las soluciones de $Q(X,\theta)=q_1$ y $Q(X,\theta)=q_2$.
 
-**Demostración · [Teorema 6.4](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-metodo-pivote).** Para cada $\theta$ fijo, los sucesos $\{\theta\in C(X)\}$ y $\{q_1\le Q(X,\theta)\le q_2\}$ son el mismo, por la definición de $C$. Como la distribución de $Q(X,\theta)$ bajo $P_\theta$ no depende de $\theta$, la probabilidad es $1-\alpha$ para todo $\theta$. Si $Q$ es, por ejemplo, decreciente en $\theta$, la desigualdad $q_1\le Q(X,\theta)\le q_2$ equivale a $\theta_2(X)\le\theta\le\theta_1(X)$, con $Q(X,\theta_j(X))=q_j$, que existen y son únicos por la continuidad y la monotonía. $\blacksquare$
+**Demostración · [Teorema 6.4](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-metodo-pivote).** Para cada $\theta$ fijo, los sucesos $\{\theta\in C(X)\}$ y $\{q_1\le Q(X,\theta)\le q_2\}$ son el mismo, por la definición de $C$. Como la distribución de $Q(X,\theta)$ bajo $P_\theta$ no depende de $\theta$, la probabilidad es $1-\alpha$ para todo $\theta$. Si $Q$ es, por ejemplo, decreciente en $\theta$, la desigualdad $q_1\le Q(X,\theta)\le q_2$ equivale a $\theta_2(X)\le\theta\le\theta_1(X)$, con $Q(X,\theta_j(X))=q_j$, que existen y son únicos por la continuidad y la monotonía.
 
 ∎
 
 **Proposición 6.5** (el pivote de la vida exponencial). Si $X_1,\dots,X_n$ son i.i.d. exponenciales con media $\theta$, entonces $Q=2\sum X_i/\theta\sim\chi^2_{2n}$.
 
-**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-pivote-exp).** $X_i/\theta$ es exponencial de media 1, y $2X_i/\theta$ es exponencial de media 2, que es la $\text{Gamma}(1,\tfrac12)$ con tasa $\tfrac12$, es decir, la $\chi^2_2$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). Las $n$ variables $2X_i/\theta$ son independientes, y la suma de gammas independientes con la misma tasa es gamma con la suma de las formas ([Probabilidad, cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html)): $\text{Gamma}(n,\tfrac12)=\chi^2_{2n}$. $\blacksquare$
+**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-pivote-exp).** $X_i/\theta$ es exponencial de media 1, y $2X_i/\theta$ es exponencial de media 2, que es la $\text{Gamma}(1,\tfrac12)$ con tasa $\tfrac12$, es decir, la $\chi^2_2$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)). Las $n$ variables $2X_i/\theta$ son independientes, y la suma de gammas independientes con la misma tasa es gamma con la suma de las formas ([Probabilidad, cap. 11](https://aaramirez.github.io/mate-probabilidad/11-transformaciones-y-sumas.html)): $\text{Gamma}(n,\tfrac12)=\chi^2_{2n}$.
 
 ∎
 
@@ -95,7 +95,7 @@ No siempre hay un pivote a la vista, sobre todo con datos discretos. Jerzy Neyma
 
 **Lema 6.6** (la función de distribución evaluada en la variable). Sea $T$ una variable cualquiera con función de distribución $F$. Para todo $u\in[0,1]$, $P\bigl(F(T)\le u\bigr)\le u$, con igualdad si $F$ es continua. Lo mismo vale para $G(t)=P(T\ge t)$: $P\bigl(G(T)\le u\bigr)\le u$.
 
-**Demostración · [Lema 6.6](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-lema-f).** Sea $t^*=\sup\{t:F(t)\le u\}$ (si el conjunto es vacío la probabilidad es 0). Como $F$ es creciente, $\{F(T)\le u\}$ es $\{T\le t^*\}$ si $F(t^*)\le u$, y $\{T<t^*\}$ si no. En el primer caso la probabilidad es $F(t^*)\le u$; en el segundo es $F(t^{*-})=\lim_{t\uparrow t^*}F(t)\le u$, porque $F(t)\le u$ para todo $t<t^*$. Si $F$ es continua, $F(T)$ es uniforme ([Probabilidad, cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html)) y hay igualdad. Para $G$ se aplica lo mismo a $-T$. $\blacksquare$
+**Demostración · [Lema 6.6](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-lema-f).** Sea $t^*=\sup\{t:F(t)\le u\}$ (si el conjunto es vacío la probabilidad es 0). Como $F$ es creciente, $\{F(T)\le u\}$ es $\{T\le t^*\}$ si $F(t^*)\le u$, y $\{T<t^*\}$ si no. En el primer caso la probabilidad es $F(t^*)\le u$; en el segundo es $F(t^{*-})=\lim_{t\uparrow t^*}F(t)\le u$, porque $F(t)\le u$ para todo $t<t^*$. Si $F$ es continua, $F(T)$ es uniforme ([Probabilidad, cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html)) y hay igualdad. Para $G$ se aplica lo mismo a $-T$.
 
 ∎
 
@@ -103,7 +103,7 @@ No siempre hay un pivote a la vista, sobre todo con datos discretos. Jerzy Neyma
 
 La idea: el intervalo falla por arriba solo si $T$ cayó en la cola izquierda de su propia distribución, lo que pasa con probabilidad $\alpha/2$ a lo sumo, y lo mismo por abajo.
 
-**Demostración · [Teorema 6.7](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-neyman).** Fija el $\theta$ verdadero. Como $F(t;\cdot)$ es decreciente, $\theta>\theta_U(T)$ implica $F(T;\theta)\le F(T;\theta_U(T))=\alpha/2$; por el [Lema 6.6](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-lema-f), $P_\theta(\theta>\theta_U(T))\le P_\theta(F(T;\theta)\le\alpha/2)\le\alpha/2$. Igual, como $G(t;\cdot)$ es creciente, $\theta<\theta_L(T)$ implica $G(T;\theta)\le\alpha/2$, con probabilidad a lo sumo $\alpha/2$. La probabilidad de fallar es a lo sumo $\alpha$. Si $T$ es continua, las desigualdades del lema son igualdades. $\blacksquare$
+**Demostración · [Teorema 6.7](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-neyman).** Fija el $\theta$ verdadero. Como $F(t;\cdot)$ es decreciente, $\theta>\theta_U(T)$ implica $F(T;\theta)\le F(T;\theta_U(T))=\alpha/2$; por el [Lema 6.6](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-lema-f), $P_\theta(\theta>\theta_U(T))\le P_\theta(F(T;\theta)\le\alpha/2)\le\alpha/2$. Igual, como $G(t;\cdot)$ es creciente, $\theta<\theta_L(T)$ implica $G(T;\theta)\le\alpha/2$, con probabilidad a lo sumo $\alpha/2$. La probabilidad de fallar es a lo sumo $\alpha$. Si $T$ es continua, las desigualdades del lema son igualdades.
 
 ∎
 
@@ -117,7 +117,7 @@ $$
 
 (con $p_L=0$ si $x=0$ y $p_U=1$ si $x=n$) tiene cobertura al menos $1-\alpha$ para todo $p$. Sus extremos son cuantiles beta: $p_L=B_{\alpha/2}(x,\,n-x+1)$ y $p_U=B_{1-\alpha/2}(x+1,\,n-x)$, donde $B_q(a,b)$ es el cuantil $q$ de la $\text{beta}(a,b)$.
 
-**Demostración · [Corolario 6.8](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-cp).** La binomial es estocásticamente creciente en $p$ y sus colas son continuas en $p$; el [Teorema 6.7](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-neyman) da la cobertura. Para los cuantiles: si $U_1,\dots,U_n$ son uniformes independientes, $X=\#\{i:U_i\le p\}\sim\text{Bin}(n,p)$ y $\{X\ge x\}=\{U_{(x)}\le p\}$, donde $U_{(x)}\sim\text{beta}(x,n-x+1)$ ([cap. 10](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html)). Así $P_p(X\ge x)$ es la función de distribución de esa beta en $p$, e igualarla a $\alpha/2$ da el cuantil. El otro extremo es igual con $P_p(X\le x)=1-P_p(X\ge x+1)$. $\blacksquare$
+**Demostración · [Corolario 6.8](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-cp).** La binomial es estocásticamente creciente en $p$ y sus colas son continuas en $p$; el [Teorema 6.7](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-neyman) da la cobertura. Para los cuantiles: si $U_1,\dots,U_n$ son uniformes independientes, $X=\#\{i:U_i\le p\}\sim\text{Bin}(n,p)$ y $\{X\ge x\}=\{U_{(x)}\le p\}$, donde $U_{(x)}\sim\text{beta}(x,n-x+1)$ ([cap. 10](https://aaramirez.github.io/mate-inferencia/10-estadisticos-de-orden-y-distribucion-empirica.html)). Así $P_p(X\ge x)$ es la función de distribución de esa beta en $p$, e igualarla a $\alpha/2$ da el cuantil. El otro extremo es igual con $P_p(X\le x)=1-P_p(X\ge x+1)$.
 
 ∎
 
@@ -137,7 +137,7 @@ $$
 \begin{gathered}\bar X\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}\ \ (\sigma\text{ conocida}),\qquad \bar X\pm t_{n-1;\alpha/2}\frac{S}{\sqrt n},\\ \Bigl[\frac{(n-1)S^2}{\chi^2_{n-1;\alpha/2}},\ \frac{(n-1)S^2}{\chi^2_{n-1;1-\alpha/2}}\Bigr]\ \text{para }\sigma^2.\end{gathered}
 $$
 
-**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-normal).** Cada uno es [Teorema 6.4](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-metodo-pivote) con el pivote $N(0,1)$, $t_{n-1}$ o $\chi^2_{n-1}$, simétrico en los dos primeros casos. En el tercero, $(n-1)S^2/\sigma^2$ es decreciente en $\sigma^2$ y los cuantiles se dan vuelta, como en la exponencial. $\blacksquare$
+**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-normal).** Cada uno es [Teorema 6.4](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-metodo-pivote) con el pivote $N(0,1)$, $t_{n-1}$ o $\chi^2_{n-1}$, simétrico en los dos primeros casos. En el tercero, $(n-1)S^2/\sigma^2$ es decreciente en $\sigma^2$ y los cuantiles se dan vuelta, como en la exponencial.
 
 ∎
 
@@ -148,7 +148,7 @@ Con la autonomía, $n=20$: con $\sigma=0{,}9$ conocida, (11,251; 12,039); con la
 1. Si $\sigma_1=\sigma_2$, con $S_p^2=\frac{(n-1)S_1^2+(m-1)S_2^2}{n+m-2}$, el intervalo $\bar X-\bar Y\pm t_{n+m-2;\alpha/2}\,S_p\sqrt{1/n+1/m}$ tiene nivel exacto $1-\alpha$.
 2. Para $\sigma_1^2/\sigma_2^2$, $\Bigl[\dfrac{S_1^2/S_2^2}{F_{n-1,m-1;\alpha/2}},\ \dfrac{S_1^2/S_2^2}{F_{n-1,m-1;1-\alpha/2}}\Bigr]$ tiene nivel exacto $1-\alpha$.
 
-**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-dos).** (1) $\bar X-\bar Y\sim N\bigl(\mu_1-\mu_2,\sigma^2(1/n+1/m)\bigr)$. Por Fisher, $(n-1)S_1^2/\sigma^2\sim\chi^2_{n-1}$ y $(m-1)S_2^2/\sigma^2\sim\chi^2_{m-1}$, independientes entre sí y de las medias; su suma, $(n+m-2)S_p^2/\sigma^2$, es $\chi^2_{n+m-2}$. El cociente de la normal estandarizada entre la raíz de esa $\chi^2$ dividida por sus grados es $t_{n+m-2}$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)), y $\sigma$ se cancela: es un pivote. (2) $\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}$ es un cociente de $\chi^2$ independientes divididas por sus grados: $F_{n-1,m-1}$, que no depende de los parámetros. $\blacksquare$
+**Demostración · [Proposición 6.10](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-dos).** (1) $\bar X-\bar Y\sim N\bigl(\mu_1-\mu_2,\sigma^2(1/n+1/m)\bigr)$. Por Fisher, $(n-1)S_1^2/\sigma^2\sim\chi^2_{n-1}$ y $(m-1)S_2^2/\sigma^2\sim\chi^2_{m-1}$, independientes entre sí y de las medias; su suma, $(n+m-2)S_p^2/\sigma^2$, es $\chi^2_{n+m-2}$. El cociente de la normal estandarizada entre la raíz de esa $\chi^2$ dividida por sus grados es $t_{n+m-2}$ ([Probabilidad, cap. 15](https://aaramirez.github.io/mate-probabilidad/15-distribuciones-de-la-normal.html)), y $\sigma$ se cancela: es un pivote. (2) $\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}$ es un cociente de $\chi^2$ independientes divididas por sus grados: $F_{n-1,m-1}$, que no depende de los parámetros.
 
 ∎
 
@@ -168,7 +168,7 @@ $$
 
 y $\hat\theta\pm z_{\alpha/2}/\sqrt{nI(\hat\theta)}$ tiene cobertura que tiende a $1-\alpha$. La cantidad $1/\sqrt{nI(\hat\theta)}$ es el **error estándar** (*standard error*) estimado.
 
-**Demostración · [Proposición 6.11](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-wald).** $\sqrt n(\hat\theta-\theta)\xrightarrow{d}N(0,1/I(\theta))$, y $I(\hat\theta)\xrightarrow{P}I(\theta)$ por la consistencia del EMV y la continuidad de $I$. Por el lema de Slutsky ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $\sqrt{nI(\hat\theta)}\,(\hat\theta-\theta)=\sqrt{I(\hat\theta)/I(\theta)}\cdot\sqrt{nI(\theta)}(\hat\theta-\theta)\xrightarrow{d}N(0,1)$, y la probabilidad de $|\cdot|\le z_{\alpha/2}$ tiende a $1-\alpha$. $\blacksquare$
+**Demostración · [Proposición 6.11](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-wald).** $\sqrt n(\hat\theta-\theta)\xrightarrow{d}N(0,1/I(\theta))$, y $I(\hat\theta)\xrightarrow{P}I(\theta)$ por la consistencia del EMV y la continuidad de $I$. Por el lema de Slutsky ([Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $\sqrt{nI(\hat\theta)}\,(\hat\theta-\theta)=\sqrt{I(\hat\theta)/I(\theta)}\cdot\sqrt{nI(\theta)}(\hat\theta-\theta)\xrightarrow{d}N(0,1)$, y la probabilidad de $|\cdot|\le z_{\alpha/2}$ tiende a $1-\alpha$.
 
 ∎
 
@@ -194,7 +194,7 @@ $$
 \frac{\hat p+\dfrac{z^2}{2n}}{1+\dfrac{z^2}{n}}\ \pm\ \frac{z}{1+\dfrac{z^2}{n}}\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}.
 $$
 
-**Demostración · [Proposición 6.12](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-wilson).** Al elevar al cuadrado, $(\hat p-p)^2\le\frac{z^2}{n}p(1-p)$ equivale a $\bigl(1+\frac{z^2}n\bigr)p^2-\bigl(2\hat p+\frac{z^2}n\bigr)p+\hat p^2\le0$. El coeficiente de $p^2$ es positivo, así que el conjunto es el intervalo entre las dos raíces. Su centro es $\frac{2\hat p+z^2/n}{2(1+z^2/n)}$, y el discriminante dividido por $4$ es $\bigl(\hat p+\frac{z^2}{2n}\bigr)^2-\bigl(1+\frac{z^2}n\bigr)\hat p^2=\frac{z^2}{n}\bigl(\hat p(1-\hat p)+\frac{z^2}{4n}\bigr)$; dividir su raíz por $1+z^2/n$ da el radio del enunciado. $\blacksquare$
+**Demostración · [Proposición 6.12](https://aaramirez.github.io/mate-inferencia/06-intervalos-de-confianza.html#inf06-wilson).** Al elevar al cuadrado, $(\hat p-p)^2\le\frac{z^2}{n}p(1-p)$ equivale a $\bigl(1+\frac{z^2}n\bigr)p^2-\bigl(2\hat p+\frac{z^2}n\bigr)p+\hat p^2\le0$. El coeficiente de $p^2$ es positivo, así que el conjunto es el intervalo entre las dos raíces. Su centro es $\frac{2\hat p+z^2/n}{2(1+z^2/n)}$, y el discriminante dividido por $4$ es $\bigl(\hat p+\frac{z^2}{2n}\bigr)^2-\bigl(1+\frac{z^2}n\bigr)\hat p^2=\frac{z^2}{n}\bigl(\hat p(1-\hat p)+\frac{z^2}{4n}\bigr)$; dividir su raíz por $1+z^2/n$ da el radio del enunciado.
 
 ∎
 

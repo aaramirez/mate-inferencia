@@ -51,7 +51,7 @@ $$
 \ell(q)-\ell(\hat p)=n\sum_{j:\,x_j>0}\hat p_j\log\frac{q_j}{\hat p_j}\le n\sum_{j:\,x_j>0}\hat p_j\Big(\frac{q_j}{\hat p_j}-1\Big)=n\Big(\sum_{j:\,x_j>0}q_j-1\Big)\le0 .
 $$
 
-La igualdad pide $q_j=\hat p_j$ en esas celdas y $\sum_{x_j>0}q_j=1$, es decir, $q=\hat p$. Si alguna $x_j$ es cero, el máximo está en el borde, con $\hat p_j=0$, y el argumento es el mismo. $\blacksquare$
+La igualdad pide $q_j=\hat p_j$ en esas celdas y $\sum_{x_j>0}q_j=1$, es decir, $q=\hat p$. Si alguna $x_j$ es cero, el máximo está en el borde, con $\hat p_j=0$, y el argumento es el mismo.
 
 ∎
 
@@ -87,7 +87,7 @@ $$
 D\Sigma D=I-uu^\top,\qquad u=\big(\sqrt{p^0_1},\dots,\sqrt{p^0_k}\big)^\top .
 $$
 
-Como $\|u\|^2=\sum p^0_j=1$, la matriz $A=I-uu^\top$ es simétrica e idempotente: $A^2=I-2uu^\top+u(u^\top u)u^\top=A$. Su rango es su traza, $k-1$. Si $W\sim N_k(0,I)$, el vector $AW$ es normal con media cero y covarianza $AA^\top=A$, la misma que $DZ$; así $\|DZ\|^2$ tiene la ley de $\|AW\|^2=W^\top A^\top AW=W^\top AW$. Por el teorema de las formas cuadráticas idempotentes de [Probabilidad cap. 16](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html), $W^\top AW\sim\chi^2_{k-1}$. $\blacksquare$
+Como $\|u\|^2=\sum p^0_j=1$, la matriz $A=I-uu^\top$ es simétrica e idempotente: $A^2=I-2uu^\top+u(u^\top u)u^\top=A$. Su rango es su traza, $k-1$. Si $W\sim N_k(0,I)$, el vector $AW$ es normal con media cero y covarianza $AA^\top=A$, la misma que $DZ$; así $\|DZ\|^2$ tiene la ley de $\|AW\|^2=W^\top A^\top AW=W^\top AW$. Por el teorema de las formas cuadráticas idempotentes de [Probabilidad cap. 16](https://aaramirez.github.io/mate-probabilidad/16-formas-cuadraticas.html), $W^\top AW\sim\chi^2_{k-1}$.
 
 ∎
 
@@ -158,7 +158,7 @@ Lo mismo vale bajo homogeneidad.
 
 La idea: la verosimilitud se parte en un factor de filas y uno de columnas, cada uno multinomial; los grados son los parámetros libres sin $H_0$ menos los libres con ella.
 
-**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-indep).** Con $p_{ij}=a_ib_j$, la log-verosimilitud es $\sum_{ij}N_{ij}\log(a_ib_j)=\sum_iN_{i\cdot}\log a_i+\sum_jN_{\cdot j}\log b_j$. Cada suma es la log-verosimilitud de una multinomial y se maximiza por separado: el [Teorema 9.3](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-emv) da $\hat a_i=N_{i\cdot}/n$ y $\hat b_j=N_{\cdot j}/n$, y $E_{ij}=n\hat a_i\hat b_j=N_{i\cdot}N_{\cdot j}/n$. La familia de $H_0$ tiene $m=(r-1)+(c-1)$ parámetros libres y la tabla, $k=rc$ celdas; el [Teorema 9.8](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-fisher-gl) da $rc-1-(r-1)-(c-1)=(r-1)(c-1)$ grados. Bajo homogeneidad, cada fila $i$ es $\text{Mult}(N_{i\cdot};q)$ con la misma $q$; la verosimilitud es $\sum_jN_{\cdot j}\log q_j$, con máximo en $\hat q_j=N_{\cdot j}/n$, y los esperados vuelven a ser $N_{i\cdot}\hat q_j$. Sin $H_0$ hay $r(c-1)$ parámetros libres y con ella $c-1$; la diferencia es otra vez $(r-1)(c-1)$, y el límite se obtiene aplicando el argumento de Pearson a cada fila. $\blacksquare$
+**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-indep).** Con $p_{ij}=a_ib_j$, la log-verosimilitud es $\sum_{ij}N_{ij}\log(a_ib_j)=\sum_iN_{i\cdot}\log a_i+\sum_jN_{\cdot j}\log b_j$. Cada suma es la log-verosimilitud de una multinomial y se maximiza por separado: el [Teorema 9.3](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-emv) da $\hat a_i=N_{i\cdot}/n$ y $\hat b_j=N_{\cdot j}/n$, y $E_{ij}=n\hat a_i\hat b_j=N_{i\cdot}N_{\cdot j}/n$. La familia de $H_0$ tiene $m=(r-1)+(c-1)$ parámetros libres y la tabla, $k=rc$ celdas; el [Teorema 9.8](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-fisher-gl) da $rc-1-(r-1)-(c-1)=(r-1)(c-1)$ grados. Bajo homogeneidad, cada fila $i$ es $\text{Mult}(N_{i\cdot};q)$ con la misma $q$; la verosimilitud es $\sum_jN_{\cdot j}\log q_j$, con máximo en $\hat q_j=N_{\cdot j}/n$, y los esperados vuelven a ser $N_{i\cdot}\hat q_j$. Sin $H_0$ hay $r(c-1)$ parámetros libres y con ella $c-1$; la diferencia es otra vez $(r-1)(c-1)$, y el límite se obtiene aplicando el argumento de Pearson a cada fila.
 
 ∎
 
@@ -213,7 +213,7 @@ $$
 P(X=x\mid X+Y=t)=\frac{\binom{n_1}{x}p^x(1-p)^{n_1-x}\binom{n_2}{t-x}p^{t-x}(1-p)^{n_2-t+x}}{\binom{n_1+n_2}{t}p^t(1-p)^{n_1+n_2-t}} .
 $$
 
-Las potencias de $p$ y de $1-p$ suman los mismos exponentes arriba y abajo y se cancelan. $\blacksquare$
+Las potencias de $p$ y de $1-p$ suman los mismos exponentes arriba y abajo y se cancelan.
 
 ∎
 
@@ -302,7 +302,7 @@ y el **cociente de ventajas** (*odds ratio*) es $\widehat\psi=\dfrac{ad}{bc}$, e
 
 **Proposición 9.15** (significación contra asociación). (a) En una tabla $2\times2$, $\phi^2=X^2/n$, y $V=|\phi|$. (b) Si todos los conteos se multiplican por $m$, $X^2$ se multiplica por $m$ y $\phi$, $V$ y $\widehat\psi$ no cambian. (c) $\widehat\psi$ tampoco cambia si se multiplica una sola fila o una sola columna por una constante.
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-escala).** (a) Con $n=a+b+c+d$, $E_a=(a+b)(a+c)/n$ y $a-E_a=(ad-bc)/n$; lo mismo vale, con signos alternados, en las otras tres celdas. Entonces $X^2=\frac{(ad-bc)^2}{n^2}\sum\frac1{E}$, y $\sum\frac1E=\frac{n\,\big[(c+d)(b+d)+(c+d)(a+c)+(a+b)(b+d)+(a+b)(a+c)\big]}{(a+b)(c+d)(a+c)(b+d)}=\frac{n^3}{(a+b)(c+d)(a+c)(b+d)}$, porque el corchete es $(a+b+c+d)^2$. Así $X^2=n\phi^2$. (b) Los esperados escalan como los observados: $\frac{(mO-mE)^2}{mE}=m\frac{(O-E)^2}E$, y $X^2/n$ no cambia. En $\phi$ y $\widehat\psi$, el factor $m^2$ se cancela. (c) Multiplicar la fila 1 por $k$ cambia $ad/bc$ en $ka\,d/(kb\,c)$. $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-inferencia/09-tablas-de-contingencia-y-ajuste.html#inf09-escala).** (a) Con $n=a+b+c+d$, $E_a=(a+b)(a+c)/n$ y $a-E_a=(ad-bc)/n$; lo mismo vale, con signos alternados, en las otras tres celdas. Entonces $X^2=\frac{(ad-bc)^2}{n^2}\sum\frac1{E}$, y $\sum\frac1E=\frac{n\,\big[(c+d)(b+d)+(c+d)(a+c)+(a+b)(b+d)+(a+b)(a+c)\big]}{(a+b)(c+d)(a+c)(b+d)}=\frac{n^3}{(a+b)(c+d)(a+c)(b+d)}$, porque el corchete es $(a+b+c+d)^2$. Así $X^2=n\phi^2$. (b) Los esperados escalan como los observados: $\frac{(mO-mE)^2}{mE}=m\frac{(O-E)^2}E$, y $X^2/n$ no cambia. En $\phi$ y $\widehat\psi$, el factor $m^2$ se cancela. (c) Multiplicar la fila 1 por $k$ cambia $ad/bc$ en $ka\,d/(kb\,c)$.
 
 ∎
 

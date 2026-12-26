@@ -33,7 +33,7 @@ Por ejemplo, para $(1173,\,22,\,1542)$ los rangos son $(2,1,3)$. Un contraejempl
 
 **Lema 11.2** (sin empates casi seguramente). Si $X_1,\dots,X_N$ son independientes con funciones de distribución continuas, $P(X_i=X_j)=0$ para $i\ne j$.
 
-**Demostración · [Lema 11.2](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-sin-empates).** Por la independencia y el teorema de Fubini, $P(X_i=X_j)=\int P(X_j=x)\,dF_i(x)$. Como $F_j$ es continua, $P(X_j=x)=F_j(x)-F_j(x^-)=0$ para todo $x$, y la integral vale $0$. $\blacksquare$
+**Demostración · [Lema 11.2](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-sin-empates).** Por la independencia y el teorema de Fubini, $P(X_i=X_j)=\int P(X_j=x)\,dF_i(x)$. Como $F_j$ es continua, $P(X_j=x)=F_j(x)-F_j(x^-)=0$ para todo $x$, y la integral vale $0$.
 
 ∎
 
@@ -53,7 +53,7 @@ $$
 P(R=r)=P(R\circ\pi=r)=P(R=r\circ\pi^{-1}).
 $$
 
-Cuando $\pi$ recorre todas las permutaciones, $r\circ\pi^{-1}$ también: todas las $N!$ permutaciones tienen la misma probabilidad. Por el [Lema 11.2](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-sin-empates), $R$ es una permutación con probabilidad 1, así que esas $N!$ probabilidades suman 1 y cada una vale $1/N!$. $\blacksquare$
+Cuando $\pi$ recorre todas las permutaciones, $r\circ\pi^{-1}$ también: todas las $N!$ permutaciones tienen la misma probabilidad. Por el [Lema 11.2](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-sin-empates), $R$ es una permutación con probabilidad 1, así que esas $N!$ probabilidades suman 1 y cada una vale $1/N!$.
 
 ∎
 
@@ -75,7 +75,7 @@ $$
 0=\operatorname{Var}\sum_i a(R_i)=N\sigma_a^2+N(N-1)\operatorname{Cov}\bigl(a(R_1),a(R_2)\bigr),
 $$
 
-porque por simetría todas las covarianzas son iguales. Despejando sale la fórmula. Con $a(k)=k$, $\bar a=\frac{N+1}2$ y $\sigma_a^2=\frac{(N+1)(2N+1)}6-\frac{(N+1)^2}4=\frac{N^2-1}{12}$. $\blacksquare$
+porque por simetría todas las covarianzas son iguales. Despejando sale la fórmula. Con $a(k)=k$, $\bar a=\frac{N+1}2$ y $\sigma_a^2=\frac{(N+1)(2N+1)}6-\frac{(N+1)^2}4=\frac{N^2-1}{12}$.
 
 ∎
 
@@ -87,7 +87,7 @@ La pregunta más simple sobre la vida de las baterías es si su mediana es un va
 
 **Proposición 11.6** (prueba de los signos). Sean $X_1,\dots,X_n$ i.i.d. con distribución continua de mediana $m$, y $S=\#\{i:X_i>m_0\}$. Si $H_0:m=m_0$ es cierta, $S\sim\text{Bin}(n,\tfrac12)$, cualquiera que sea la distribución.
 
-**Demostración · [Proposición 11.6](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-signos).** Los indicadores $\mathbf 1\{X_i>m_0\}$ son independientes, y cada uno vale 1 con probabilidad $1-F(m_0)=\tfrac12$, por ser $m_0$ la mediana de una $F$ continua. Su suma es binomial. $\blacksquare$
+**Demostración · [Proposición 11.6](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-signos).** Los indicadores $\mathbf 1\{X_i>m_0\}$ son independientes, y cada uno vale 1 con probabilidad $1-F(m_0)=\tfrac12$, por ser $m_0$ la mediana de una $F$ continua. Su suma es binomial.
 
 ∎
 
@@ -99,7 +99,7 @@ La prueba de los signos y el intervalo libre de distribución para la mediana de
 
 **Proposición 11.8** (los signos y el intervalo de cuantiles). La prueba bilateral de los signos que rechaza cuando $S\le k-1$ o $S\ge n-k+1$ no rechaza $m_0$ si y solo si $X_{(k)}\le m_0<X_{(n-k+1)}$. Su nivel es $2P(\text{Bin}(n,\tfrac12)\le k-1)$, y el conjunto de valores no rechazados es el intervalo $[X_{(k)},X_{(n-k+1)})$, con cobertura $1-2P(\text{Bin}(n,\tfrac12)\le k-1)$.
 
-**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-dualidad-signos).** $S\ge k$ si y solo si al menos $k$ observaciones superan a $m_0$, es decir, si la $k$-ésima más grande, $X_{(n-k+1)}$, supera a $m_0$. Del mismo modo, $S\le n-k$ si y solo si al menos $k$ observaciones son $\le m_0$, es decir, $X_{(k)}\le m_0$. No rechazar es $k\le S\le n-k$, que equivale a las dos condiciones. El nivel es la probabilidad binomial de las dos colas, iguales por simetría, y la cobertura sale de la dualidad del [cap. 7](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html). $\blacksquare$
+**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-dualidad-signos).** $S\ge k$ si y solo si al menos $k$ observaciones superan a $m_0$, es decir, si la $k$-ésima más grande, $X_{(n-k+1)}$, supera a $m_0$. Del mismo modo, $S\le n-k$ si y solo si al menos $k$ observaciones son $\le m_0$, es decir, $X_{(k)}\le m_0$. No rechazar es $k\le S\le n-k$, que equivale a las dos condiciones. El nivel es la probabilidad binomial de las dos colas, iguales por simetría, y la cobertura sale de la dualidad del [cap. 7](https://aaramirez.github.io/mate-inferencia/07-neyman-pearson.html).
 
 ∎
 
@@ -121,7 +121,7 @@ donde $c_n(w)$ es el número de subconjuntos de $\{1,\dots,n\}$ que suman $w$, e
 
 La idea: por la simetría, el signo de cada diferencia es una moneda equilibrada independiente de su tamaño; el rango $k$ entra en la suma si su moneda sale cara.
 
-**Demostración · [Teorema 11.10](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-wilcoxon-signo-dist).** Sea $\varepsilon_i=\mathbf 1\{D_i>0\}$. Por la simetría y la continuidad, para $t>0$, $P(D_i>0,\,|D_i|\le t)=P(0<D_i\le t)=\tfrac12P(|D_i|\le t)$, así que $\varepsilon_i$ es Bernoulli$(\tfrac12)$ e independiente de $|D_i|$. Como los pares $(\varepsilon_i,|D_i|)$ son independientes entre sí, el vector $(\varepsilon_1,\dots,\varepsilon_n)$ es independiente de $(|D_1|,\dots,|D_n|)$. Sea $i_k$ el índice de la diferencia con rango $k$, una función de los $|D_i|$, y $B_k=\varepsilon_{i_k}$. Condicionando a los $|D_i|$, $(B_1,\dots,B_n)$ es una reordenación fija de $n$ variables Bernoulli$(\tfrac12)$ i.i.d., luego es i.i.d. Bernoulli$(\tfrac12)$, y esa distribución no depende de la condición. Como $W^+=\sum_k k\,B_k$, salen la media $\sum_k k/2$ y la varianza $\sum_k k^2/4$, con $\sum k=\frac{n(n+1)}2$ y $\sum k^2=\frac{n(n+1)(2n+1)}6$. Cada patrón $(B_1,\dots,B_n)$ tiene probabilidad $2^{-n}$, y $W^+=w$ cuando el conjunto $\{k:B_k=1\}$ suma $w$. $\blacksquare$
+**Demostración · [Teorema 11.10](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-wilcoxon-signo-dist).** Sea $\varepsilon_i=\mathbf 1\{D_i>0\}$. Por la simetría y la continuidad, para $t>0$, $P(D_i>0,\,|D_i|\le t)=P(0<D_i\le t)=\tfrac12P(|D_i|\le t)$, así que $\varepsilon_i$ es Bernoulli$(\tfrac12)$ e independiente de $|D_i|$. Como los pares $(\varepsilon_i,|D_i|)$ son independientes entre sí, el vector $(\varepsilon_1,\dots,\varepsilon_n)$ es independiente de $(|D_1|,\dots,|D_n|)$. Sea $i_k$ el índice de la diferencia con rango $k$, una función de los $|D_i|$, y $B_k=\varepsilon_{i_k}$. Condicionando a los $|D_i|$, $(B_1,\dots,B_n)$ es una reordenación fija de $n$ variables Bernoulli$(\tfrac12)$ i.i.d., luego es i.i.d. Bernoulli$(\tfrac12)$, y esa distribución no depende de la condición. Como $W^+=\sum_k k\,B_k$, salen la media $\sum_k k/2$ y la varianza $\sum_k k^2/4$, con $\sum k=\frac{n(n+1)}2$ y $\sum k^2=\frac{n(n+1)(2n+1)}6$. Cada patrón $(B_1,\dots,B_n)$ tiene probabilidad $2^{-n}$, y $W^+=w$ cuando el conjunto $\{k:B_k=1\}$ suma $w$.
 
 ∎
 
@@ -147,7 +147,7 @@ Sean $X_1,\dots,X_m$ i.i.d. con distribución $F$ e $Y_1,\dots,Y_n$ i.i.d. con $
 
 **Proposición 11.13** (W y U son la misma prueba). Sin empates, $W=U+\frac{m(m+1)}2$.
 
-**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-w-u).** La $i$-ésima $X$ más chica, $X_{(i)}$, tiene en la muestra conjunta el rango $i+\#\{j:Y_j<X_{(i)}\}$: la superan en orden $i-1$ equis y las $Y$ más chicas que ella. Sumando sobre $i$, $W=\sum_{i=1}^mi+\sum_i\#\{j:Y_j<X_{(i)}\}=\frac{m(m+1)}2+U$. $\blacksquare$
+**Demostración · [Proposición 11.13](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-w-u).** La $i$-ésima $X$ más chica, $X_{(i)}$, tiene en la muestra conjunta el rango $i+\#\{j:Y_j<X_{(i)}\}$: la superan en orden $i-1$ equis y las $Y$ más chicas que ella. Sumando sobre $i$, $W=\sum_{i=1}^mi+\sum_i\#\{j:Y_j<X_{(i)}\}=\frac{m(m+1)}2+U$.
 
 ∎
 
@@ -165,7 +165,7 @@ $$
 E\,W=m\,\frac{N+1}2,\qquad\operatorname{Var}W=m\,\frac{N^2-1}{12}-m(m-1)\frac{N+1}{12}=\frac{m(N+1)}{12}\bigl(N-1-(m-1)\bigr)=\frac{mn(N+1)}{12}.
 $$
 
-Como $U=W-\frac{m(m+1)}2$ difiere en una constante, $\operatorname{Var}U=\operatorname{Var}W$ y $E\,U=\frac{m(N+1)}2-\frac{m(m+1)}2=\frac{mn}2$. $\blacksquare$
+Como $U=W-\frac{m(m+1)}2$ difiere en una constante, $\operatorname{Var}U=\operatorname{Var}W$ y $E\,U=\frac{m(N+1)}2-\frac{m(m+1)}2=\frac{mn}2$.
 
 ∎
 
@@ -280,7 +280,7 @@ $$
 \operatorname{Var}T=\sigma_a^2\sum_ic_i^2-\frac{\sigma_a^2}{N-1}\sum_{i\ne j}c_ic_j=\sigma_a^2\Bigl(\sum_ic_i^2-\frac{(\sum_ic_i)^2-\sum_ic_i^2}{N-1}\Bigr)=\frac{N\sigma_a^2}{N-1}\Bigl(\sum_ic_i^2-N\bar c^2\Bigr).
 $$
 
-Como $\sum_ic_i^2-N\bar c^2=\sum_i(c_i-\bar c)^2$ y $N\sigma_a^2=\sum_k(a(k)-\bar a)^2$, queda [(11.4)](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#eq:inf11-lineal). $\blacksquare$
+Como $\sum_ic_i^2-N\bar c^2=\sum_i(c_i-\bar c)^2$ y $N\sigma_a^2=\sum_k(a(k)-\bar a)^2$, queda [(11.4)](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#eq:inf11-lineal).
 
 ∎
 
@@ -317,7 +317,7 @@ Es el análisis de varianza (ANOVA, *analysis of variance*) del [cap. 8](https:/
 **Demostración · [Proposición 11.21](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-kw-media).** $n_j\bar R_j$ es la suma de rangos del grupo $j$, un estadístico de Wilcoxon con $m=n_j$. Por el [Teorema 11.14](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-wmw-momentos), $E\bar R_j=\frac{N+1}2$ y $\operatorname{Var}\bar R_j=\frac{n_j(N-n_j)(N+1)}{12\,n_j^2}=\frac{(N-n_j)(N+1)}{12\,n_j}$. Luego
 
 $$
-E\,H=\frac{12}{N(N+1)}\sum_jn_j\frac{(N-n_j)(N+1)}{12\,n_j}=\frac1N\sum_j(N-n_j)=\frac{kN-N}N=k-1.\ \blacksquare
+E\,H=\frac{12}{N(N+1)}\sum_jn_j\frac{(N-n_j)(N+1)}{12\,n_j}=\frac1N\sum_j(N-n_j)=\frac{kN-N}N=k-1.
 $$
 
 ∎
@@ -336,13 +336,13 @@ Con pares $(X_i,Y_i)$, $i=1,\dots,n$, la pregunta es si las dos variables están
 
 **Proposición 11.24** (la fórmula con las diferencias de rangos). Sin empates, con $d_i=R_i-S_i$, $\displaystyle r_s=1-\frac{6\sum_id_i^2}{n(n^2-1)}$.
 
-**Demostración · [Proposición 11.24](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-spearman-d).** Los dos vectores de rangos son permutaciones de $\{1,\dots,n\}$, así que tienen la misma media $\frac{n+1}2$ y la misma suma de cuadrados centrada $Q=\sum_k(k-\frac{n+1}2)^2=\frac{n(n^2-1)}{12}$. Con $\tilde R_i=R_i-\frac{n+1}2$ y $\tilde S_i$ igual, $\sum d_i^2=\sum(\tilde R_i-\tilde S_i)^2=2Q-2\sum\tilde R_i\tilde S_i$, y entonces $r_s=\frac{\sum\tilde R_i\tilde S_i}{Q}=1-\frac{\sum d_i^2}{2Q}=1-\frac{6\sum d_i^2}{n(n^2-1)}$. $\blacksquare$
+**Demostración · [Proposición 11.24](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-spearman-d).** Los dos vectores de rangos son permutaciones de $\{1,\dots,n\}$, así que tienen la misma media $\frac{n+1}2$ y la misma suma de cuadrados centrada $Q=\sum_k(k-\frac{n+1}2)^2=\frac{n(n^2-1)}{12}$. Con $\tilde R_i=R_i-\frac{n+1}2$ y $\tilde S_i$ igual, $\sum d_i^2=\sum(\tilde R_i-\tilde S_i)^2=2Q-2\sum\tilde R_i\tilde S_i$, y entonces $r_s=\frac{\sum\tilde R_i\tilde S_i}{Q}=1-\frac{\sum d_i^2}{2Q}=1-\frac{6\sum d_i^2}{n(n^2-1)}$.
 
 ∎
 
 **Proposición 11.25** (Spearman bajo independencia). Si las $X$ son independientes de las $Y$ y las dos son continuas, $E\,r_s=0$ y $\operatorname{Var}r_s=\frac1{n-1}$.
 
-**Demostración · [Proposición 11.25](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-spearman-nula).** Reordena los pares por las $X$, de modo que $R_i=i$. Por la independencia, los rangos $S_i$ de las $Y$ en ese orden siguen siendo uniformes sobre las permutaciones. Entonces $Q\,r_s=\sum_i\tilde i\,\tilde S_i$ es un estadístico lineal de rangos con $c_i=i-\frac{n+1}2$ y $a(k)=k-\frac{n+1}2$, con $\bar c=\bar a=0$. Por el [Teorema 11.18](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-lineal-momentos), su media es 0 y su varianza $\frac1{n-1}Q\cdot Q$, así que $\operatorname{Var}r_s=\frac{Q^2}{(n-1)Q^2}=\frac1{n-1}$. $\blacksquare$
+**Demostración · [Proposición 11.25](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-spearman-nula).** Reordena los pares por las $X$, de modo que $R_i=i$. Por la independencia, los rangos $S_i$ de las $Y$ en ese orden siguen siendo uniformes sobre las permutaciones. Entonces $Q\,r_s=\sum_i\tilde i\,\tilde S_i$ es un estadístico lineal de rangos con $c_i=i-\frac{n+1}2$ y $a(k)=k-\frac{n+1}2$, con $\bar c=\bar a=0$. Por el [Teorema 11.18](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-lineal-momentos), su media es 0 y su varianza $\frac1{n-1}Q\cdot Q$, así que $\operatorname{Var}r_s=\frac{Q^2}{(n-1)Q^2}=\frac1{n-1}$.
 
 ∎
 
@@ -378,7 +378,7 @@ La idea: un orden con $r_1$ rachas de A y $r_2$ de B queda determinado por el s�
 
 **Demostración · [Teorema 11.28](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-rachas).** Repartir $n$ objetos iguales en $r$ bloques ordenados no vacíos es elegir $r-1$ de los $n-1$ huecos entre ellos: hay $\binom{n-1}{r-1}$ maneras. Las rachas alternan, así que $|r_1-r_2|\le1$. Si $R=2k$, hay $k$ rachas de cada símbolo, y la sucesión puede empezar con A o con B: $2\binom{n_1-1}{k-1}\binom{n_2-1}{k-1}$ órdenes. Si $R=2k+1$, o hay $k+1$ rachas de A y $k$ de B (empieza y termina en A) o al revés, lo que da el numerador de la segunda fórmula. Cada orden corresponde a una sola de esas elecciones, y todos tienen probabilidad $1/\binom N{n_1}$.
 
-Para la media, $R=1+\sum_{i=1}^{N-1}I_i$, donde $I_i=1$ si los lugares $i$ e $i+1$ tienen símbolos distintos. Por la simetría, $P(I_i=1)=2\frac{n_1}N\frac{n_2}{N-1}$, y sumando los $N-1$ términos, $E\,R=1+\frac{2n_1n_2}N$. La varianza sale con los mismos indicadores ([Ejercicio 11.7](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-ejr-rachas-var)). $\blacksquare$
+Para la media, $R=1+\sum_{i=1}^{N-1}I_i$, donde $I_i=1$ si los lugares $i$ e $i+1$ tienen símbolos distintos. Por la simetría, $P(I_i=1)=2\frac{n_1}N\frac{n_2}{N-1}$, y sumando los $N-1$ términos, $E\,R=1+\frac{2n_1n_2}N$. La varianza sale con los mismos indicadores ([Ejercicio 11.7](https://aaramirez.github.io/mate-inferencia/11-rangos-y-rachas.html#inf11-ejr-rachas-var)).
 
 ∎
 

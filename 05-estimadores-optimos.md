@@ -59,7 +59,7 @@ $$
 \operatorname{Var}_\theta T=\operatorname{Var}_\theta T^*+E_\theta(T-T^*)^2\ge\operatorname{Var}_\theta T^*,\tag{5.1}
 $$
 
-con igualdad si y solo si $E_\theta(T-T^*)^2=0$, es decir, $T=T^*$ con probabilidad 1. $\blacksquare$
+con igualdad si y solo si $E_\theta(T-T^*)^2=0$, es decir, $T=T^*$ con probabilidad 1.
 
 ∎
 
@@ -184,7 +184,7 @@ $$
 
 Como $S$ es completo, una función de $S$ con esperanza cero para todo $\theta$ es cero con probabilidad 1: $h(S)=g(S)$ casi seguramente. Luego $\operatorname{Var}_\theta g(S)=\operatorname{Var}_\theta h(S)\le\operatorname{Var}_\theta T$ para todo $\theta$, y $g(S)$ es un EIVM.
 
-Unicidad: si $T$ es otro EIVM, $\operatorname{Var}_\theta T\le\operatorname{Var}_\theta g(S)=\operatorname{Var}_\theta E(T\mid S)$, y por la parte (3) de Rao-Blackwell la igualdad obliga a $T=E(T\mid S)=g(S)$ con probabilidad 1. $\blacksquare$
+Unicidad: si $T$ es otro EIVM, $\operatorname{Var}_\theta T\le\operatorname{Var}_\theta g(S)=\operatorname{Var}_\theta E(T\mid S)$, y por la parte (3) de Rao-Blackwell la igualdad obliga a $T=E(T\mid S)=g(S)$ con probabilidad 1.
 
 ∎
 
@@ -224,7 +224,7 @@ La primera es la varianza del *score*; la segunda, la curvatura media de la log-
 
 (2) Por la regla de la cadena, $\frac{\partial}{\partial\eta}\log f(x;h(\eta))=U\bigl(h(\eta)\bigr)\,h'(\eta)$; al elevar al cuadrado y tomar esperanza sale $I(h(\eta))\,h'(\eta)^2$.
 
-(3) Se repite la demostración de [(5.2)](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#eq:inf05-info) del [cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html) con derivadas parciales: derivar $\int\partial_jf\,dx=0$ respecto de $\theta_k$ da $E[\partial_j\partial_k\log f]+E[\partial_j\log f\,\partial_k\log f]=0$. $\blacksquare$
+(3) Se repite la demostración de [(5.2)](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#eq:inf05-info) del [cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html) con derivadas parciales: derivar $\int\partial_jf\,dx=0$ respecto de $\theta_k$ da $E[\partial_j\partial_k\log f]+E[\partial_j\log f\,\partial_k\log f]=0$.
 
 ∎
 
@@ -270,7 +270,7 @@ donde la última igualdad usa $E_\theta U=0$.
 
 **Paso 3: Cauchy-Schwarz.** Para dos variables con varianza finita, $\operatorname{Cov}(T,U)^2\le\operatorname{Var}T\cdot\operatorname{Var}U$ ([Probabilidad, cap. 12](https://aaramirez.github.io/mate-probabilidad/12-momentos-de-vectores.html)). Luego $\tau'(\theta)^2\le\operatorname{Var}_\theta T\cdot\operatorname{Var}_\theta U$.
 
-**Paso 4: la varianza del *score*.** $\operatorname{Var}_\theta U=E_\theta U^2=nI(\theta)$ por [Proposición 5.7](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#inf05-info-n), que es positiva y finita por (R3). Al dividir sale [(5.3)](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#eq:inf05-cota). $\blacksquare$
+**Paso 4: la varianza del *score*.** $\operatorname{Var}_\theta U=E_\theta U^2=nI(\theta)$ por [Proposición 5.7](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#inf05-info-n), que es positiva y finita por (R3). Al dividir sale [(5.3)](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#eq:inf05-cota).
 
 ∎
 
@@ -322,7 +322,7 @@ $$
 
 que es la familia exponencial con $h(x)=\log L(\theta_0;x)$.
 
-Recíprocamente, si $\log L=c(\theta)T(x)+d(\theta)+h(x)$ con $c'\ne0$, entonces $U=c'(\theta)T(x)+d'(\theta)=c'(\theta)\bigl(T(x)-\tau(\theta)\bigr)$ con $\tau=-d'/c'$; como $E_\theta U=0$, $E_\theta T=\tau(\theta)$, y $U$ es lineal en $T$: hay igualdad. $\blacksquare$
+Recíprocamente, si $\log L=c(\theta)T(x)+d(\theta)+h(x)$ con $c'\ne0$, entonces $U=c'(\theta)T(x)+d'(\theta)=c'(\theta)\bigl(T(x)-\tau(\theta)\bigr)$ con $\tau=-d'/c'$; como $E_\theta U=0$, $E_\theta T=\tau(\theta)$, y $U$ es lineal en $T$: hay igualdad.
 
 ∎
 
@@ -350,7 +350,7 @@ $$
 
 **Proposición 5.13** (el EMV es asintóticamente eficiente). Bajo las condiciones del [cap. 3](https://aaramirez.github.io/mate-inferencia/03-metodos-de-estimacion.html), $\hat\theta$ es asintóticamente eficiente para $\theta$, y si $g$ es derivable con $g'(\theta)\ne0$, $g(\hat\theta)$ es asintóticamente eficiente para $g(\theta)$.
 
-**Demostración · [Proposición 5.13](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#inf05-emv-ef).** La primera parte es la normalidad asintótica, con $v=1/I(\theta)$, que es la cota con $\tau'=1$. Para la segunda, por el método delta (Taylor de primer orden de $g$ en $\theta$ y el lema de Slutsky, [Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $\sqrt n\bigl(g(\hat\theta)-g(\theta)\bigr)\xrightarrow{d}N\bigl(0,g'(\theta)^2/I(\theta)\bigr)$, y $g'(\theta)^2/I(\theta)$ es la cota para $\tau=g$. $\blacksquare$
+**Demostración · [Proposición 5.13](https://aaramirez.github.io/mate-inferencia/05-estimadores-optimos.html#inf05-emv-ef).** La primera parte es la normalidad asintótica, con $v=1/I(\theta)$, que es la cota con $\tau'=1$. Para la segunda, por el método delta (Taylor de primer orden de $g$ en $\theta$ y el lema de Slutsky, [Probabilidades avanzadas, cap. 5](https://aaramirez.github.io/mate-probabilidades-avanzadas/05-modos-de-convergencia.html)), $\sqrt n\bigl(g(\hat\theta)-g(\theta)\bigr)\xrightarrow{d}N\bigl(0,g'(\theta)^2/I(\theta)\bigr)$, y $g'(\theta)^2/I(\theta)$ es la cota para $\tau=g$.
 
 ∎
 
